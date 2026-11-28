@@ -1,0 +1,29 @@
+{
+  "messageId": "messageId-demo",
+  "contractId": "H01",
+  "schemaVersion": 2,
+  "kind": "COMMAND",
+  "source": "source-demo",
+  "target": "target-demo",
+  "legalEntityId": "legalEntityId-demo",
+  "correlationId": "correlationId-demo",
+  "occurredAt": "2026-11-16T08:00:00Z",
+  "recordedAt": "2026-11-16T08:00:00Z",
+  "idempotencyKey": "idempotencyKey-demo",
+  "data": {
+    "poId": "poId-demo",
+    "poVersion": 1,
+    "legalEntityId": "legalEntityId-demo",
+    "vendorId": "vendorId-demo",
+    "warehouseId": "warehouseId-demo",
+    "lines": [
+      {
+        "poLineId": "poLineId-demo",
+        "skuId": "skuId-demo",
+        "uom": "EA",
+        "qty": "1",
+        "serialRequired": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+legalEntityId,skuId,name,uom,serialRequired
+LE-01,SKU-SAMPLE,Sản phẩm thử nghiệm,EA,false

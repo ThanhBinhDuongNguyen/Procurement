@@ -1,0 +1,11 @@
+{
+  "messageId": "messageId-demo",
+  "contractId": "H11",
+  "schemaVersion": 2,
+  "correlationId": "correlationId-demo",
+  "processedAt": "2026-11-16T08:00:00Z",
+  "outcome": "ACCEPTED",
+  "data": {
+    "claimRef": "claimRef-demo"
+  }
+}

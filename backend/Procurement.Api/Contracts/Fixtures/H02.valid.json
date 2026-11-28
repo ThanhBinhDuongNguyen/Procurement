@@ -1,0 +1,32 @@
+{
+  "messageId": "messageId-demo",
+  "contractId": "H02",
+  "schemaVersion": 2,
+  "kind": "EVENT",
+  "source": "source-demo",
+  "target": "target-demo",
+  "legalEntityId": "legalEntityId-demo",
+  "correlationId": "correlationId-demo",
+  "occurredAt": "2026-11-16T08:00:00Z",
+  "recordedAt": "2026-11-16T08:00:00Z",
+  "idempotencyKey": "idempotencyKey-demo",
+  "data": {
+    "grnId": "grnId-demo",
+    "qcId": "qcId-demo",
+    "poId": "poId-demo",
+    "poVersion": 1,
+    "warehouseId": "warehouseId-demo",
+    "lines": [
+      {
+        "grnLineId": "grnLineId-demo",
+        "poLineId": "poLineId-demo",
+        "skuId": "skuId-demo",
+        "uom": "EA",
+        "countedQty": "2",
+        "acceptedQty": "1",
+        "rejectedQty": "1",
+        "serials": []
+      }
+    ]
+  }
+}

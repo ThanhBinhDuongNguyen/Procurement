@@ -71,11 +71,11 @@ export function LineItemDrawer({ item, nextLineNumber, onClose, onSave }: LineIt
       <button onClick={onClose} aria-label="Đóng drawer" className="absolute inset-0 bg-slate-900/25" />
       <aside className="absolute inset-y-0 right-0 flex w-full max-w-[640px] flex-col bg-white shadow-2xl">
         <header className="flex items-center justify-between border-b border-slate-200 px-7 py-5">
-          <div><p className="text-xs font-semibold uppercase tracking-[0.14em] text-violet-600">Line item</p><h2 className="mt-1 text-xl font-bold text-slate-900">{isEditing ? "Cập nhật line item" : "Thêm line item"}</h2></div>
+          <div><p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-600">Line item</p><h2 className="mt-1 text-xl font-bold text-slate-900">{isEditing ? "Cập nhật line item" : "Thêm line item"}</h2></div>
           <button onClick={onClose} className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Đóng"><X size={22} /></button>
         </header>
         <div className="flex-1 overflow-y-auto px-7 py-6">
-          <p className="mb-5 rounded-xl bg-violet-50 px-4 py-3 text-sm text-violet-800">Nhập thủ công thông tin hàng hóa. Các trường có dấu <span className="font-bold text-rose-500">*</span> là bắt buộc.</p>
+          <p className="mb-5 rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-800">Nhập thủ công thông tin hàng hóa. Các trường có dấu <span className="font-bold text-rose-500">*</span> là bắt buộc.</p>
           <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
             <Field label="Tên item"><input value={form.itemName} onChange={(e) => update("itemName", e.target.value)} placeholder="VD: Màn hình 24 inch" /></Field>
             <Field label="Mô tả" required><input value={form.description} onChange={(e) => update("description", e.target.value)} placeholder="Mô tả chi tiết hàng hoá" /></Field>
@@ -96,7 +96,7 @@ export function LineItemDrawer({ item, nextLineNumber, onClose, onSave }: LineIt
         <footer className="flex flex-wrap justify-end gap-3 border-t border-slate-200 bg-slate-50 px-7 py-5">
           <button onClick={() => { setForm(item ? formValues(item) : emptyItem()); setError(""); }} className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Reset</button>
           {!isEditing && <button onClick={() => save(true)} className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Lưu & thêm dòng</button>}
-          <button onClick={() => save(false)} className="rounded-xl bg-[#5547df] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#4638c9]">{isEditing ? "Cập nhật item" : "Thêm item"}</button>
+          <button onClick={() => save(false)} className="rounded-xl bg-[var(--brand)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--brand-hover)]">{isEditing ? "Cập nhật item" : "Thêm item"}</button>
         </footer>
       </aside>
     </div>
@@ -104,5 +104,5 @@ export function LineItemDrawer({ item, nextLineNumber, onClose, onSave }: LineIt
 }
 
 function Field({ label, required = false, children }: { label: string; required?: boolean; children: React.ReactNode }) {
-  return <label className="block text-sm font-semibold text-slate-700"><span className="mb-1.5 block">{label}{required && <span className="ml-1 text-rose-500">*</span>}</span><div className="[&_input]:h-11 [&_input]:w-full [&_input]:rounded-lg [&_input]:border [&_input]:border-slate-200 [&_input]:px-3 [&_input]:text-sm [&_input]:font-normal [&_input]:outline-none [&_input:focus]:border-violet-400 [&_input:focus]:ring-2 [&_input:focus]:ring-violet-100 [&_select]:h-11 [&_select]:w-full [&_select]:rounded-lg [&_select]:border [&_select]:border-slate-200 [&_select]:bg-white [&_select]:px-3 [&_select]:text-sm [&_select]:font-normal [&_textarea]:w-full [&_textarea]:rounded-lg [&_textarea]:border [&_textarea]:border-slate-200 [&_textarea]:p-3 [&_textarea]:text-sm [&_textarea]:font-normal">{children}</div></label>;
+  return <label className="block text-sm font-semibold text-slate-700"><span className="mb-1.5 block">{label}{required && <span className="ml-1 text-rose-500">*</span>}</span><div className="[&_input]:h-11 [&_input]:w-full [&_input]:rounded-lg [&_input]:border [&_input]:border-slate-200 [&_input]:px-3 [&_input]:text-sm [&_input]:font-normal [&_input]:outline-none [&_input:focus]:border-brand-400 [&_input:focus]:ring-2 [&_input:focus]:ring-brand-100 [&_select]:h-11 [&_select]:w-full [&_select]:rounded-lg [&_select]:border [&_select]:border-slate-200 [&_select]:bg-white [&_select]:px-3 [&_select]:text-sm [&_select]:font-normal [&_textarea]:w-full [&_textarea]:rounded-lg [&_textarea]:border [&_textarea]:border-slate-200 [&_textarea]:p-3 [&_textarea]:text-sm [&_textarea]:font-normal">{children}</div></label>;
 }

@@ -1,0 +1,102 @@
+{
+  "type": "object",
+  "properties": {
+    "messageId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contractId": {
+      "const": "H11"
+    },
+    "schemaVersion": {
+      "const": 2
+    },
+    "correlationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "processedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "ACCEPTED",
+        "APPLIED",
+        "REJECTED",
+        "CONFLICT"
+      ]
+    },
+    "errorCode": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "messageId",
+    "contractId",
+    "schemaVersion",
+    "correlationId",
+    "processedAt",
+    "outcome",
+    "data"
+  ],
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "outcome": {
+          "const": "ACCEPTED"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "claimRef": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "claimRef"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "outcome",
+        "data"
+      ]
+    },
+    {
+      "properties": {
+        "outcome": {
+          "const": "REJECTED"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "reasonCode": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "reasonCode"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "outcome",
+        "data"
+      ]
+    }
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nexus:r2:H11:response"
+}

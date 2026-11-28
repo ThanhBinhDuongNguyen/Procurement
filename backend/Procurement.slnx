@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Procurement.Api/Procurement.Api.csproj" />
+  <Project Path="Procurement.Application/Procurement.Application.csproj" />
+  <Project Path="Procurement.Domain/Procurement.Domain.csproj" />
+  <Project Path="Procurement.Infrastructure/Procurement.Infrastructure.csproj" />
+  <Project Path="Procurement.Tests/Procurement.Tests.csproj" />
+</Solution>

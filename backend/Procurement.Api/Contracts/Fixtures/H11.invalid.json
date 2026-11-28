@@ -1,0 +1,23 @@
+{
+  "messageId": "messageId-demo",
+  "contractId": "H11",
+  "schemaVersion": 2,
+  "kind": "EVENT",
+  "source": "source-demo",
+  "target": "target-demo",
+  "legalEntityId": "legalEntityId-demo",
+  "correlationId": "correlationId-demo",
+  "occurredAt": "2026-11-16T08:00:00Z",
+  "recordedAt": "2026-11-16T08:00:00Z",
+  "data": {
+    "memoId": "memoId-demo",
+    "approvalRef": "approvalRef-demo",
+    "vendorId": "vendorId-demo",
+    "legalEntityId": "legalEntityId-demo",
+    "sourceCaseId": "sourceCaseId-demo",
+    "payableId": "payableId-demo",
+    "amountMinor": 1,
+    "currency": "VND",
+    "status": "APPROVED"
+  }
+}

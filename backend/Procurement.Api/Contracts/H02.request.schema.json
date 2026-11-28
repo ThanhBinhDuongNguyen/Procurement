@@ -1,0 +1,158 @@
+{
+  "type": "object",
+  "properties": {
+    "messageId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contractId": {
+      "const": "H02"
+    },
+    "schemaVersion": {
+      "const": 2
+    },
+    "kind": {
+      "const": "EVENT"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1
+    },
+    "legalEntityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "correlationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "recordedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "grnId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qcId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "poId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "poVersion": {
+          "type": "integer"
+        },
+        "warehouseId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "grnLineId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "poLineId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "skuId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "countedQty": {
+                "type": "string",
+                "pattern": "^\\d+(\\.\\d+)?$"
+              },
+              "acceptedQty": {
+                "type": "string",
+                "pattern": "^\\d+(\\.\\d+)?$"
+              },
+              "rejectedQty": {
+                "type": "string",
+                "pattern": "^\\d+(\\.\\d+)?$"
+              },
+              "serials": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "evidenceRef": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "grnLineId",
+              "poLineId",
+              "skuId",
+              "uom",
+              "countedQty",
+              "acceptedQty",
+              "rejectedQty",
+              "serials"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "grnId",
+        "qcId",
+        "poId",
+        "poVersion",
+        "warehouseId",
+        "lines"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "messageId",
+    "contractId",
+    "schemaVersion",
+    "kind",
+    "source",
+    "target",
+    "legalEntityId",
+    "correlationId",
+    "occurredAt",
+    "recordedAt",
+    "idempotencyKey",
+    "data"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nexus:r2:H02:request",
+  "title": "H02 request"
+}

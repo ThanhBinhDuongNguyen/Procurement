@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { ProcurementDashboard } from "@/features/procurement";
 
 export default function Home() {
-  redirect("/procurement/requests");
+  return <ProcurementDashboard />;
 }

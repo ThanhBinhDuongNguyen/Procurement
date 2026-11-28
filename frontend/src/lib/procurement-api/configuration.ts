@@ -1,0 +1,10 @@
+import { procurementFetch } from "./client";
+export type BudgetRow = { id: string; costCenter: string; currency: string; period: string; limitMinor: string; committedMinor: string; version: number };
+export type CatalogRow = { id: string; skuId: string; name: string; uom: string; quantityStep: string; purchasable: boolean; serialRequired: boolean; version: number };
+export type AuthorityRow = { id: string; warehouseId: string; mode: string; writer: string; frozen: boolean; checkpoint: string; version: number };
+export type SwitchProposal = { id: string; stage: string; version: number; proposedBy: string; checkpoint: string; manifestJson: string; mappingJson: string; approvedBy: string | null };
+export const budgets = (entity: string) => procurementFetch<BudgetRow[]>(`/policies/budgets?legalEntityId=${encodeURIComponent(entity)}`);
+export const catalog = (entity: string) => procurementFetch<CatalogRow[]>(`/catalog?legalEntityId=${encodeURIComponent(entity)}`);
+export const authorities = (entity: string) => procurementFetch<AuthorityRow[]>(`/sources?legalEntityId=${encodeURIComponent(entity)}`);
+export const proposals = (id: string) => procurementFetch<SwitchProposal[]>(`/sources/${id}/switch-proposals`);
+export const configure = (path: string, body: unknown) => procurementFetch(path, { method: "POST", body: JSON.stringify(body) });

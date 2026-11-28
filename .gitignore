@@ -1,5 +1,9 @@
 # Dependencies
 node_modules/
+.env
+backend/**/*.db
+backend/**/*.db-shm
+backend/**/*.db-wal
 **/node_modules/
 
 # Next.js build output
@@ -9,6 +13,10 @@ out/
 **/out/
 
 # Test and coverage output
+**/bin/
+**/obj/
+**/TestResults/
+docs/postman/results/
 coverage/
 **/coverage/
 

@@ -1,0 +1,5 @@
+import { procurementFetch } from "./client";
+export type AdvanceRow = { id: string; status: string; version: number; proposedBy: string; reviewedBy: string | null; reason: string; evidenceReference: string; currency: string; amountMinor: string; paidMinor: string; appliedMinor: string; unappliedMinor: string; sourceVersion: number | null; financeEvidence: string | null };
+export const listAdvances = (id: string) => procurementFetch<AdvanceRow[]>(`/orders/${id}/advances`);
+export const proposeAdvance = (id: string, expectedOrderVersion: number, amountMinor: number, reason: string, evidenceReference: string) => procurementFetch(`/orders/${id}/advances`, { method: "POST", body: JSON.stringify({ expectedOrderVersion, amountMinor, reason, evidenceReference }) });
+export const reviewAdvance = (id: string, decision: "approve" | "reject", expectedVersion: number, evidenceReference: string) => procurementFetch(`/advances/${id}/${decision}`, { method: "POST", body: JSON.stringify({ expectedVersion, evidenceReference }) });

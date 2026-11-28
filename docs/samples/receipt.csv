@@ -1,0 +1,2 @@
+grnId,qcId,poId,poLineId,skuId,countedQty,acceptedQty,rejectedQty,evidenceRef
+GRN-SAMPLE,QC-SAMPLE,PO-SAMPLE,EXT-L1,SKU-SAMPLE,98,96,2,sample-qc-evidence

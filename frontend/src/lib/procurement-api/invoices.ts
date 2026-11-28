@@ -1,0 +1,10 @@
+import { procurementFetch } from "./client";
+export type InvoiceRow = { id: string; invoiceNumber: string; purchaseOrderId: string; currency: string; version: number };
+export type InvoiceDetail = InvoiceRow & { evidenceReference: string; financeStatus: string | null; financeVersion: number | null; lines: { id: string; purchaseOrderLineId: string; quantity: string; unitPriceMinor: string; allocatedQty: string }[]; allocations: { id: string; receiptLineId: string; invoiceLineId: string; quantity: string }[] };
+export type MatchingPreview = { status: string; authority: string; policyVersion: number; unitPriceBasisPoints: number; invoiceVarianceLimitMinor: string; varianceMinor: string; lines: { invoiceLineId: string; eligibleQty: string; invoicedQty: string; status: string; reasonCode: string }[] };
+export const listInvoices = (entity: string) => procurementFetch<InvoiceRow[]>(`/invoices?legalEntityId=${encodeURIComponent(entity)}`);
+export const getInvoice = (id: string) => procurementFetch<InvoiceDetail>(`/invoices/${id}`);
+export const previewMatching = (id: string) => procurementFetch<MatchingPreview>(`/invoices/${id}/matching-preview`);
+export const recordInvoice = (body: unknown) => procurementFetch<InvoiceRow>("/invoices", { method: "POST", body: JSON.stringify(body) });
+export const allocateInvoice = (id: string, expectedVersion: number, receiptLineId: string, invoiceLineId: string, quantity: string) => procurementFetch(`/invoices/${id}/allocate`, { method: "POST", body: JSON.stringify({ expectedVersion, lines: [{ receiptLineId, invoiceLineId, quantity }] }) });
+export const reallocateInvoice = (id: string, expectedVersion: number, reason: string, evidenceReference: string, lines: { receiptLineId: string; invoiceLineId: string; quantity: string }[]) => procurementFetch(`/invoices/${id}/reallocate`, { method: "POST", body: JSON.stringify({ expectedVersion, reason, evidenceReference, lines }) });

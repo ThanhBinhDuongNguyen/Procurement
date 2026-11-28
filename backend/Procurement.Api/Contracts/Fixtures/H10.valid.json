@@ -1,0 +1,31 @@
+{
+  "messageId": "messageId-demo",
+  "contractId": "H10",
+  "schemaVersion": 2,
+  "kind": "EVENT",
+  "source": "source-demo",
+  "target": "target-demo",
+  "legalEntityId": "legalEntityId-demo",
+  "correlationId": "correlationId-demo",
+  "occurredAt": "2026-11-16T08:00:00Z",
+  "recordedAt": "2026-11-16T08:00:00Z",
+  "idempotencyKey": "idempotencyKey-demo",
+  "data": {
+    "matchId": "matchId-demo",
+    "matchVersion": 1,
+    "poId": "poId-demo",
+    "invoiceId": "invoiceId-demo",
+    "currency": "VND",
+    "lines": [
+      {
+        "poLineId": "poLineId-demo",
+        "grnLineIds": [],
+        "eligibleQty": "1",
+        "invoicedQty": "1",
+        "eligibleMinor": 1,
+        "varianceMinor": 1
+      }
+    ],
+    "status": "MATCHED"
+  }
+}

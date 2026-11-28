@@ -1,0 +1,13 @@
+import { procurementFetch } from "./client";
+
+export type RequestApiDto = { id: string; code: string; status: string; costCenter: string; currency: string; needByUtc: string; version: number; lineCount: number };
+export type CreateRequestApi = { legalEntityId: string; code: string; costCenter: string; currency: string; needByUtc: string; demandReference?: string; splitReason?: string; unknownPriceReason?: string; lines: { skuId: string; uom: string; quantity: string; unitPriceMinor: string }[] };
+export const listRequests = (legalEntityId: string) => procurementFetch<RequestApiDto[]>(`/requests?legalEntityId=${encodeURIComponent(legalEntityId)}`);
+export const createRequest = (body: CreateRequestApi) => procurementFetch<RequestApiDto>("/requests", { method: "POST", body: JSON.stringify(body) });
+export const submitRequest = (id: string, expectedVersion: number) => procurementFetch<RequestApiDto>(`/requests/${id}/submit`, { method: "POST", body: JSON.stringify({ expectedVersion }) });
+export const decideRequest = (id: string, action: "approve" | "reject", expectedVersion: number, reason: string) => procurementFetch<RequestApiDto>(`/requests/${id}/${action}`, { method: "POST", body: JSON.stringify({ expectedVersion, reason }) });
+export type RequestDetailApi = RequestApiDto & { createdBy: string; legalEntityId: string; demandReference: string | null; splitReason: string | null; unknownPriceReason: string | null; priceExceptions: { id: string; requestRevisionId: string; acceptedBy: string; reason: string; evidenceReference: string; recordedAtUtc: string }[]; lines: { id: string; skuId: string; uom: string; quantity: string; unitPriceMinor: string }[]; revisions: { id: string; requestVersion: number; submittedBy: string; recordedAtUtc: string; approvalPolicyVersion: number; requiredApprovalRole: string; demandAmountMinor: string }[] };
+export const acceptPriceException = (id: string, expectedVersion: number, evidenceReference: string) => procurementFetch(`/requests/${id}/accept-price-exception`, { method: "POST", body: JSON.stringify({ expectedVersion, evidenceReference }) });
+export const getRequest = (id: string) => procurementFetch<RequestDetailApi>(`/requests/${encodeURIComponent(id)}`);
+export const updateRequest = (id: string, body: Omit<CreateRequestApi, "legalEntityId" | "code"> & { expectedVersion: number; reason: string }) => procurementFetch<RequestApiDto>(`/requests/${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify(body) });
+export const cancelRequest = (id: string, expectedVersion: number, reason: string) => procurementFetch(`/requests/${id}/cancel`, { method: "POST", body: JSON.stringify({ expectedVersion, reason }) });

@@ -1,0 +1,162 @@
+{
+  "type": "object",
+  "properties": {
+    "messageId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contractId": {
+      "const": "H09"
+    },
+    "schemaVersion": {
+      "const": 2
+    },
+    "kind": {
+      "const": "EVENT"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1
+    },
+    "legalEntityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "correlationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "recordedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "rmaId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qcId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "grnId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "orderLineId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "skuId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qty": {
+          "type": "string",
+          "pattern": "^\\d+(\\.\\d+)?$"
+        },
+        "observedSerials": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "disposition": {
+          "type": "string",
+          "enum": [
+            "RESTOCK",
+            "QUARANTINE",
+            "REPAIR",
+            "RTV",
+            "SCRAP"
+          ]
+        },
+        "defectParty": {
+          "type": "string",
+          "enum": [
+            "UNKNOWN",
+            "CUSTOMER",
+            "CARRIER",
+            "VENDOR",
+            "SHOP"
+          ]
+        },
+        "evidenceRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "vendorId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "poLineId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nervMinor": {
+          "type": "integer"
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "rmaId",
+        "qcId",
+        "grnId",
+        "orderLineId",
+        "skuId",
+        "qty",
+        "observedSerials",
+        "disposition",
+        "defectParty",
+        "evidenceRef"
+      ],
+      "additionalProperties": false,
+      "dependentRequired": {
+        "nervMinor": [
+          "currency"
+        ],
+        "currency": [
+          "nervMinor"
+        ]
+      }
+    }
+  },
+  "required": [
+    "messageId",
+    "contractId",
+    "schemaVersion",
+    "kind",
+    "source",
+    "target",
+    "legalEntityId",
+    "correlationId",
+    "occurredAt",
+    "recordedAt",
+    "idempotencyKey",
+    "data"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nexus:r2:H09:request",
+  "title": "H09 request"
+}

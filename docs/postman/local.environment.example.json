@@ -1,0 +1,47 @@
+{
+  "name": "Procurement local (fill credentials)",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5111",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "adminUser",
+      "value": "admin",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "adminPassword",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "buyerUser",
+      "value": "buyer",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "buyerPassword",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "reviewerUser",
+      "value": "reviewer",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "reviewerPassword",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    }
+  ]
+}

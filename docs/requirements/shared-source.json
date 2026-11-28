@@ -1,0 +1,3367 @@
+{
+  "source": "E:\\7 Project\\docs\\NexusOMS_6_Phan_He_Build (4)\\00_Hop_dong_chung.xlsx",
+  "sha256": "248c1e8869132048cf5089c6f6d4b38edb5de1957a831466f39fbd96c0dd7cab",
+  "sheets": [
+    {
+      "name": "Bat dau",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "NexusOMS · hợp đồng chung"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Dùng cùng sáu file phân hệ."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Mục",
+            "B4": "Cách sử dụng"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "Điều phối",
+            "B5": "Chốt phiên bản hợp đồng tại workbook tổng. Thay đổi contract phải thông báo cả bên gửi và bên nhận."
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "Thứ tự",
+            "B6": "Chốt hợp đồng chung trước. Sáu product build/test riêng song song. Tích hợp TikTok một kho trước; các kênh khác nghiệm thu riêng."
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "Nguồn chuẩn",
+            "B7": "https://chatgpt.com/library?file_id=libfile_c942b5ba6eb08191b2e853066cef6d52&account_id=personal"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "Quy ước",
+            "B8": "Các bản tách là snapshot của đặc tả và wireframe; route/menu/ACL cần đối chiếu repo khi triển khai."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nguon va ca kiem",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Nguồn người dùng và cách dùng khi build"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Mở liên kết nguồn để dùng dữ liệu gốc. Gói chứa đặc tả và hướng dẫn thử."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Nguồn",
+            "B4": "Trạng thái",
+            "C4": "Dữ liệu có gì và cách dùng",
+            "D4": "Đặc tả / ca kiểm",
+            "E4": "Link nguồn"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "CSV đơn hoàn tất",
+            "B5": "Đã đối chiếu",
+            "C5": "122 đơn. Dùng kiểm nhập đơn, đơn đã giao và tình huống hoàn trong đơn hoàn tất.",
+            "D5": "PIM-03, OMS-01/02, FIN-02",
+            "E5": "https://chatgpt.com/library?file_id=libfile_c8a5ef3f1b748191b0f2c7bd0578609e&account_id=personal"
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "CSV đơn đã hủy",
+            "B6": "Đã đối chiếu",
+            "C6": "115 đơn hủy, có 5 đơn có Shipped Time. Kiểm nhánh ngoại lệ giao/hủy.",
+            "D6": "OMS-03, WMS-03, AC04",
+            "E6": "https://chatgpt.com/library?file_id=libfile_2d29b0e1c92881919626282a1bcf9795&account_id=personal"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "CSV tên undefined",
+            "B7": "Đã đối chiếu",
+            "C7": "5 đơn trùng file hủy. Dùng làm dữ liệu nhập chồng.",
+            "D7": "OMS-01, AC01",
+            "E7": "https://chatgpt.com/library?file_id=libfile_78a1041cbd948191b157f85f89e61537&account_id=personal"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "Excel income TikTok",
+            "B8": "Đã đối chiếu",
+            "C8": "Chi tiết giao dịch mẫu 328.642 VND và lịch sử rút. Trùng số tiền không đủ để tự xác nhận nối với payout/bank.",
+            "D8": "FIN-01–03, AC06",
+            "E8": "https://chatgpt.com/library?file_id=libfile_6c2ac6d65a8881918e3a70468ad4f0ae&account_id=personal"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "Ảnh phân tích quyết toán",
+            "B9": "Đã đối chiếu",
+            "C9": "417.100 − 91.677 = 325.423 VND. Đây là giao dịch khác dòng trong Excel income.",
+            "D9": "FIN-02, AC06",
+            "E9": "https://chatgpt.com/library?file_id=libfile_9c4311c3e7cc8191b41ea151e127b803&account_id=personal"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "TikTok Shop Postman",
+            "B10": "Tài liệu tích hợp",
+            "C10": "Có Get Order Detail, Search Settlements, Get Order Settlements. Quyền thật và payload thật cần kiểm khi làm API.",
+            "D10": "OMS, Finance · sau đợt CSV",
+            "E10": "https://chatgpt.com/library?file_id=libfile_7fd338fe2d2c8191892efcc0fd2e09ef&account_id=personal"
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "A11": "Shopee Postman",
+            "B11": "Tài liệu tích hợp",
+            "C11": "Có Order Detail và các request mẫu liên quan hủy/hoàn. Dùng để thiết kế adapter ở đợt triển khai Shopee.",
+            "D11": "OMS, WMS/RMA · đợt sau",
+            "E11": "https://chatgpt.com/library?file_id=libfile_eb4c5138c9488191bbfdfd6dd5a07e4e&account_id=personal"
+          }
+        },
+        {
+          "row": 12,
+          "cells": {
+            "A12": "Mẫu Excel kho và SKU map",
+            "B12": "Chờ shop",
+            "C12": "Cần tồn đầu kỳ và ít nhất một cặp Shop + SKU ID sàn ↔ SKU nội bộ đã xác minh.",
+            "D12": "PIM-03, WMS-01, AC02"
+          }
+        },
+        {
+          "row": 13,
+          "cells": {
+            "A13": "Bộ đơn → payout → sao kê cùng kỳ",
+            "B13": "Chờ shop",
+            "C13": "Cần khóa/chứng cứ nối và dòng ngân hàng tương ứng để nghiệm thu ghép tiền thực.",
+            "D13": "FIN-03, AC06"
+          }
+        },
+        {
+          "row": 14,
+          "cells": {
+            "A14": "Bằng chứng kho giao/nhận, QC và quyền duyệt",
+            "B14": "Chờ shop",
+            "C14": "Xác nhận mốc tài xế nhận, người nhận/QC hàng hoàn, người thao tác Seller Center.",
+            "D14": "OMS-03, WMS-02/03, AC03–05"
+          }
+        },
+        {
+          "row": 15,
+          "cells": {
+            "A15": "Chi phí Ads, booking, livestream",
+            "B15": "Chờ shop",
+            "C15": "Cần mẫu cùng kỳ có shop/kênh, chi, campaign nếu có và cửa sổ attribution.",
+            "D15": "GRO-01–04"
+          }
+        },
+        {
+          "row": 16,
+          "cells": {
+            "A16": "PO, phiếu nhận/QC và chứng cứ giao bù NCC",
+            "B16": "Mô phỏng hiện có",
+            "C16": "Sim P2P dùng số minh họa. Cần mẫu thật để nghiệm thu nếu đưa mua hàng vào vận hành.",
+            "D16": "PROC-02–04, AC07"
+          }
+        },
+        {
+          "row": 17,
+          "cells": {
+            "A17": "3 Excel xuất đơn",
+            "B17": "Chỉ header",
+            "C17": "Ba file Excel xuất đơn đã kiểm chỉ có hàng tiêu đề. Bộ dữ liệu chạy thử dùng ba CSV.",
+            "D17": "OMS · kiểm định dạng rỗng"
+          }
+        },
+        {
+          "row": 18,
+          "cells": {
+            "A18": "Ba ảnh masterclass",
+            "B18": "Đã chuyển thành quyết định quản trị",
+            "C18": "Chuẩn hóa kho, đo năng suất, AI hỗ trợ đối soát/ngoại lệ. Gấp đôi tải và giảm 50% định phí là giả thuyết, cần baseline trước/sau.",
+            "D18": "Ban chot, KPI va AI",
+            "E18": "https://chatgpt.com/library?file_id=libfile_01d5a7e42d9c8191a108c0d66f7b3bd1&account_id=personal\nhttps://chatgpt.com/library?file_id=libfile_c8123cfb8f908191aca62b504363925a&account_id=personal\nhttps://chatgpt.com/library?file_id=libfile_cf723c0f37a08191b971308c6f594820&account_id=personal"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nguon playbook",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "13 tệp Word tham chiếu"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Tra mã Dxx và mục được dẫn tại từng BR. D01 và D02 trùng nội dung, cùng một căn cứ nghiệp vụ."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Mã",
+            "B4": "Phạm vi",
+            "C4": "Nội dung dùng trong workbook",
+            "D4": "Nơi bổ sung",
+            "E4": "Tên tài liệu",
+            "F4": "Mở tài liệu"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "D01",
+            "B5": "PIM",
+            "C5": "Giá mục tiêu, BOM/Design Freeze, catalog, CDE/CDM, bao bì, DQ, SOP",
+            "D5": "PIM BR, KPI, Quyết định",
+            "E5": "Cam-Nang-Van-Hanh-Kien-Truc-PIM-Catalog (1).docx",
+            "F5": "https://chatgpt.com/library?file_id=libfile_8b6cbced622481919ab23a9dec156905&account_id=personal"
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "D02",
+            "B6": "PIM",
+            "C6": "Nội dung document.xml giống D01; giữ cả hai đường dẫn nguồn",
+            "D6": "Cùng nội dung D01",
+            "E6": "Cam-Nang-Van-Hanh-Kien-Truc-PIM-Catalog.docx",
+            "F6": "https://chatgpt.com/library?file_id=libfile_bb4f713d8dd881919977cc8cd7d15ebd&account_id=personal"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "D03",
+            "B7": "GRO / OMS",
+            "C7": "Phễu, định vị, lifecycle, CLV, lead scoring, tracking, ACL, events, guardrail",
+            "D7": "GRO BR, OMS BR, KPI, Quyết định",
+            "E7": "Cam_Nang_Chien_Luoc_Tang_Truong_Va_Dac_Ta_Ky_Thuat_MarTech.docx",
+            "F7": "https://chatgpt.com/library?file_id=libfile_9736d585a0f8819195acf3baaafb0280&account_id=personal"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "D04",
+            "B8": "GRO",
+            "C8": "Offer, handoff, SLA, experiment, cohort, PMF, thuê bao, NRR",
+            "D8": "GRO BR, KPI, Quyết định",
+            "E8": "Cam_Nang_Chien_Luoc_Tang_Truong_Va_Pheu_Ban_Hang_Master_Pl.docx",
+            "F8": "https://chatgpt.com/library?file_id=libfile_3f63d8fd0a1c81919eebb930b779fc6b&account_id=personal"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "D05",
+            "B9": "FIN / PROC",
+            "C9": "Vốn lưu động, giá thành, SoD, DoA, gian lận, sổ kế toán và kinh nghiệm kiểm toán",
+            "D9": "FIN/PROC BR, KPI, Quyết định",
+            "E9": "Cam_Nang_Quan_Tri_Tai_Chinh_Kiem_Soat_Noi_Bo.docx",
+            "F9": "https://chatgpt.com/library?file_id=libfile_015303203ef08191b364da0b1aff4e8d&account_id=personal"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "D06",
+            "B10": "WMS / PROC",
+            "C10": "Inbound, slotting, outbound, RMA, NERV, kiểm toán, dữ liệu và handoffs",
+            "D10": "WMS/PROC BR, KPI, Quyết định",
+            "E10": "Cam_Nang_Van_Hanh_Kiem_Toan_WMS_RMA_Toan_Tap.docx",
+            "F10": "https://chatgpt.com/library?file_id=libfile_d3a119b5ee8c8191ac388a992eba0965&account_id=personal"
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "A11": "D07",
+            "B11": "OMS",
+            "C11": "Ingestion, ATP, routing, split, state, outbox, data warehouse và scale",
+            "D11": "OMS BR, Luồng, KPI, Quyết định",
+            "E11": "Master_OMS_Core_Architecture_Playbook.docx",
+            "F11": "https://chatgpt.com/library?file_id=libfile_e1c3cb18cc308191a6ed5216ec1919fc&account_id=personal"
+          }
+        },
+        {
+          "row": 12,
+          "cells": {
+            "A12": "D08",
+            "B12": "PROC / WMS",
+            "C12": "TCO, Cpk, đàm phán, hợp đồng, forecast, OTB, receive, reverse, risk và đa nguồn",
+            "D12": "PROC/WMS BR, KPI, Quyết định",
+            "E12": "Master_Supply_Chain_Playbook_Specification_v2.docx",
+            "F12": "https://chatgpt.com/library?file_id=libfile_612727c9f0348191aaf8df1f74bcc1e2&account_id=personal"
+          }
+        },
+        {
+          "row": 13,
+          "cells": {
+            "A13": "D09",
+            "B13": "OMS / PIM / GRO / FIN",
+            "C13": "CRO, catalog, giá sàn, ATP, routing, RMA, settlement, FSM và Saga",
+            "D13": "BR 4 nhóm, Luồng, KPI, Quyết định",
+            "E13": "bach-khoa-toan-thu-van-hanh-kenh-ban-oms.docx",
+            "F13": "https://chatgpt.com/library?file_id=libfile_58d2390d50e08191a446c7fc8a2181bc&account_id=personal"
+          }
+        },
+        {
+          "row": 14,
+          "cells": {
+            "A14": "D10",
+            "B14": "OMS / PIM / WMS / FIN",
+            "C14": "Phễu D2C, rate limit, giá/voucher, fraud hold, cân kiện và payout",
+            "D14": "BR 4 nhóm, Luồng, Quyết định",
+            "E14": "cam-nang-van-hanh-kenh-ban-oms-toan-tap.docx",
+            "F14": "https://chatgpt.com/library?file_id=libfile_fc0e343b1adc81919a154c59a4d0bd99&account_id=personal"
+          }
+        },
+        {
+          "row": 15,
+          "cells": {
+            "A15": "D11",
+            "B15": "FIN / PROC",
+            "C15": "CCC, chi phí, ngân hàng, SoD, fraud analytics, quy trình đóng kỳ",
+            "D15": "FIN/PROC BR, KPI, Quyết định",
+            "E15": "master-finance-and-control-playbook.docx",
+            "F15": "https://chatgpt.com/library?file_id=libfile_cb32c4782e5881918ff22f8db6eddb07&account_id=personal"
+          }
+        },
+        {
+          "row": 16,
+          "cells": {
+            "A16": "D12",
+            "B16": "OMS / WMS / FIN",
+            "C16": "Nhập đơn, ATP, trạng thái, routing, DDL, events, bitemporal, bù trừ",
+            "D16": "OMS/WMS/FIN BR, Luồng, KPI, Quyết định",
+            "E16": "master-oms-core-architecture.docx",
+            "F16": "https://chatgpt.com/library?file_id=libfile_6b46ad5171888191917b85288e0ac6d5&account_id=personal"
+          }
+        },
+        {
+          "row": 17,
+          "cells": {
+            "A17": "D13",
+            "B17": "WMS / PROC / FIN",
+            "C17": "Nhận mù, Cubiscan, cross-dock, WIP, cân, serial, NERV và thu hồi NCC",
+            "D17": "WMS/PROC/FIN BR, KPI, Quyết định",
+            "E17": "master-wms-rma-handbook.docx",
+            "F17": "https://chatgpt.com/library?file_id=libfile_1249a268d90c8191a604ae47cf35fc3e&account_id=personal"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Do phu Word",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Độ phủ tài liệu Word theo phân hệ"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Giữ mọi đoạn có nội dung và từng dòng bảng. Trường hợp chưa rõ mức áp dụng giữ ở dạng tham chiếu."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Nguồn",
+            "B4": "Gói lưu nội dung",
+            "C4": "Dòng nguồn giữ lại",
+            "D4": "Dòng loại",
+            "E4": "Phạm vi liên phân hệ",
+            "F4": "Link Word / kết quả lọc"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "D01",
+            "B5": "02_PIM / Word D01",
+            "C5": "126",
+            "D5": "0",
+            "E5": "PIM",
+            "F5": "https://chatgpt.com/library?file_id=libfile_8b6cbced622481919ab23a9dec156905&account_id=personal"
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "D02",
+            "B6": "02_PIM / Word D01",
+            "C6": "0",
+            "D6": "1 bản trùng",
+            "E6": "PIM",
+            "F6": "https://chatgpt.com/library?file_id=libfile_bb4f713d8dd881919977cc8cd7d15ebd&account_id=personal"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "D03",
+            "B7": "05_Growth / Word D03",
+            "C7": "109",
+            "D7": "0",
+            "E7": "GRO / OMS",
+            "F7": "https://chatgpt.com/library?file_id=libfile_9736d585a0f8819195acf3baaafb0280&account_id=personal"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "D04",
+            "B8": "05_Growth / Word D04",
+            "C8": "138",
+            "D8": "0",
+            "E8": "GRO",
+            "F8": "https://chatgpt.com/library?file_id=libfile_3f63d8fd0a1c81919eebb930b779fc6b&account_id=personal"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "D05",
+            "B9": "06_Finance / Word D05",
+            "C9": "121",
+            "D9": "0",
+            "E9": "FIN / PROC",
+            "F9": "https://chatgpt.com/library?file_id=libfile_015303203ef08191b364da0b1aff4e8d&account_id=personal"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "D06",
+            "B10": "04_WMS_RMA / Word D06",
+            "C10": "155",
+            "D10": "0",
+            "E10": "WMS / PROC",
+            "F10": "https://chatgpt.com/library?file_id=libfile_d3a119b5ee8c8191ac388a992eba0965&account_id=personal"
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "A11": "D07",
+            "B11": "03_OMS / Word D07",
+            "C11": "108",
+            "D11": "0",
+            "E11": "OMS",
+            "F11": "https://chatgpt.com/library?file_id=libfile_e1c3cb18cc308191a6ed5216ec1919fc&account_id=personal"
+          }
+        },
+        {
+          "row": 12,
+          "cells": {
+            "A12": "D08",
+            "B12": "01_Procurement / Word D08",
+            "C12": "151",
+            "D12": "0",
+            "E12": "PROC / WMS",
+            "F12": "https://chatgpt.com/library?file_id=libfile_612727c9f0348191aaf8df1f74bcc1e2&account_id=personal"
+          }
+        },
+        {
+          "row": 13,
+          "cells": {
+            "A13": "D09",
+            "B13": "03_OMS / Word D09",
+            "C13": "121",
+            "D13": "0",
+            "E13": "OMS / PIM / GRO / FIN",
+            "F13": "https://chatgpt.com/library?file_id=libfile_58d2390d50e08191a446c7fc8a2181bc&account_id=personal"
+          }
+        },
+        {
+          "row": 14,
+          "cells": {
+            "A14": "D10",
+            "B14": "03_OMS / Word D10",
+            "C14": "117",
+            "D14": "0",
+            "E14": "OMS / PIM / WMS / FIN",
+            "F14": "https://chatgpt.com/library?file_id=libfile_fc0e343b1adc81919a154c59a4d0bd99&account_id=personal"
+          }
+        },
+        {
+          "row": 15,
+          "cells": {
+            "A15": "D11",
+            "B15": "06_Finance / Word D11",
+            "C15": "100",
+            "D15": "0",
+            "E15": "FIN / PROC",
+            "F15": "https://chatgpt.com/library?file_id=libfile_cb32c4782e5881918ff22f8db6eddb07&account_id=personal"
+          }
+        },
+        {
+          "row": 16,
+          "cells": {
+            "A16": "D12",
+            "B16": "03_OMS / Word D12",
+            "C16": "219",
+            "D16": "0",
+            "E16": "OMS / WMS / FIN",
+            "F16": "https://chatgpt.com/library?file_id=libfile_6b46ad5171888191917b85288e0ac6d5&account_id=personal"
+          }
+        },
+        {
+          "row": 17,
+          "cells": {
+            "A17": "D13",
+            "B17": "04_WMS_RMA / Word D13",
+            "C17": "111",
+            "D17": "0",
+            "E17": "WMS / PROC / FIN",
+            "F17": "https://chatgpt.com/library?file_id=libfile_1249a268d90c8191a604ae47cf35fc3e&account_id=personal"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Muc loai Word",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Các mục lọc khi trích Word"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Ô trống không được tính là mục nguồn. Nội dung chưa chốt phạm vi được giữ ở các tab Word."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Nguồn",
+            "B4": "Vị trí",
+            "C4": "Lý do"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "D02",
+            "B5": "Toàn bộ bản trùng",
+            "C5": "Nội dung Word trùng D01; giữ link và một bản nội dung."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ban chot",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Bản chốt r2"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Đặc tả triển khai r2. Dữ liệu minh họa không phải kết quả vận hành thật."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Hạng mục",
+            "B4": "Quyết định",
+            "C4": "Giới hạn",
+            "D4": "Chủ trì"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "Phạm vi sửa tài liệu",
+            "B5": "Đã được người dùng đồng ý thực hiện",
+            "C5": "Không phải nghiệm thu phần mềm hoặc cho phép deploy",
+            "D5": "BA"
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "Build độc lập",
+            "B6": "Sáu product có thể build song song sau chốt interface",
+            "C6": "Chạy riêng cần importer/catalog/authority thích hợp",
+            "D6": "Dev"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "UAT tích hợp đầu",
+            "B7": "Một shop TikTok, một kho, CSV",
+            "C7": "Shopee và D2C có kỳ nghiệm thu riêng",
+            "D7": "Ops"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "Nguồn có thẩm quyền",
+            "B8": "Theo Quyen so huu; reservation qua H14",
+            "C8": "Cấm hai writer cho cùng kho",
+            "D8": "OMS/WMS"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "Trạng thái hoàn thành",
+            "B9": "Đặc tả đã cập nhật; test schema được ghi riêng",
+            "C9": "Chưa chạy repo, live API, UAT shop hoặc kiểm pháp lý mới",
+            "D9": "BA/Dev"
+          }
+        }
+      ]
+    },
+    {
+      "name": "UI Tong quan",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Giao diện tham chiếu NexusOMS"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "r2: 48 đặc tả màn hình (8/product). Sáu wireframe gốc là minh họa; xem Luong UI tại từng gói."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Tab",
+            "B4": "Phân hệ",
+            "C4": "Mẫu trọng tâm",
+            "D4": "Nguồn tham chiếu",
+            "E4": "Điểm áp dụng"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "UI PROC",
+            "B5": "Mua hàng",
+            "C5": "Yêu cầu mua và PO",
+            "D5": "Precoro · Matching Process\nhttps://help.precoro.com/matching-process",
+            "E5": "Đối chiếu theo PO, phiếu nhận và hóa đơn. Đưa số chênh cạnh dữ liệu nguồn."
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "UI PIM",
+            "B6": "Danh mục",
+            "C6": "Danh mục SKU và ánh xạ",
+            "D6": "Akeneo · Product Completeness\nhttps://help.akeneo.com/v7-your-first-steps-with-akeneo/v7-understand-product-completeness",
+            "E6": "Độ đầy đủ theo kênh, theo biến thể và chỉnh chi tiết tại product form."
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "UI OMS",
+            "B7": "Đơn hàng",
+            "C7": "Chi tiết đơn và kiện",
+            "D7": "Shopify Admin · Order Details\nhttps://help.shopify.com/en/manual/fulfillment/managing-orders/managing-order-details",
+            "E7": "Chi tiết đơn với dữ liệu đơn và thao tác fulfillment. NexusOMS tách thêm trạng thái kiện, hoàn và tiền."
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "UI WMS",
+            "B8": "Kho và hàng hoàn",
+            "C8": "Nhận kiện hoàn và kiểm định",
+            "D8": "Odoo · Barcode Receipts and Deliveries\nhttps://www.odoo.com/documentation/master/applications/inventory_and_mrp/barcode/operations/receipts_deliveries.html",
+            "E8": "Khu thao tác quét nhận/xuất. Quyết định QC/cách ly theo mẫu Dynamics 365 trong Chuan ben ngoai."
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "UI GRO",
+            "B9": "Marketing và Growth",
+            "C9": "Hiệu quả kênh và hàng chờ đề xuất",
+            "D9": "TikTok Ads Manager · Custom Reports\nhttps://ads.tiktok.com/resources/help/article/create-manage-reports",
+            "E9": "Trình chọn chiều phân tích và chỉ số. NexusOMS ghép thêm kết quả OMS/Finance."
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "UI FIN",
+            "B10": "Tài chính",
+            "C10": "Đối soát đơn, payout và ngân hàng",
+            "D10": "A2X · Settlements and Posting\nhttps://support.a2xaccounting.com/en/articles/6997538-step-by-step-guide-posting-your-a2x-summaries-to-quickbooks-online-xero-netsuite-or-sage",
+            "E10": "Danh sách đợt quyết toán, xem chi tiết trước khi post. Ghép sao kê theo mẫu NetSuite trong Chuan ben ngoai."
+          }
+        }
+      ]
+    },
+    {
+      "name": "UI Quy uoc",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Điều hướng, trạng thái và triển khai"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Dùng song song với Ban chot, Handoff, BR và Nghiem thu dot 1."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Mục",
+            "B4": "Quy ước bàn giao"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "Điều hướng Ocean UI",
+            "B5": "Giữ menu, layout và role hiện hữu. Tên tab UI mô tả nghiệp vụ; khi vào repo, map từng màn hình vào route và menu Ocean tương ứng. Không coi mã UI là route mới."
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "Điều hướng giữa phân hệ",
+            "B6": "OMS chi tiết đơn → lệnh và kiện ở WMS → hồ sơ RMA → quyết toán theo đơn ở Finance. PO đi từ Procurement → phiếu nhận ở WMS → đối chiếu ở Finance. PIM cấp mapping. Growth mở chứng cứ đơn và tiền ở nguồn tương ứng."
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "Trạng thái dùng chung",
+            "B7": "Hiện trạng thái nguồn và nội bộ theo nhãn riêng. Có loading, danh sách rỗng, lỗi tải và lỗi quyền. Lỗi có đối tượng, lý do, bước tiếp theo. Nút hành động chỉ hiện theo quyền và điều kiện trạng thái."
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "Ưu tiên build",
+            "B8": "OMS-01–04, PIM-03, WMS-02–04 và FIN-01–04 đi theo lát cắt một shop TikTok, một kho, CSV. Phạm vi dự án toàn phần tra tab Ban chot. Thứ tự đợt đầu tách khỏi mức Must/Should/Could của từng phân hệ."
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "Màn hình kho trên thiết bị cầm tay",
+            "B9": "Ưu tiên một cột: mã kiện/SKU → quét hoặc nhập → xác nhận lượng và bằng chứng → thao tác chính cố định phía dưới. Giữ khả năng sửa lỗi quét, khóa gửi lại khi đang xử lý và phản hồi rõ sau thao tác."
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "Quyền và dữ liệu",
+            "B10": "Tên role trong đặc tả là vai trò nghiệp vụ để map vào ACL hiện có. Người không có quyền không thể đổi dữ liệu qua API. Dữ liệu khách hàng và chứng từ chỉ hiển thị theo scope đã cấp."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Master IDs",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Bản đồ định danh"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "ID nội bộ là bất biến. Ánh xạ ID nguồn luôn kèm hệ thống phát và phạm vi shop hoặc pháp nhân."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Thực thể",
+            "B4": "Khóa chuẩn",
+            "C4": "Chủ sở hữu",
+            "D4": "Quan hệ và phạm vi"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "Hàng hóa",
+            "B5": "productId, skuId, uom, serial",
+            "C5": "PIM / WMS",
+            "D5": "PIM giữ SKU/UOM. WMS giữ vòng đời serial và vị trí; serial đi kèm SKU khi không duy nhất toàn cục."
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "Listing",
+            "B6": "channel, shopId, listingId, variantId, mappingVersion",
+            "C6": "PIM",
+            "D6": "Mapping về skuId theo phiên bản. Lưu snapshot trên orderLine."
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "Mua hàng",
+            "B7": "legalEntityId, vendorId, poId, poLineId, poVersion",
+            "C7": "PROC",
+            "D7": "GRN và invoice đều nối vào PO line; không match theo mô tả SKU."
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "Nhận hàng",
+            "B8": "warehouseId, grnId, grnLineId, qcId",
+            "C8": "WMS",
+            "D8": "Mỗi dòng GRN nối PO line. Qty cùng UOM; kết quả QC tham chiếu chứng cứ."
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "Đơn bán",
+            "B9": "legalEntityId, shopId, sourceOrderId, orderId, orderLineId",
+            "C9": "OMS",
+            "D9": "Unique order theo nguồn trong pháp nhân và shop. Dòng hoặc kiện là mức xử lý hủy, hoàn và đối soát."
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "Giữ chỗ và kiện",
+            "B10": "reservationId, fulfillmentId, warehouseId, packageId, AWB",
+            "C10": "OMS / WMS",
+            "D10": "Một order có thể nhiều fulfillment hoặc kiện nếu policy cho phép. AWB là mã nguồn, dùng kèm phạm vi kênh."
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "A11": "Hoàn trả",
+            "B11": "rmaId, orderLineId, qcId, refundId, sourceRefundId",
+            "C11": "OMS / WMS / FIN",
+            "D11": "QC theo lần nhận; refund là trạng thái tài chính riêng, liên kết RMA khi có."
+          }
+        },
+        {
+          "row": 12,
+          "cells": {
+            "A12": "Công nợ và tiền",
+            "B12": "invoiceId, payableId, memoId, payoutId, bankTxnId",
+            "C12": "FIN",
+            "D12": "Payout đi theo shop và currency. Bank ID theo tài khoản. Memo liên kết claim và payable."
+          }
+        },
+        {
+          "row": 13,
+          "cells": {
+            "A13": "Quảng cáo",
+            "B13": "platform, adAccountId, campaignId, eventId",
+            "C13": "Growth",
+            "D13": "Nối orderId qua bằng chứng attribution. Revenue vẫn có thể chưa gán."
+          }
+        }
+      ]
+    },
+    {
+      "name": "State Map",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Bản đồ trạng thái theo thực thể"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Mỗi dòng là một máy trạng thái. Dùng trạng thái cấp dòng, kiện, RMA và sổ để xử lý kết quả từng phần."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Thực thể / owner",
+            "B4": "Luồng chuẩn",
+            "C4": "Nhánh ngoại lệ",
+            "D4": "Điều kiện đóng"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "PR / PO · PROC",
+            "B5": "PR Draft → Approved → Awarded → PO Issued → Received → Closed",
+            "C5": "Rejected, Cancelled, Partial, Short-closed, Match hold",
+            "D5": "Đã xử lý lượng mở và ngoại lệ chứng từ."
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "Listing · PIM",
+            "B6": "Draft → Enriched → Ready → Approved → Exported; PublishedExternal khi có chứng cứ nguồn",
+            "C6": "Partial, Validation error, Withdrawn, Superseded",
+            "D6": "Mapping có hiệu lực độc lập với trạng thái đã đăng lên sàn; không tự coi xuất CSV là Published."
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "Order / fulfillment · OMS",
+            "B7": "Received → Normalized → Reserved → Released → Handed over → Delivered",
+            "C7": "AllocationHold, Cancelled pre-handover, Delivery failed, Return pending",
+            "D7": "Financially closed dựa trên Finance outcome; theo dõi cấp dòng/kiện."
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "Receipt / package · WMS",
+            "B8": "Count frozen → QC accepted → Put-away; Picked → Packed → Handed over",
+            "C8": "Recount, Quarantine, Short-pick, Rework, Unpicked",
+            "D8": "Stock movement duy nhất và có chứng cứ vật lý."
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "RMA · OMS/WMS",
+            "B9": "Authorized → Physically received → QC decided → Disposed",
+            "C9": "Serial mismatch, Quarantine, Vendor dispute",
+            "D9": "Đóng vật lý và xác nhận hoàn/bù trừ theo hồ sơ."
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "Campaign analysis · Growth",
+            "B10": "Imported → Attributed → Evaluated → Proposed → Reviewed",
+            "C10": "Unattributed, Insufficient data, Rejected",
+            "D10": "Có phiên bản dữ liệu và quyết định theo kỳ."
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "A11": "AP / payout · Finance",
+            "B11": "Imported → Classified → Matched → Posted → Closed period",
+            "C11": "Match hold, Disputed, Pending bank, Reversed",
+            "D11": "Sổ cân, đã xử lý chênh và có quyền chốt kỳ."
+          }
+        },
+        {
+          "row": 12,
+          "cells": {
+            "A12": "Reservation · Inventory Authority",
+            "B12": "None → Active → Consumed hoặc Released",
+            "C12": "Hold; version conflict; pending unpick",
+            "D12": "Chỉ authority ghi; H06 handover consume, không release thêm sau consume"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Handoff",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Bản đồ cổng bàn giao"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Hxx liên kết mã bước tại ma trận. Mọi payload dùng chung envelope trong Quy uoc payload. Dấu ? là tùy chọn theo ràng buộc ở cột cuối."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Gate → bước",
+            "B4": "Chiều và thao tác",
+            "C4": "Input payload v2",
+            "D4": "Output payload v2",
+            "E4": "Điều kiện nhận và chống trùng"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "H01 · P04 → W01",
+            "B5": "PROC → WMS · PurchaseOrderIssued",
+            "C5": "poId:id; poVersion:i; legalEntityId:id; vendorId:id; warehouseId:id; lines:[{poLineId:id,skuId:id,uom:s,qty:d,serialRequired:b}]",
+            "D5": "Accepted {receivingPlanId:id}; Rejected {reasonCode:s}",
+            "E5": "r2 schemaVersion=2. Key poId+poVersion+warehouseId; không gửi giá vào giao diện đếm; ẩn qty cho Receiver."
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "H02 · W02 → P05/F02",
+            "B6": "WMS → PROC/FIN · GoodsReceiptQCConfirmed",
+            "C6": "grnId:id; qcId:id; poId:id; poVersion:i; warehouseId:id; lines:[{grnLineId:id,poLineId:id,skuId:id,uom:s,countedQty:d,acceptedQty:d,rejectedQty:d,serials:[s],evidenceRef:id?}]",
+            "D6": "Accepted {receiptRef:id}; Rejected {reasonCode:s}",
+            "E6": "r2 schemaVersion=2. Key grnId+qcId; qty đạt + lỗi ≤ qty đếm; correction tạo sự kiện riêng tham chiếu GRN."
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "H03 · I04 → O01",
+            "B7": "PIM → OMS · ListingMappingPublished",
+            "C7": "legalEntityId:id; channel:s; shopId:id; listingId:id; variantId:id; skuId:id; mappingVersion:i; effectiveAt:t; status:s; uom:s",
+            "D7": "Accepted {mappingRef:id}; Rejected {reasonCode:s}",
+            "E7": "r2 schemaVersion=2. shopId+listingId+variantId+mappingVersion; không hồi tố đơn cũ; withdraw cùng schema với status."
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "H04 · Kênh → O01",
+            "B8": "Adapter kênh → OMS · SourceOrderReceived",
+            "C8": "legalEntityId:id; channel:s; shopId:id; sourceOrderId:id; sourceRevision:s; currency:s; orderAt:t; addressRef:id; lines:[{sourceLineId:id,listingId:id,variantId:id,qty:d,netMinor:i}];sourceState:s;sourceOccurredAt:t",
+            "D8": "Accepted {orderId:id,orderVersion:i}; Rejected {reasonCode:s}",
+            "E8": "r2 schemaVersion=2. Định danh đơn bền shop+sourceOrderId trong pháp nhân; duplicate trả cùng orderId. Không nhét địa chỉ thô vào log."
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "H05 · O03 → W03",
+            "B9": "OMS → WMS · FulfillmentRelease",
+            "C9": "orderId:id; orderVersion:i; fulfillmentId:id; reservationId:id; warehouseId:id; deadlineAt:t; shippingPolicyVersion:i; lines:[{orderLineId:id,skuId:id,uom:s,qty:d,serialRequired:b}]",
+            "D9": "Accepted {workOrderId:id}; Rejected {reasonCode:s}",
+            "E9": "r2 schemaVersion=2. Key fulfillmentId+orderVersion với lần phát cùng commandId; version cũ không ghi đè việc đang chạy."
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "H06 · W03/W04 ↔ O04",
+            "B10": "WMS ↔ OMS · PackageTransition",
+            "C10": "fulfillmentId:id; orderId:id; packageId:id; expectedStateVersion:i; action:enum(PACKED,HANDOVER,CANCEL_ACK,UNPICKED); evidenceRef:id; awb:s?; lines:[{orderLineId:id,qty:d,serials:[s]}]",
+            "D10": "Applied {state:s,stateVersion:i,stockMovementId:id?}; Conflict {state:s,stateVersion:i}",
+            "E10": "r2 schemaVersion=2. Cùng fulfillment/kiện; kiểm expected version nguyên tử; HANDOVER bắt buộc có AWB hoặc tham chiếu bàn giao theo policy."
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "A11": "H07 · O05 → F05/G03",
+            "B11": "OMS → FIN/GRO · OrderOutcomeUpdated",
+            "C11": "legalEntityId:id; shopId:id; orderId:id; orderVersion:i; currency:s; lines:[{orderLineId:id,packageId:id?,skuId:id,status:s,qty:d,netMinor:i}];channel:s",
+            "D11": "Accepted {projectionVersion:i}; Rejected {reasonCode:s}",
+            "E11": "r2 schemaVersion=2. orderId+orderVersion; ghi outcome gốc; Financially closed có xác nhận FIN. Không tự coi outcome là attribution."
+          }
+        },
+        {
+          "row": 12,
+          "cells": {
+            "A12": "H08 · OMS/RMA → W05/F04",
+            "B12": "OMS → WMS/FIN · ReturnAuthorized",
+            "C12": "rmaId:id; rmaVersion:i; orderId:id; orderLineId:id; originalPackageId:id; warehouseId:id; skuId:id; qty:d; expectedSerials:[s]; reasonCode:s; refundAuthority:enum(CHANNEL,INTERNAL)",
+            "D12": "Accepted {returnWorkId:id}; Rejected {reasonCode:s}",
+            "E12": "r2 schemaVersion=2. rmaId+rmaVersion; nếu sàn đã hoàn, H12 tiếp nhận riêng. Tổng RMA mở/đã nhận không vượt lượng đủ điều kiện."
+          }
+        },
+        {
+          "row": 13,
+          "cells": {
+            "A13": "H09 · W05/W06 → F03/F04",
+            "B13": "WMS → FIN/PROC · ReturnQCDisposition",
+            "C13": "rmaId:id; qcId:id; grnId:id; orderLineId:id; skuId:id; qty:d; observedSerials:[s]; disposition:s; defectParty:s; evidenceRef:id; vendorId:id?; poLineId:id?; nervMinor:i?; currency:s?",
+            "D13": "Accepted {caseId:id}; Rejected {reasonCode:s}",
+            "E13": "r2 schemaVersion=2. rmaId+qcId; nếu lỗi NCC, vendorId/poLineId bắt buộc để đề nghị thu hồi. NERV và tiền tệ đi đôi."
+          }
+        },
+        {
+          "row": 14,
+          "cells": {
+            "A14": "H10 · F02 → P06",
+            "B14": "FIN → PROC · MatchDecision",
+            "C14": "matchId:id; matchVersion:i; poId:id; invoiceId:id; currency:s; lines:[{poLineId:id,grnLineIds:[id],eligibleQty:d,invoicedQty:d,eligibleMinor:i,varianceMinor:i}]; status:s; reasonCode:s?",
+            "D14": "Accepted {apCaseId:id}; Rejected {reasonCode:s}",
+            "E14": "r2 schemaVersion=2. matchId+matchVersion; lưu khoản GRN đã phân bổ; lệch ngoài dung sai → HOLD."
+          }
+        },
+        {
+          "row": 15,
+          "cells": {
+            "A15": "H11 · F03 → P06",
+            "B15": "FIN → PROC · VendorAdjustmentOutcome",
+            "C15": "memoId:id; approvalRef:id; vendorId:id; legalEntityId:id; sourceCaseId:id; payableId:id; amountMinor:i; currency:s; status:enum(APPROVED,APPLIED,DISPUTED)",
+            "D15": "Accepted {claimRef:id}; Rejected {reasonCode:s}",
+            "E15": "r2 schemaVersion=2. memoId+status; APPLIED bắt buộc xác nhận nghĩa vụ mở và không cấn trùng credit note."
+          }
+        },
+        {
+          "row": 16,
+          "cells": {
+            "A16": "H12 · F04 → OMS/GRO",
+            "B16": "FIN/Adapter → OMS/GRO · RefundOutcome",
+            "C16": "refundId:id; rmaId:id?; orderId:id; orderLineId:id; shopId:id; sourceRefundId:id?; amountMinor:i; currency:s; status:s; authority:s;channel:s",
+            "D16": "Accepted {postingRef:id}; Rejected {reasonCode:s}",
+            "E16": "r2 schemaVersion=2. Refund từ kênh bắt buộc sourceRefundId. Cùng refund không chi/ghi hai lần, không tự nhập lại kho."
+          }
+        },
+        {
+          "row": 17,
+          "cells": {
+            "A17": "H13 · F05 → O06/G04",
+            "B17": "FIN → OMS/GRO · SettlementOutcome",
+            "C17": "settlementId:id; settlementVersion:i; shopId:id; payoutId:id; currency:s; bankTxnIds:[id]; status:s; allocations:[{orderLineId:id,feeMinor:i,netMinor:i,cogsMinor:i?}]; varianceMinor:i;channel:s",
+            "D17": "Accepted {projectionVersion:i}; Rejected {reasonCode:s}",
+            "E17": "r2 schemaVersion=2. settlementId+version; COGS thiếu đánh dấu tạm trong projection; Bank rỗng không được Fully matched."
+          }
+        },
+        {
+          "row": 18,
+          "cells": {
+            "A18": "H14 · O02 ↔ Inventory Authority",
+            "B18": "OMS/phiếu standalone → WMS/Lite · ReservationRequest",
+            "C18": "requestId:id; demandId:id; demandVersion:i; warehouseId:id; action:enum(RESERVE,RELEASE,QUERY); expectedVersion:i; lines:[{demandLineId:id,skuId:id,uom:s,qty:d}]",
+            "D18": "Applied {reservationId:id,state:s,stateVersion:i}; Conflict {reasonCode:s}",
+            "E18": "r2 schemaVersion=2. Key requestId; cùng key khác data Conflict. Reserve atomic/all-or-nothing. Release đã pick cần unpick/cất lại; timeout retry cùng key. QUERY chỉ đọc."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Quy uoc payload",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Biên bản bàn giao chuẩn v2"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Áp dụng cho mọi Hxx. Kiểu dữ liệu, định danh, kết quả xử lý và chính sách retry phải thống nhất cả bên phát và bên nhận."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Mục",
+            "B4": "Trường hoặc quy tắc",
+            "C4": "Ràng buộc và hành vi"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "Request envelope",
+            "B5": "messageId:id; contractId:s; schemaVersion:i; kind:enum(COMMAND,EVENT); source:s; target:s; legalEntityId:id; correlationId:id; occurredAt:t; recordedAt:t; idempotencyKey:s; data:object",
+            "C5": "schemaVersion=2. contractId=H01..H14. Schema JSON trong contracts/ là nguồn kiểu dữ liệu; data.legalEntityId nếu có phải trùng envelope."
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "Response / ACK envelope",
+            "B6": "messageId:id; contractId:s; schemaVersion:i; correlationId:id; processedAt:t; outcome:enum(ACCEPTED,APPLIED,REJECTED,CONFLICT); data:object",
+            "C6": "Response cho command hoặc ACK nội bộ của inbox với event. Retry key cùng payload trả kết quả cũ. Cùng key khác payload trả Conflict."
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "Kiểu dữ liệu",
+            "B7": "id = chuỗi không rỗng, s = chuỗi, i = số nguyên, d = chuỗi decimal chuẩn, b = boolean, t = ISO 8601 UTC, […] = mảng, ? = có thể bỏ",
+            "C7": "Dùng mã ISO currency; số tiền là số nguyên theo đơn vị nhỏ nhất, VND tính 1 đồng. Qty giữ đúng UOM theo loại SKU."
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "Phiên bản, tranh chấp và timeout",
+            "B8": "sourceVersion hoặc expectedStateVersion theo gate; optimistic concurrency; retry qua outbox/inbox",
+            "C8": "Timeout là chưa biết kết quả. Truy trạng thái hoặc retry cùng khóa. Reject dữ liệu cần sửa có phiên bản mới. Conflict đọc lại state, không ghi đè mù."
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "Lưu nguồn và quyền",
+            "B9": "evidenceRef, addressRef, tenant/shop scope, audit actor",
+            "C9": "Chỉ gửi trường cần dùng. Tài liệu/địa chỉ được chia sẻ qua tham chiếu có quyền. Worker theo scope như người dùng."
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "Sửa hoặc bù trừ",
+            "B10": "Sự kiện mới mang ID mới và tham chiếu sự kiện gốc, kèm lý do",
+            "C10": "Không sửa trực tiếp event đã dùng. Payload chống trùng theo gate, xử lý bù một lần."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kiem thu contract",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Kiểm thử hợp đồng trước khi ghép"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Dùng mock producer/consumer cùng fixture. Đây là checklist và kết quả kỳ vọng cho Dev, chưa chạy với API thực."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Gate",
+            "B4": "Fixture / điều kiện",
+            "C4": "Kỳ vọng"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "H01–H02",
+            "B5": "PO 100; receipt có counted=98, accepted=96, rejected=2 và lặp cùng message",
+            "C5": "Chấp nhận schema, số lượng hợp lệ, cập nhật AP eligible đúng một lần."
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "H03–H04",
+            "B6": "Cùng shop + sourceOrderId gửi hai lần. Một lần có variant chưa map.",
+            "C6": "Chỉ một order ID đối với bản kiểm thành công; dòng chưa map giữ exception và có thể nhập lại sau khi mapping sẵn sàng."
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "H05–H06",
+            "B7": "Hai thao tác cancel và handover cùng expected state version",
+            "C7": "Một transition áp dụng. Bên còn lại Conflict và đọc state để unpick hoặc mở return."
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "H07–H13",
+            "B8": "Cùng payout gửi hai lần, bank bị thiếu hoặc lệch so với expected",
+            "C8": "Không post trùng. Outcome Pending bank/Disputed cho đến đủ chứng cứ."
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "H08–H12",
+            "B9": "Sàn đã hoàn trước, cùng sourceRefundId gửi lại sau khi QC",
+            "C9": "Ghi nhận refund một lần, vẫn xử lý receipt/QC theo state riêng."
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "H09–H11",
+            "B10": "Return QC kết luận lỗi nhưng chưa đủ poLineId hoặc memo vượt AP",
+            "C10": "Chặn claim thiếu khóa. Memo ngoài giới hạn không Apply."
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "A11": "Tất cả",
+            "B11": "schemaVersion sai, sai pháp nhân, idempotency key trùng với data khác",
+            "C11": "Reject schema hoặc scope; Conflict khi tái dùng khóa với payload khác."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nghiem thu dot 1",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Tiêu chí nghiệm thu đợt một"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Bằng chứng thật được ghi ở từng ca khi có. Ca chưa đủ dữ liệu hoặc quyền shop để chạy thì giữ trạng thái Chờ xác minh."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Ca / hợp đồng",
+            "B4": "Dữ liệu & thao tác thử",
+            "C4": "Kết quả bắt buộc",
+            "D4": "Bằng chứng cần lưu",
+            "E4": "Trạng thái"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "AC01 · H04",
+            "B5": "Nhập lại file hoàn tất/hủy và file có 5 đơn trùng với file hủy.",
+            "C5": "Mỗi order chỉ có một bản ghi. Cập nhật hợp lệ có lịch sử. Không tạo lệnh kho hoặc bút toán lặp.",
+            "D5": "Batch, khóa nguồn và audit nhập.",
+            "E5": "Tiêu chí đề xuất"
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "AC02 · H03–H05",
+            "B6": "Nhập một dòng SKU chưa map và một dòng map đúng từ mẫu kho.",
+            "C6": "Dòng thiếu mapping vào ngoại lệ và không tác động tồn. Map đúng thì giữ tồn theo SKU nội bộ.",
+            "D6": "Cặp SKU thật và nhật ký reservation.",
+            "E6": "Chờ cặp SKU"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "AC03 · H05–H06",
+            "B7": "Đóng kiện, nhận yêu cầu hủy lúc kiện còn tại kho, rồi xác nhận hủy/cất lại.",
+            "C7": "Có thể giữ kiện chờ xử lý. Tồn vật lý giữ nguyên. Hàng chỉ trở lại ATP sau khi cất lại.",
+            "D7": "Scan hoặc xác nhận kho; lý do và thời điểm.",
+            "E7": "Tiêu chí đề xuất"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "AC04 · H06–H09",
+            "B8": "Tài xế đã nhận, sàn báo giao thất bại hoặc tracking báo đã trả nhưng kho chưa nhận.",
+            "C8": "Mở ngoại lệ/hồ sơ chờ hàng quay về. Không tăng tồn vật lý hay ATP trước khi kho nhận thật. Sau nhận, ATP chờ QC và restock.",
+            "D8": "Vận đơn, tracking, mốc giao/nhận vật lý.",
+            "E8": "Chờ xác nhận vai trò"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "AC05 · H08–H12",
+            "B9": "Sàn hoàn trước, gửi lại cùng mã hoàn, kiện nghi tráo hoặc thiếu phụ kiện.",
+            "C9": "Ghi hoàn một lần. Trạng thái hoàn và trạng thái vật lý tách riêng. Kiện nhận thật được cách ly và cần chứng cứ trước quyết định.",
+            "D9": "Mã hoàn, video/ảnh hoặc biên bản, audit duyệt.",
+            "E9": "Tiêu chí đề xuất"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "AC06 · H07–H13",
+            "B10": "Đọc mẫu quyết toán. Ngày/số tiền khớp nhưng chưa có khóa, sau đó có sao kê và chứng cứ nối.",
+            "C10": "Bóc tách và kiểm cộng đúng. Trước đủ chứng cứ chỉ tạo ứng viên hoặc Sàn báo đã chuyển. Có chứng cứ thì chốt đối soát.",
+            "D10": "Dòng đơn, ID payout, dòng sao kê và lý do ghép.",
+            "E10": "Chờ bộ cùng kỳ"
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "A11": "AC07 · H01–H02",
+            "B11": "NCC giao thiếu hoặc lỗi rồi giao bù ở đợt sau.",
+            "C11": "Hồ sơ giữ lượng chờ bù; chỉ giảm số còn mở theo lượng kho nhận đạt có liên kết.",
+            "D11": "Phiếu nhận, kết quả QC, xác nhận NCC.",
+            "E11": "Tiêu chí đề xuất"
+          }
+        },
+        {
+          "row": 12,
+          "cells": {
+            "A12": "AC08 · KPI và AI",
+            "B12": "AI đưa cảnh báo sai hoặc thiếu chứng cứ, người dùng xử lý mẫu tương ứng.",
+            "C12": "Đề xuất có nguồn. Người dùng bác bỏ được. Không tự thay đổi tồn, tiền, sổ hoặc ngân sách.",
+            "D12": "Output, người rà, quyết định và giờ xử lý.",
+            "E12": "Tiêu chí đề xuất"
+          }
+        }
+      ]
+    },
+    {
+      "name": "KPI va AI",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "KPI theo công đoạn và quyền của AI"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Baseline và ngưỡng duyệt điền sau bài thử cùng nhóm đơn và khung giờ. Thiếu mẫu thì ghi Chưa đủ dữ liệu."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Công đoạn",
+            "B4": "Chỉ số hoặc cách tính",
+            "C4": "Dữ liệu và điều kiện đo",
+            "D4": "Quyền AI và người chốt"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "Nhập đơn và map",
+            "B5": "Tỷ lệ đơn nhập hợp lệ = đơn hợp lệ / đơn nguồn duy nhất; số dòng thiếu mapping.",
+            "C5": "Cùng shop, kỳ và số batch. Tách đơn trùng và dòng lỗi.",
+            "D5": "AI gợi ý cặp SKU kèm nguồn. Catalog xác nhận."
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "Pick, pack và tải kho",
+            "B6": "Đơn đúng SLA / giờ công trực tiếp; lỗi pick-pack / kiện kiểm; sức chứa theo ô/kệ khả dụng.",
+            "C6": "So trước–sau cùng loại đơn và ca. Theo dõi số đơn quá hạn và khâu nghẽn.",
+            "D6": "AI tóm tắt nghẽn. Kho xác nhận bố trí và thao tác."
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "Kiểm kho",
+            "B7": "Tỷ lệ dòng kiểm lệch = dòng lệch / dòng kiểm; tổng |chênh số lượng|.",
+            "C7": "Dùng snapshot lúc chốt và movement đến thời điểm duyệt.",
+            "D7": "AI phân nhóm chênh; người có quyền duyệt điều chỉnh."
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "Vận chuyển và hàng hoàn",
+            "B8": "Từ lúc kho nhận đến khi QC xong; tỷ lệ hồ sơ đủ bằng chứng; số quá hạn theo deadline sàn.",
+            "C8": "Tách kiện chưa về và kiện đã về; giữ timestamps nguồn.",
+            "D8": "AI rà bằng chứng và nháp ticket. Kho và người có quyền sàn quyết định."
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "Đối soát",
+            "B9": "Phút công / ca đối soát; tiền chênh đã xác minh; tiền thực thu hồi.",
+            "C9": "Không cộng đôi khi chuyển trạng thái. Phân biệt đề xuất, xác minh và tiền đã thu.",
+            "D9": "AI phân nhóm và gợi ý. Finance xác nhận ghép, điều chỉnh và ghi sổ."
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "Ads, booking và livestream",
+            "B10": "Biên đóng góp theo kênh sau phí, hoàn, giá vốn và chi phí phân bổ; độ phủ attribution.",
+            "C10": "Gắn nhãn ước tính khi thiếu dữ liệu. Chi bằng 0 thì ROAS Chưa đủ dữ liệu.",
+            "D10": "AI phân tích và đề xuất. Growth + Finance duyệt ngân sách."
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "A11": "Hiệu quả AI",
+            "B11": "Giờ công ròng tiết kiệm = giờ baseline − giờ quy trình mới gồm cả rà lại. Theo dõi tỷ lệ đề xuất sai và chi phí AI.",
+            "C11": "Thử song song trên cùng tập hồ sơ. Lưu dữ liệu được cấp quyền, bằng chứng và phản hồi.",
+            "D11": "AI không có quyền sửa tồn, hoàn/chi tiền, ghi sổ hoặc đổi ngân sách."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chuan ben ngoai",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Đối chiếu chuẩn bên ngoài và triển khai NexusOMS"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Phân biệt chuẩn ngành, mẫu vận hành ERP/WMS và chính sách sàn. Các bước được áp dụng theo phạm vi shop một kho."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Loại căn cứ",
+            "B4": "Chuẩn hoặc thực hành",
+            "C4": "Áp dụng cho shop một kho",
+            "D4": "Kiểm nghiệm thu",
+            "E4": "Nguồn"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "Chuẩn ngành · GS1",
+            "B5": "Traceability dùng Critical Tracking Events và Key Data Elements cho nhận, đóng gói và giao.",
+            "C5": "W03–W05 / H06: lưu SKU, đơn/kiện, vận đơn, kho, thời điểm và người thao tác. Tách đơn vị vận chuyển nhận kiện, khách nhận và kho nhận kiện hoàn. Ghi tem serial cho hàng giá trị cao khi có.",
+            "D5": "Kiện đã đóng nhưng chưa giao chỉ có sự kiện PACKED. Khi nhận hoàn, tìm được đơn và kiện gốc.",
+            "E5": "https://support.gs1.org/support/solutions/articles/43000734535-what-is-the-gs1-traceability-standard-"
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "Thực hành ERP/WMS · Microsoft",
+            "B6": "Cycle counting có kế hoạch đếm và xử lý chênh lệch.",
+            "C6": "Chốt mốc kiểm kho. Người đếm nhập số thực tế trước khi xem số sổ. Chênh lệch tạo lượt đếm lại hoặc yêu cầu xét duyệt. Ghi điều chỉnh có chứng từ. Excel tiếp tục dùng để nhập kiểm đếm.",
+            "D6": "Tồn sổ 10, đếm 8 → chênh −2 chờ xử lý. Tồn hệ thống thay đổi sau phê duyệt và lưu được lịch sử.",
+            "E6": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/warehousing/cycle-counting"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "Thực hành ERP/WMS · Microsoft",
+            "B7": "Hàng hoàn có quy trình kiểm tra, cách ly và quyết định xử lý.",
+            "C7": "W05–W06 / H08–H09: nhận thực tế → kiểm → quyết định theo dòng. Chỉ quyết định Restock đã xác nhận vị trí mới tăng tồn bán được.",
+            "D7": "Tracking báo hoàn đã đến nhưng kho chưa nhận: không tăng tồn. Kho nhận hàng nghi tráo: tăng tồn cách ly khi đã xác nhận nhận vật lý, ATP giữ nguyên.",
+            "E7": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/sales-marketing/take-returned-items-through-inspection"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "Chính sách sàn · TikTok Shop Việt Nam",
+            "B8": "Hành động, bằng chứng và thời hạn khiếu nại phụ thuộc loại hồ sơ.",
+            "C8": "Lưu quyền xử lý hiện trên Seller Center, deadline, video mở kiện, vận đơn, bằng chứng trước khi xuất khi có và mã ticket. Tách quyết định của shop, phán quyết của sàn và trạng thái hoàn tiền.",
+            "D8": "Sàn đã hoàn nhưng kho chưa nhận: vẫn mở hồ sơ hàng hoàn/điều tra vận chuyển, không phát lần hoàn thứ hai.",
+            "E8": "https://seller-vn.tiktok.com/university/essay?knowledge_id=1766935302801169"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "Nguồn dữ liệu sàn · TikTok Shop Việt Nam",
+            "B9": "Báo cáo đã quyết toán có Chi tiết đơn hàng, Báo cáo và Lịch sử rút tiền.",
+            "C9": "F05 / H13: giữ ba lớp dòng quyết toán theo đơn, đợt chi của sàn và giao dịch ngân hàng. Giữ mã nguồn, phí từng loại và điều chỉnh.",
+            "D9": "417.100 − 91.677 = 325.423 VND ở cấp đơn. Trạng thái Transferred ở sàn chỉ cập nhật Sàn báo đã chuyển.",
+            "E9": "https://seller-vn.tiktok.com/university/essay?knowledge_id=2824323762210561"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "Thực hành đối soát · Oracle NetSuite",
+            "B10": "Đối soát ngân hàng có bước ghép giao dịch nguồn với dòng sao kê.",
+            "C10": "Ghép ưu tiên theo khóa/chứng cứ nguồn và phạm vi tài khoản, tiền tệ, kỳ. Trùng ngày và số tiền chỉ tạo ứng viên nếu thiếu liên kết. Ghép tay lưu bằng chứng và người duyệt.",
+            "D10": "Hai khoản cùng số tiền và ngày: không tự ghép. Có sao kê và bằng chứng nối được phép chuyển Đã đối soát.",
+            "E10": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_32131451402.html"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Luong nghiep vu",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Luồng nghiệp vụ và điểm bàn giao"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Các hệ thống giữ khóa riêng theo trách nhiệm. OMS liên kết đơn và trạng thái với kho, Ads, tài chính. Xem Huong dan E2E để mở ma trận 5 cột, Master IDs, State Map, Handoff và ba kịch bản chạy tay. Xem thêm Chuan ben ngoai để triển khai kiểm kho, hàng hoàn và đối soát."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Phân hệ / bàn giao",
+            "B4": "Luồng hoặc dữ liệu bàn giao",
+            "C4": "Chủ thể phụ trách",
+            "D4": "Điểm chặn hoặc ngoại lệ"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "PROC",
+            "B5": "Đề nghị → duyệt → đặt → kho nhận/QC → match → đóng",
+            "C5": "Procurement / Quản lý / Kho / Kế toán",
+            "D5": "Xem BR theo mã Fxx cho điều kiện, ngoại lệ và điểm khóa."
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "PIM",
+            "B6": "SKU → thuộc tính/media → map shop → duyệt → xuất → xác nhận",
+            "C6": "Catalog / Người duyệt / Vận hành kênh",
+            "D6": "Xem BR theo mã Fxx cho điều kiện, ngoại lệ và điểm khóa."
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "WMS",
+            "B7": "Nhận/QC → put-away → giữ chỗ → pick/pack → bàn giao → nhận/QC hoàn",
+            "C7": "Kho / Quản lý kho / Vận hành / Finance",
+            "D7": "Xem BR theo mã Fxx cho điều kiện, ngoại lệ và điểm khóa."
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "GRO",
+            "B8": "Nhập Ads → chuẩn hóa → liên kết đơn có bằng chứng → tính KPI → đề xuất",
+            "C8": "Marketing / Vận hành / Finance",
+            "D8": "Xem BR theo mã Fxx cho điều kiện, ngoại lệ và điểm khóa."
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "FIN",
+            "B9": "Nhập statement/bank → phân loại → match → xử lý lệch → sổ phụ → báo cáo",
+            "C9": "Finance / Người duyệt / Chủ doanh nghiệp",
+            "D9": "Xem BR theo mã Fxx cho điều kiện, ngoại lệ và điểm khóa."
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "PIM → PROC / OMS / WMS",
+            "B10": "SKU giao dịch + UOM + barcode/serial profile → yêu cầu mua, mapping đơn và quét kho.",
+            "C10": "Catalog → Mua, OMS, Kho",
+            "D10": "SKU ngừng bán còn truy vết và xử lý giao dịch lịch sử."
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "A11": "PROC → WMS → FIN",
+            "B11": "PO đã phát hành → receipt/QC đạt tại kho → invoice matching và cập nhật cam kết.",
+            "C11": "Mua → Kho → Kế toán",
+            "D11": "Khóa PO line + receipt line. Invoice sau giao chờ kết quả đủ điều kiện."
+          }
+        },
+        {
+          "row": 12,
+          "cells": {
+            "A12": "PIM → Kênh → OMS",
+            "B12": "Listing đã duyệt → kênh xác nhận ID → OMS nhận đơn theo shop và biến thể.",
+            "C12": "Catalog → Vận hành kênh → OMS",
+            "D12": "Listing chưa có mapping chuyển ngoại lệ, chưa tự phân bổ kho."
+          }
+        },
+        {
+          "row": 13,
+          "cells": {
+            "A13": "OMS → WMS → Marketplace",
+            "B13": "Đơn đủ điều kiện → reserve → scan → đóng kiện → bàn giao cho sàn.",
+            "C13": "Vận hành → Kho → Sàn",
+            "D13": "Hủy trước giao giải giữ chỗ. Sau bàn giao chờ hàng thật quay về và đối chiếu phí."
+          }
+        },
+        {
+          "row": 14,
+          "cells": {
+            "A14": "Sàn / OMS → WMS → FIN",
+            "B14": "Hoàn/giao thất bại → RMA → kho xác nhận → QC/định đoạt → đối soát hoàn và phí.",
+            "C14": "Sàn → Kho → Finance",
+            "D14": "Nếu sàn hoàn trước, ghi một sự kiện nguồn. Tồn chỉ đổi khi có xác nhận kho."
+          }
+        },
+        {
+          "row": 15,
+          "cells": {
+            "A15": "Ads + OMS + FIN → GRO",
+            "B15": "Nhập chi & conversion → bằng chứng attribution → OMS cho trạng thái → Finance cho phí, hoàn, giá vốn.",
+            "C15": "Marketing / OMS / Finance",
+            "D15": "Zero spend hoặc thiếu nguồn hiển thị Chưa đủ dữ liệu. Khóa shop không thay được campaign ID."
+          }
+        },
+        {
+          "row": 16,
+          "cells": {
+            "A16": "Sàn + Bank → FIN → PROC",
+            "B16": "Order/statement/bank → xử lý chênh → tiền về xác nhận và khoản còn treo → kế hoạch nhập hàng.",
+            "C16": "Finance → Mua hàng",
+            "D16": "Tách doanh thu, payout chờ, tiền gửi ngân hàng và tiền dự kiến."
+          }
+        },
+        {
+          "row": 17,
+          "cells": {
+            "A17": "S&OP → PROC → FIN",
+            "B17": "Tín hiệu cạn hàng/mùa vụ → forecast → OTB → PR → PO → kế hoạch tiền",
+            "C17": "Planning / Mua / Finance",
+            "D17": "Lưu phiên bản dự báo, lead time, cam kết mua và phần ngân sách còn lại."
+          }
+        },
+        {
+          "row": 18,
+          "cells": {
+            "A18": "PIM → GRO → Kênh",
+            "B18": "Catalog + phí + giá vốn → offer/voucher → mô phỏng chồng ưu đãi → duyệt",
+            "C18": "Catalog / Growth / Finance",
+            "D18": "Giá bán đi theo phiên bản; voucher đã áp giữ snapshot trên đơn."
+          }
+        },
+        {
+          "row": 19,
+          "cells": {
+            "A19": "Kênh → OMS → WMS",
+            "B19": "Nhập một lần → chuẩn hóa → giữ chỗ nguyên tử → kho nhận lệnh",
+            "C19": "Vận hành / OMS / Kho",
+            "D19": "Thiếu mapping, ATP hoặc trạng thái đến sai thứ tự có ngoại lệ riêng."
+          }
+        },
+        {
+          "row": 20,
+          "cells": {
+            "A20": "WMS → PIM → FIN",
+            "B20": "Cân đo kiện và AWB → số đo catalog mới hoặc hồ sơ chênh phí",
+            "C20": "Kho / Catalog / Finance",
+            "D20": "Dùng đúng phiên bản bao bì và biểu phí cho kiện gốc."
+          }
+        },
+        {
+          "row": 21,
+          "cells": {
+            "A21": "WMS RMA → PROC → FIN",
+            "B21": "Serial và QC xác nhận lỗi → hồ sơ NCC → duyệt thu hồi → đối soát",
+            "C21": "Kho / Mua / Finance",
+            "D21": "Dùng điều khoản hiệu lực và xác nhận credit/debit memo trước khi bù số."
+          }
+        },
+        {
+          "row": 22,
+          "cells": {
+            "A22": "GRO → OMS → FIN",
+            "B22": "Offer/cohort → đơn hợp lệ → doanh thu thuần và biên → quyết định scale",
+            "C22": "Growth / OMS / Finance",
+            "D22": "Đo khách mới và hoàn theo cùng cửa sổ, hiển thị mẫu khi đề xuất."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Quyen so huu",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Quyền ghi và chế độ chạy riêng"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Đặc tả triển khai r2. Dữ liệu minh họa không phải kết quả vận hành thật."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Dữ liệu",
+            "B4": "Bên ghi có thẩm quyền",
+            "C4": "Bên khác",
+            "D4": "Quy tắc chuyển nguồn",
+            "E4": "Cổng"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "SKU và mapping",
+            "B5": "PIM hoặc catalog cục bộ khi chạy riêng",
+            "C5": "Các sản phẩm đọc snapshot",
+            "D5": "Khi nối PIM: map alias và giữ ID lịch sử; khóa sửa catalog cục bộ",
+            "E5": "H03"
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "PO và cam kết NCC",
+            "B6": "Procurement",
+            "C6": "WMS nhận kế hoạch; Finance đọc chứng từ",
+            "D6": "Nhận qua WMS là nguồn vật lý; nhập chứng từ riêng phải có scope và nguồn",
+            "E6": "H01/H02"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "Đơn và điều phối",
+            "B7": "OMS theo kênh/shop",
+            "C7": "Kho không sửa giá/khách; Finance không sửa trạng thái nguồn",
+            "D7": "Giữ cả trạng thái gốc và projection nội bộ",
+            "E7": "H04/H05/H07"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "Tồn và reservation",
+            "B8": "Inventory Authority: WMS khi kết nối",
+            "C8": "OMS gửi request; Growth/Finance chỉ đọc",
+            "D8": "OMS chạy riêng dùng Inventory Lite cùng giao diện H14; chỉ một authority hoạt động cho mỗi kho",
+            "E8": "H14/H05/H06"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "Nhận, QC, kiện",
+            "B9": "WMS/RMA",
+            "C9": "OMS đọc; Procurement/Finance nhận chứng từ",
+            "D9": "Không lấy tracking hoặc refund làm chứng cứ hàng đã về",
+            "E9": "H02/H06/H09"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "Kết quả hoàn marketplace",
+            "B10": "Adapter nhận từ Seller Center",
+            "C10": "WMS lưu chứng cứ; Finance ghi nhận; không phát lệnh hoàn tiền",
+            "D10": "D2C chỉ mở write khi chốt cổng và quyền; mặc định nhập kết quả",
+            "E10": "H12"
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "A11": "Đối soát, journal, bank allocation",
+            "B11": "Finance",
+            "C11": "OMS/Growth đọc projection",
+            "D11": "Nguồn bank và statement bất biến; sửa bằng điều chỉnh có tham chiếu",
+            "E11": "H10/H11/H13"
+          }
+        },
+        {
+          "row": 12,
+          "cells": {
+            "A12": "Chi tiêu và attribution",
+            "B12": "Growth",
+            "C12": "Finance đối chiếu chi; OMS cung cấp outcome",
+            "D12": "Giữ raw conversion, policy và kỳ; không gán shop revenue thành campaign revenue",
+            "E12": "H07/H12/H13"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Quyet dinh",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Quyết định và điều kiện còn mở"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Đặc tả triển khai r2. Dữ liệu minh họa không phải kết quả vận hành thật."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Mã",
+            "B4": "Trạng thái",
+            "C4": "Nội dung",
+            "D4": "Chủ trì",
+            "E4": "Bằng chứng cần"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "D01",
+            "B5": "Đã chốt thiết kế",
+            "C5": "Sáu product chạy độc lập hoặc kết nối; không bắt buộc sáu microservice",
+            "D5": "BA/Dev",
+            "E5": "Hợp đồng và nghiệm thu độc lập"
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "D02",
+            "B6": "Đã chốt thiết kế",
+            "C6": "WMS sở hữu tồn/reservation khi nối; OMS dùng Inventory Lite khi riêng",
+            "D6": "OMS/WMS",
+            "E6": "H14 và migration rehearsal"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "D03",
+            "B7": "Đã chốt phạm vi",
+            "C7": "TikTok, Shopee, D2C tách UI/adapter/rules/UAT; cùng kho dùng cùng authority",
+            "D7": "Dev",
+            "E7": "Fixture riêng từng kênh"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "D04",
+            "B8": "Đã chốt phạm vi",
+            "C8": "Marketplace: ghi nhận kết quả; không tự cancel/refund/đổi vận đơn",
+            "D8": "Ops",
+            "E8": "Không có action gọi write sàn"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "D05",
+            "B9": "Cần shop xác nhận",
+            "C9": "Người nhận/QC/duyệt điều chỉnh và người thay thế",
+            "D9": "Owner",
+            "E9": "Danh sách người và quyền theo kho"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "D06",
+            "B10": "Cần shop xác nhận",
+            "C10": "Dung sai ghép, hạn xử lý, ngưỡng cần kiểm tra độc lập",
+            "D10": "Owner",
+            "E10": "Bảng policy có ngày hiệu lực; chưa cấu hình thì Hold việc cần ngưỡng"
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "A11": "D07",
+            "B11": "Cần dữ liệu thật",
+            "C11": "SKU shop–kho, tồn đầu và đơn–payout–bank cùng kỳ",
+            "D11": "Shop",
+            "E11": "File không cần mật khẩu/token; có thể che dữ liệu cá nhân"
+          }
+        },
+        {
+          "row": 12,
+          "cells": {
+            "A12": "D08",
+            "B12": "Cần xác minh nguồn",
+            "C12": "Chính sách Shopee/D2C và pháp lý theo pháp nhân/ngày hiệu lực",
+            "D12": "BA/Owner",
+            "E12": "Nguồn chính thức trước nghiệm thu áp dụng"
+          }
+        },
+        {
+          "row": 13,
+          "cells": {
+            "A13": "D09",
+            "B13": "Chưa kiểm repo",
+            "C13": "Đã có/cần sửa/cần xây chưa xác nhận trên code",
+            "D13": "Dev",
+            "E13": "Commit baseline và bảng đối chiếu"
+          }
+        },
+        {
+          "row": 14,
+          "cells": {
+            "A14": "D10",
+            "B14": "Chưa có số nền",
+            "C14": "Không hứa gấp đôi tải, giảm 50% nhân sự; đo trước–sau",
+            "D14": "Ops",
+            "E14": "Kỳ so sánh có cơ cấu đơn tương đương"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SOP ngoai le",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Từ phát hiện tới đóng việc"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Đặc tả triển khai r2. Dữ liệu minh họa không phải kết quả vận hành thật."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Bước & State",
+            "B4": "Role & RBAC/SoD",
+            "C4": "Input → Logic → Output",
+            "D4": "Hard Control",
+            "E4": "Exception"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "E01 New → Assigned",
+            "B5": "Worker phát hiện; trưởng nhóm gán",
+            "C5": "Nguồn + loại + scope → caseId và owner",
+            "D5": "Không mất raw reference; case trùng chỉ bổ sung evidence",
+            "E5": "Chưa có owner → hàng chờ phân công"
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "E02 Assigned → Investigating",
+            "B6": "Owner hồ sơ; người không có scope bị cấm",
+            "C6": "Kiểm chứng từ, thời điểm → kết luận sơ bộ",
+            "D6": "Thiếu nguồn không xác nhận tổn thất/gian lận",
+            "E6": "Chờ dữ liệu → WaitingEvidence + ngày nhắc"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "E03 Investigating → Proposed",
+            "B7": "Owner đề xuất; không tự duyệt khoản cần checker",
+            "C7": "Chênh + nguyên nhân → hành động, tiền/lượng đề nghị",
+            "D7": "Đề nghị phải có căn cứ và phạm vi",
+            "E7": "NCC/sàn chưa trả lời → WaitingExternal, không đóng"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "E04 Proposed → Approved/Rejected",
+            "B8": "Checker theo policy",
+            "C8": "Đề nghị + bằng chứng → quyết định phiên bản",
+            "D8": "Chưa cấu hình ngưỡng/quyền → Hold",
+            "E8": "Từ chối → Investigating, giữ lịch sử"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "E05 Approved → Executed",
+            "B9": "Người được giao thực hiện",
+            "C9": "Giao bù/điều chỉnh/ticket → bằng chứng thực hiện",
+            "D9": "Duyệt không đồng nghĩa thực hiện; idempotency khi ghi hàng/tiền",
+            "E9": "Thất bại → Retry hoặc WaitingExternal"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "E06 Executed → Verified → Closed",
+            "B10": "Checker/owner theo loại",
+            "C10": "So kết quả nguồn → số thu hồi/nhận đạt và root cause",
+            "D10": "Không đóng chỉ vì đã gửi ticket; closed có outcome và evidence",
+            "E10": "Không thu hồi: đóng theo quyết định rõ, không ghi thành đã thu hồi"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chuyen nguon",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Chuyển standalone sang kết nối"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Đặc tả triển khai r2. Dữ liệu minh họa không phải kết quả vận hành thật."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Bước & State",
+            "B4": "Role & RBAC/SoD",
+            "C4": "Input → Logic → Output",
+            "D4": "Hard Control",
+            "E4": "Exception"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "M01 Local → Preparing",
+            "B5": "Admin + owner kho",
+            "C5": "Snapshot SKU, stock, reservation, sequence → manifest",
+            "D5": "Không dùng số tổng thay danh sách reservation đang mở",
+            "E5": "Thiếu mapping → dừng chuyển"
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "M02 Preparing → Frozen",
+            "B6": "Admin chặn writer cũ",
+            "C6": "Drain outbox; khóa write; chốt watermark → snapshot cuối",
+            "D6": "Writer cũ và mới không được cùng mở",
+            "E6": "Không drain được → giữ local"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "M03 Frozen → Validated",
+            "B7": "Importer + checker",
+            "C7": "Import giữ ID, alias và history → đối chiếu qty/ATP/open work",
+            "D7": "Physical, reserved, damaged và ID đều phải khớp",
+            "E7": "Lệch → sửa staging, chưa cutover"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "M04 Validated → Connected",
+            "B8": "Admin đổi authority theo kho",
+            "C8": "Smoke test H14 + đọc tồn → mở writer mới",
+            "D8": "Chỉ một authority lease/version hiệu lực",
+            "E8": "Lỗi trước mở write → quay local; sau có write mới phải reconcile trước rollback"
+          }
+        }
+      ]
+    },
+    {
+      "name": "UAT r2",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Nghiệm thu r2"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Đặc tả triển khai r2. Dữ liệu minh họa không phải kết quả vận hành thật."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Mã",
+            "B4": "Product",
+            "C4": "Loại",
+            "D4": "Thiết lập",
+            "E4": "Thao tác",
+            "F4": "Kỳ vọng",
+            "G4": "Tham chiếu",
+            "H4": "Kết quả thực tế"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "PROC-SA",
+            "B5": "PROC",
+            "C5": "Standalone",
+            "D5": "NCC, SKU, PO, chứng từ nhận đạt",
+            "E5": "Chạy luồng standalone",
+            "F5": "Đặt 100, đếm 98, đạt 96: còn nghĩa vụ 4. Nhận bù đạt 2: còn 2. Nhập lại receipt không đổi số.",
+            "G5": "Ho so product",
+            "H5": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "PROC-IM",
+            "B6": "PROC",
+            "C6": "Import",
+            "D6": "File có 1 dòng đúng, 1 dòng thiếu trường bắt buộc, 1 dòng trùng",
+            "E6": "Preview rồi commit và nhập lại",
+            "F6": "Chỉ dòng hợp lệ có hiệu lực; lỗi giữ chứng cứ; dòng trùng không tạo tác động thứ hai",
+            "G6": "PROC-05",
+            "H6": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "PROC-EX",
+            "B7": "PROC",
+            "C7": "Exception",
+            "D7": "Case đã gửi ticket nhưng chưa có phản hồi",
+            "E7": "Yêu cầu đóng",
+            "F7": "Giữ WaitingExternal; chỉ đóng bằng verified outcome hoặc quyết định ngoại lệ có bằng chứng",
+            "G7": "PROC-06",
+            "H7": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "PROC-SC",
+            "B8": "PROC",
+            "C8": "Access",
+            "D8": "User shop A yêu cầu xem/export shop B",
+            "E8": "Đọc và xuất",
+            "F8": "Từ chối cả API và export; không lộ dữ liệu ngoài scope",
+            "G8": "PROC-08",
+            "H8": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "PROC-SW",
+            "B9": "PROC",
+            "C9": "Integration",
+            "D9": "Nguồn local có 1 hồ sơ đang mở",
+            "E9": "Đổi sang connected",
+            "F9": "Chuyển ID/mapping và open work; writer cũ bị khóa; import trùng không tăng hàng/tiền",
+            "G9": "PROC-07",
+            "H9": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "PIM-SA",
+            "B10": "PIM",
+            "C10": "Standalone",
+            "D10": "SKU, biến thể, UOM, media, mã nguồn theo shop",
+            "E10": "Chạy luồng standalone",
+            "F10": "Một variant chỉ có một mapping hiệu lực trong shop. Sửa mapping không đổi snapshot đơn cũ.",
+            "G10": "Ho so product",
+            "H10": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "A11": "PIM-IM",
+            "B11": "PIM",
+            "C11": "Import",
+            "D11": "File có 1 dòng đúng, 1 dòng thiếu trường bắt buộc, 1 dòng trùng",
+            "E11": "Preview rồi commit và nhập lại",
+            "F11": "Chỉ dòng hợp lệ có hiệu lực; lỗi giữ chứng cứ; dòng trùng không tạo tác động thứ hai",
+            "G11": "PIM-05",
+            "H11": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 12,
+          "cells": {
+            "A12": "PIM-EX",
+            "B12": "PIM",
+            "C12": "Exception",
+            "D12": "Case đã gửi ticket nhưng chưa có phản hồi",
+            "E12": "Yêu cầu đóng",
+            "F12": "Giữ WaitingExternal; chỉ đóng bằng verified outcome hoặc quyết định ngoại lệ có bằng chứng",
+            "G12": "PIM-06",
+            "H12": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 13,
+          "cells": {
+            "A13": "PIM-SC",
+            "B13": "PIM",
+            "C13": "Access",
+            "D13": "User shop A yêu cầu xem/export shop B",
+            "E13": "Đọc và xuất",
+            "F13": "Từ chối cả API và export; không lộ dữ liệu ngoài scope",
+            "G13": "PIM-08",
+            "H13": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 14,
+          "cells": {
+            "A14": "PIM-SW",
+            "B14": "PIM",
+            "C14": "Integration",
+            "D14": "Nguồn local có 1 hồ sơ đang mở",
+            "E14": "Đổi sang connected",
+            "F14": "Chuyển ID/mapping và open work; writer cũ bị khóa; import trùng không tăng hàng/tiền",
+            "G14": "PIM-07",
+            "H14": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 15,
+          "cells": {
+            "A15": "OMS-SA",
+            "B15": "OMS",
+            "C15": "Standalone",
+            "D15": "CSV đơn theo kênh, catalog tối thiểu, nguồn tồn",
+            "E15": "Chạy luồng standalone",
+            "F15": "Nhập đơn hai lần chỉ một order. Thiếu mapping không giữ hàng. Hai đơn tranh một món chỉ một reserve thành công.",
+            "G15": "Ho so product",
+            "H15": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 16,
+          "cells": {
+            "A16": "OMS-IM",
+            "B16": "OMS",
+            "C16": "Import",
+            "D16": "File có 1 dòng đúng, 1 dòng thiếu trường bắt buộc, 1 dòng trùng",
+            "E16": "Preview rồi commit và nhập lại",
+            "F16": "Chỉ dòng hợp lệ có hiệu lực; lỗi giữ chứng cứ; dòng trùng không tạo tác động thứ hai",
+            "G16": "OMS-05",
+            "H16": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 17,
+          "cells": {
+            "A17": "OMS-EX",
+            "B17": "OMS",
+            "C17": "Exception",
+            "D17": "Case đã gửi ticket nhưng chưa có phản hồi",
+            "E17": "Yêu cầu đóng",
+            "F17": "Giữ WaitingExternal; chỉ đóng bằng verified outcome hoặc quyết định ngoại lệ có bằng chứng",
+            "G17": "OMS-06",
+            "H17": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 18,
+          "cells": {
+            "A18": "OMS-SC",
+            "B18": "OMS",
+            "C18": "Access",
+            "D18": "User shop A yêu cầu xem/export shop B",
+            "E18": "Đọc và xuất",
+            "F18": "Từ chối cả API và export; không lộ dữ liệu ngoài scope",
+            "G18": "OMS-08",
+            "H18": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 19,
+          "cells": {
+            "A19": "OMS-SW",
+            "B19": "OMS",
+            "C19": "Integration",
+            "D19": "Nguồn local có 1 hồ sơ đang mở",
+            "E19": "Đổi sang connected",
+            "F19": "Chuyển ID/mapping và open work; writer cũ bị khóa; import trùng không tăng hàng/tiền",
+            "G19": "OMS-07",
+            "H19": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 20,
+          "cells": {
+            "A20": "WMS-SA",
+            "B20": "WMS",
+            "C20": "Standalone",
+            "D20": "SKU tối thiểu, tồn đầu, phiếu nhập/xuất/hoàn",
+            "E20": "Chạy luồng standalone",
+            "F20": "Nhận hàng hoàn lỗi vào cách ly: physical tăng, ATP không tăng. Gửi lại QC không tạo movement thứ hai.",
+            "G20": "Ho so product",
+            "H20": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 21,
+          "cells": {
+            "A21": "WMS-IM",
+            "B21": "WMS",
+            "C21": "Import",
+            "D21": "File có 1 dòng đúng, 1 dòng thiếu trường bắt buộc, 1 dòng trùng",
+            "E21": "Preview rồi commit và nhập lại",
+            "F21": "Chỉ dòng hợp lệ có hiệu lực; lỗi giữ chứng cứ; dòng trùng không tạo tác động thứ hai",
+            "G21": "WMS-05",
+            "H21": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 22,
+          "cells": {
+            "A22": "WMS-EX",
+            "B22": "WMS",
+            "C22": "Exception",
+            "D22": "Case đã gửi ticket nhưng chưa có phản hồi",
+            "E22": "Yêu cầu đóng",
+            "F22": "Giữ WaitingExternal; chỉ đóng bằng verified outcome hoặc quyết định ngoại lệ có bằng chứng",
+            "G22": "WMS-06",
+            "H22": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 23,
+          "cells": {
+            "A23": "WMS-SC",
+            "B23": "WMS",
+            "C23": "Access",
+            "D23": "User shop A yêu cầu xem/export shop B",
+            "E23": "Đọc và xuất",
+            "F23": "Từ chối cả API và export; không lộ dữ liệu ngoài scope",
+            "G23": "WMS-08",
+            "H23": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 24,
+          "cells": {
+            "A24": "WMS-SW",
+            "B24": "WMS",
+            "C24": "Integration",
+            "D24": "Nguồn local có 1 hồ sơ đang mở",
+            "E24": "Đổi sang connected",
+            "F24": "Chuyển ID/mapping và open work; writer cũ bị khóa; import trùng không tăng hàng/tiền",
+            "G24": "WMS-07",
+            "H24": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 25,
+          "cells": {
+            "A25": "GRO-SA",
+            "B25": "GRO",
+            "C25": "Standalone",
+            "D25": "Chi Ads/booking/live, kết quả đơn, phí/giá vốn nếu có",
+            "E25": "Chạy luồng standalone",
+            "F25": "Không có campaign mapping: doanh thu ở Unattributed. Thiếu COGS: không kết luận lợi nhuận cuối cùng.",
+            "G25": "Ho so product",
+            "H25": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 26,
+          "cells": {
+            "A26": "GRO-IM",
+            "B26": "GRO",
+            "C26": "Import",
+            "D26": "File có 1 dòng đúng, 1 dòng thiếu trường bắt buộc, 1 dòng trùng",
+            "E26": "Preview rồi commit và nhập lại",
+            "F26": "Chỉ dòng hợp lệ có hiệu lực; lỗi giữ chứng cứ; dòng trùng không tạo tác động thứ hai",
+            "G26": "GRO-05",
+            "H26": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 27,
+          "cells": {
+            "A27": "GRO-EX",
+            "B27": "GRO",
+            "C27": "Exception",
+            "D27": "Case đã gửi ticket nhưng chưa có phản hồi",
+            "E27": "Yêu cầu đóng",
+            "F27": "Giữ WaitingExternal; chỉ đóng bằng verified outcome hoặc quyết định ngoại lệ có bằng chứng",
+            "G27": "GRO-06",
+            "H27": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 28,
+          "cells": {
+            "A28": "GRO-SC",
+            "B28": "GRO",
+            "C28": "Access",
+            "D28": "User shop A yêu cầu xem/export shop B",
+            "E28": "Đọc và xuất",
+            "F28": "Từ chối cả API và export; không lộ dữ liệu ngoài scope",
+            "G28": "GRO-08",
+            "H28": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 29,
+          "cells": {
+            "A29": "GRO-SW",
+            "B29": "GRO",
+            "C29": "Integration",
+            "D29": "Nguồn local có 1 hồ sơ đang mở",
+            "E29": "Đổi sang connected",
+            "F29": "Chuyển ID/mapping và open work; writer cũ bị khóa; import trùng không tăng hàng/tiền",
+            "G29": "GRO-07",
+            "H29": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 30,
+          "cells": {
+            "A30": "FIN-SA",
+            "B30": "FIN",
+            "C30": "Standalone",
+            "D30": "Đơn, income, payout, sao kê cùng phạm vi",
+            "E30": "Chạy luồng standalone",
+            "F30": "Sàn 1.000.000, ngân hàng 990.000: chênh 10.000. Cùng ngày/tiền không đủ khóa thì chỉ là ứng viên.",
+            "G30": "Ho so product",
+            "H30": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 31,
+          "cells": {
+            "A31": "FIN-IM",
+            "B31": "FIN",
+            "C31": "Import",
+            "D31": "File có 1 dòng đúng, 1 dòng thiếu trường bắt buộc, 1 dòng trùng",
+            "E31": "Preview rồi commit và nhập lại",
+            "F31": "Chỉ dòng hợp lệ có hiệu lực; lỗi giữ chứng cứ; dòng trùng không tạo tác động thứ hai",
+            "G31": "FIN-05",
+            "H31": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 32,
+          "cells": {
+            "A32": "FIN-EX",
+            "B32": "FIN",
+            "C32": "Exception",
+            "D32": "Case đã gửi ticket nhưng chưa có phản hồi",
+            "E32": "Yêu cầu đóng",
+            "F32": "Giữ WaitingExternal; chỉ đóng bằng verified outcome hoặc quyết định ngoại lệ có bằng chứng",
+            "G32": "FIN-06",
+            "H32": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 33,
+          "cells": {
+            "A33": "FIN-SC",
+            "B33": "FIN",
+            "C33": "Access",
+            "D33": "User shop A yêu cầu xem/export shop B",
+            "E33": "Đọc và xuất",
+            "F33": "Từ chối cả API và export; không lộ dữ liệu ngoài scope",
+            "G33": "FIN-08",
+            "H33": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 34,
+          "cells": {
+            "A34": "FIN-SW",
+            "B34": "FIN",
+            "C34": "Integration",
+            "D34": "Nguồn local có 1 hồ sơ đang mở",
+            "E34": "Đổi sang connected",
+            "F34": "Chuyển ID/mapping và open work; writer cũ bị khóa; import trùng không tăng hàng/tiền",
+            "G34": "FIN-07",
+            "H34": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 35,
+          "cells": {
+            "A35": "IT-01",
+            "B35": "OMS/WMS",
+            "C35": "Integration",
+            "D35": "ATP=1, hai request độc lập qty=1",
+            "E35": "Gửi đồng thời",
+            "F35": "Một Applied, một Hold; reserved=1; không âm",
+            "G35": "OMS-BR005; WMS-BR012; H14",
+            "H35": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 36,
+          "cells": {
+            "A36": "IT-02",
+            "B36": "OMS/WMS",
+            "C36": "Integration",
+            "D36": "Reserve đã Applied nhưng ACK mất",
+            "E36": "Retry cùng requestId",
+            "F36": "Trả reservation cũ; không giữ thêm",
+            "G36": "OMS-BR039; H14",
+            "H36": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 37,
+          "cells": {
+            "A37": "IT-03",
+            "B37": "OMS/WMS",
+            "C37": "Integration",
+            "D37": "Kiện Packed; cancel và handover cùng version",
+            "E37": "Gửi cạnh tranh",
+            "F37": "Chỉ một transition; bên thua Conflict. Hủy không tự tăng physical",
+            "G37": "H06",
+            "H37": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 38,
+          "cells": {
+            "A38": "IT-04",
+            "B38": "WMS/FIN",
+            "C38": "Integration",
+            "D38": "Sàn hoàn tiền, kho chưa nhận",
+            "E38": "Import refund rồi tracking trả hàng",
+            "F38": "Ghi refund một lần; physical và ATP chưa tăng",
+            "G38": "H12; WMS-BR030",
+            "H38": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 39,
+          "cells": {
+            "A39": "IT-05",
+            "B39": "PROC/WMS",
+            "C39": "Integration",
+            "D39": "PO100; counted98 accepted96 rejected2",
+            "E39": "Nhận rồi nhận bù accepted2",
+            "F39": "Nghĩa vụ còn2; lượng lỗi không tự coi đạt",
+            "G39": "H02",
+            "H39": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 40,
+          "cells": {
+            "A40": "IT-06",
+            "B40": "FIN",
+            "C40": "Integration",
+            "D40": "Sàn 1000000; bank990000; tolerance0",
+            "E40": "Ghép ứng viên",
+            "F40": "Chênh10000 và giữ Disputed; không FullyMatched",
+            "G40": "H13",
+            "H40": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 41,
+          "cells": {
+            "A41": "IT-07",
+            "B41": "PIM/OMS",
+            "C41": "Integration",
+            "D41": "Mapping v1 đã dùng trên order A",
+            "E41": "Đổi sang v2 rồi đọc A",
+            "F41": "A giữ snapshot v1; đơn mới dùng v2",
+            "G41": "H03",
+            "H41": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 42,
+          "cells": {
+            "A42": "IT-08",
+            "B42": "GRO",
+            "C42": "Integration",
+            "D42": "Chi0; doanh thu có; campaign không có",
+            "E42": "Tính ROAS/attribution",
+            "F42": "ROAS chưa đủ dữ liệu; doanh thu Unattributed",
+            "G42": "GRO-01",
+            "H42": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 43,
+          "cells": {
+            "A43": "IT-09",
+            "B43": "OMS",
+            "C43": "Integration",
+            "D43": "TikTok và Shopee trùng sourceOrderId",
+            "E43": "Import cả hai",
+            "F43": "Hai order theo channel/shop; không hợp nhất vì cùng ID",
+            "G43": "H04",
+            "H43": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 44,
+          "cells": {
+            "A44": "IT-10",
+            "B44": "WMS",
+            "C44": "Integration",
+            "D44": "Đếm thực 9, sổ10",
+            "E44": "Ghi điều chỉnh không có duyệt",
+            "F44": "Giữ proposal; chưa thay sổ; duyệt mới movement -1",
+            "G44": "WMS-04",
+            "H44": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 45,
+          "cells": {
+            "A45": "IT-11",
+            "B45": "FIN",
+            "C45": "Integration",
+            "D45": "Phí điều chỉnh +5000 cùng sourceAdjustmentId",
+            "E45": "Import hai lần",
+            "F45": "Một điều chỉnh; tổng tăng5000, không10000",
+            "G45": "FIN-01",
+            "H45": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 46,
+          "cells": {
+            "A46": "IT-12",
+            "B46": "OMS/WMS",
+            "C46": "Integration",
+            "D46": "Writer local frozen; snapshot có reservation R1",
+            "E46": "Cutover rồi replay R1",
+            "F46": "Giữ R1; không reserve lần hai; local write bị chặn",
+            "G46": "D02; H14",
+            "H46": "Chưa chạy ứng dụng"
+          }
+        }
+      ]
+    },
+    {
+      "name": "RBAC shop",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Phân quyền theo thao tác"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Đặc tả triển khai r2. Dữ liệu minh họa không phải kết quả vận hành thật."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Vai trò nghiệp vụ",
+            "B4": "Được làm",
+            "C4": "Không được làm",
+            "D4": "Kiêm nhiệm / kiểm tra",
+            "E4": "Shop xác nhận"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "Vận hành",
+            "B5": "Nhập đơn; mở case; yêu cầu hold",
+            "C5": "Tự sửa tồn/journal/kết quả nguồn",
+            "D5": "Có thể kiêm catalog theo scope",
+            "E5": "Chưa có tên người"
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "Kho",
+            "B6": "Đếm; pick/pack; giao/nhận vật lý",
+            "C6": "Tự chi tiền hoặc sửa phí sàn",
+            "D6": "Nhận và QC có thể kiêm theo policy; ngoại lệ cần checker",
+            "E6": "Chưa có tên người"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "Catalog",
+            "B7": "Sửa catalog; duyệt mapping theo quyền",
+            "C7": "Hồi tố snapshot đơn hoặc đổi stock",
+            "D7": "Trường nhạy cảm cần approval policy",
+            "E7": "Chưa có tên người"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "Đối soát",
+            "B8": "Phân loại; đề xuất ghép; mở claim",
+            "C8": "Tự xác nhận bank khi không có chứng cứ",
+            "D8": "Ghép tay/điều chỉnh theo ngưỡng cần checker",
+            "E8": "Chưa có ngưỡng"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "Checker/Owner",
+            "B9": "Duyệt ngoại lệ; phân quyền; chốt policy",
+            "C9": "Duyệt tự động mọi đề nghị của chính mình",
+            "D9": "Không đủ người độc lập: Hold hoặc ghi cơ chế kiểm soát bù được chốt",
+            "E9": "Chưa có người thay thế"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "Worker/AI",
+            "B10": "Xử lý trong scope; AI đề xuất có source",
+            "C10": "Vượt quyền user; tự chi/hoàn/cấn",
+            "D10": "Audit service identity, phiên bản policy và nguồn",
+            "E10": "Theo thiết kế"
+          }
+        }
+      ]
+    },
+    {
+      "name": "KPI business",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Đo giá trị vận hành"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Đặc tả triển khai r2. Dữ liệu minh họa không phải kết quả vận hành thật."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Chỉ số",
+            "B4": "Công thức / phạm vi",
+            "C4": "Nguồn",
+            "D4": "Người hành động",
+            "E4": "Baseline/target"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "Năng suất kho",
+            "B5": "Đơn đóng đúng / giờ công thực tế; tách số món/đơn",
+            "C5": "Log công đoạn và giờ công",
+            "D5": "Trưởng kho xem bước chờ/làm lại",
+            "E5": "Chưa đo"
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "Độ chính xác pick",
+            "B6": "Dòng đúng lần đầu / dòng đã kiểm cùng kỳ",
+            "C6": "QC/pack check",
+            "D6": "Kho rà vị trí, nhãn, đào tạo",
+            "E6": "Chưa đo"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "Tuổi case",
+            "B7": "Thời điểm hiện tại trừ openedAt; phân nhóm waiting external",
+            "C7": "Case ledger",
+            "D7": "Owner xử lý hồ sơ quá hạn",
+            "E7": "Ngưỡng cần chốt"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "Thu hồi",
+            "B8": "Tiền verified recovered; tách detected/disputed/writeoff",
+            "C8": "Bank/credit evidence + case",
+            "D8": "Finance theo hồ sơ",
+            "E8": "Chưa đo"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "Công nhập/sửa",
+            "B9": "Phút nhập + kiểm + sửa lỗi / batch hoặc đơn",
+            "C9": "Time log có phạm vi",
+            "D9": "Owner tối ưu workflow",
+            "E9": "Chưa đo"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "Chất lượng AI",
+            "B10": "Gợi ý được xác minh đúng / gợi ý đã kiểm; kèm thời gian sửa",
+            "C10": "Review log",
+            "D10": "Owner điều chỉnh prompt/nguồn",
+            "E10": "Không lấy lượt agent chạy làm hiệu quả"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Backlog build",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Trình tự build và tiêu chí hoàn tất"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Đặc tả triển khai r2. Dữ liệu minh họa không phải kết quả vận hành thật."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Giai đoạn",
+            "B4": "Công việc",
+            "C4": "Có thể song song",
+            "D4": "Điều kiện xong",
+            "E4": "Trạng thái"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "B0",
+            "B5": "Chốt schema, IDs, authority, mẫu import, policy mặc định an toàn",
+            "C5": "Sáu nhóm cùng xác nhận contract",
+            "D5": "Schema fixture pass; không còn hai writer",
+            "E5": "Đặc tả và schema trong gói"
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "B1",
+            "B6": "Mỗi product: nhập nguồn → workflow cốt lõi → xuất kết quả",
+            "C6": "Cả sáu product",
+            "D6": "SA/IM/SC đạt trên ứng dụng",
+            "E6": "Chưa đối chiếu repo"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "B2",
+            "B7": "Hoàn thiện UI, case tới đóng, phân quyền, audit",
+            "C7": "Cả sáu product",
+            "D7": "UAT vai trò và ngoại lệ đạt",
+            "E7": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "B3",
+            "B8": "Ghép TikTok/PIM/OMS/WMS/Finance; Growth nhận outcome",
+            "C8": "PROC có thể tiếp tục độc lập",
+            "D8": "IT và dữ liệu thật cùng kỳ đạt",
+            "E8": "Chờ code và dữ liệu"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "B4",
+            "B9": "Shopee/D2C theo nhánh và policy riêng",
+            "C9": "Từng kênh sau đủ mẫu",
+            "D9": "UAT riêng từng kênh",
+            "E9": "Chưa đủ dữ liệu kênh"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "B5",
+            "B10": "Đo business, restore, tải và thử vận hành",
+            "C10": "Theo product đã đạt",
+            "D10": "Có baseline/target và bằng chứng",
+            "E10": "Chưa nghiệm thu production"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Phap ly va kenh",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Nguồn bắt buộc kiểm trước áp dụng"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Đặc tả triển khai r2. Dữ liệu minh họa không phải kết quả vận hành thật."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Loại",
+            "B4": "Cách dùng",
+            "C4": "Điều kiện áp dụng",
+            "D4": "Trạng thái r2"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "BR pháp lý A",
+            "B5": "Giữ mã Lxx và nguồn trong workbook tổng",
+            "C5": "Pháp nhân, thời điểm hiệu lực, nghiệp vụ áp dụng",
+            "D5": "Không tái xác minh pháp luật trong đợt sửa cấu trúc này"
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "Chính sách sàn",
+            "B6": "Nguồn chính thức theo shop/kênh/ngày hiệu lực",
+            "C6": "Không biến chính sách sàn thành luật chung",
+            "D6": "TikTok/Shopee cần xác minh trước live"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "BR nhóm B",
+            "B7": "Quyết định thiết kế và ngưỡng có version",
+            "C7": "Shop phê chuẩn policy thực tế",
+            "D7": "Không trình bày như quy định pháp luật"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nhat ky r2",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Thay đổi r2"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Đặc tả triển khai r2. Dữ liệu minh họa không phải kết quả vận hành thật."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Nhóm",
+            "B4": "Thay đổi",
+            "C4": "Trạng thái"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "Kiến trúc",
+            "B5": "Một authority tồn; bổ sung H14; standalone/connected",
+            "C5": "Đã đặc tả"
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "Business",
+            "B6": "6 hồ sơ product, KPI, vòng đóng case, RBAC shop",
+            "C6": "Đã đặc tả"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "OMS",
+            "B7": "17 BR mới; tổng OMS50, toàn bộ446",
+            "C7": "Đã đặc tả"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "UI",
+            "B8": "Mỗi product thêm import/case/config/report và luồng thao tác",
+            "C8": "Đã đặc tả; không phải UI production"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "Test",
+            "B9": "42 ca mới và trace BR; schema tests riêng",
+            "C9": "Chưa chạy ứng dụng"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "Word",
+            "B10": "Giữ nguyên 12 phụ lục độc nhất; thêm trạng thái chuyển hóa",
+            "C10": "Chưa bảo đảm mọi đoạn đã thành tính năng"
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "A11": "Repo",
+            "B11": "Không có kiểm chứng commit trong đợt này",
+            "C11": "Còn mở"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Semantic contract",
+      "rows": [
+        {
+          "row": 1,
+          "cells": {
+            "A1": "Kiểm nghiệp vụ ngoài schema"
+          }
+        },
+        {
+          "row": 2,
+          "cells": {
+            "A2": "Schema kiểm cấu trúc; DB/service mới kiểm quyền, số dư và concurrency."
+          }
+        },
+        {
+          "row": 4,
+          "cells": {
+            "A4": "Cổng",
+            "B4": "Ràng buộc",
+            "C4": "Trạng thái"
+          }
+        },
+        {
+          "row": 5,
+          "cells": {
+            "A5": "H01",
+            "B5": "Ẩn số lượng kỳ vọng và giá khỏi UI Receiver đến khi khóa blind count.",
+            "C5": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        },
+        {
+          "row": 6,
+          "cells": {
+            "A6": "H02",
+            "B6": "acceptedQty + rejectedQty <= countedQty; phần chưa QC không tăng tồn bán được.",
+            "C6": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        },
+        {
+          "row": 7,
+          "cells": {
+            "A7": "H02",
+            "B7": "Mỗi GRN/QC tác động một lần; correction phải tham chiếu gốc.",
+            "C7": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        },
+        {
+          "row": 8,
+          "cells": {
+            "A8": "H03",
+            "B8": "Mapping có hiệu lực theo shop, listing, variant và thời gian; không hồi tố đơn cũ.",
+            "C8": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        },
+        {
+          "row": 9,
+          "cells": {
+            "A9": "H04",
+            "B9": "Order key = legalEntityId + channel + shopId + sourceOrderId.",
+            "C9": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        },
+        {
+          "row": 10,
+          "cells": {
+            "A10": "H04",
+            "B10": "Mã trạng thái nguồn chưa biết giữ Unknown; cùng revision khác dữ liệu tạo conflict.",
+            "C10": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        },
+        {
+          "row": 11,
+          "cells": {
+            "A11": "H05",
+            "B11": "reservationId phải Active trong authority; lượng release không vượt phần đã giữ.",
+            "C11": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        },
+        {
+          "row": 12,
+          "cells": {
+            "A12": "H06",
+            "B12": "expectedStateVersion phải khớp; handover và cancel serialize trên cùng fulfillment.",
+            "C12": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        },
+        {
+          "row": 13,
+          "cells": {
+            "A13": "H06",
+            "B13": "HANDOVER consume reservation và stock movement đúng một lần.",
+            "C13": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        },
+        {
+          "row": 14,
+          "cells": {
+            "A14": "H07",
+            "B14": "Giữ outcome theo line; FinanciallyClosed chỉ có từ Finance, không suy attribution.",
+            "C14": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        },
+        {
+          "row": 15,
+          "cells": {
+            "A15": "H08",
+            "B15": "Tổng qty RMA mở/đã nhận không vượt qty đủ điều kiện; refund và return physical là hai máy trạng thái.",
+            "C15": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        },
+        {
+          "row": 16,
+          "cells": {
+            "A16": "H09",
+            "B16": "Disposition RESTOCK cần QC đạt và put-away.",
+            "C16": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        },
+        {
+          "row": 17,
+          "cells": {
+            "A17": "H09",
+            "B17": "Lỗi NCC cần vendorId/poLineId khi mở vendor claim; chưa đủ thì giữ case chứ không tự debit.",
+            "C17": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        },
+        {
+          "row": 18,
+          "cells": {
+            "A18": "H10",
+            "B18": "eligibleQty dựa trên GRN đạt đã phân bổ; ngoài dung sai giữ HOLD.",
+            "C18": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        },
+        {
+          "row": 19,
+          "cells": {
+            "A19": "H11",
+            "B19": "APPLIED cần approval và xác nhận nghĩa vụ còn mở; không cấn trùng credit note.",
+            "C19": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        },
+        {
+          "row": 20,
+          "cells": {
+            "A20": "H12",
+            "B20": "CHANNEL bắt buộc sourceRefundId; refund không thay stock.",
+            "C20": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        },
+        {
+          "row": 21,
+          "cells": {
+            "A21": "H13",
+            "B21": "FULLY_MATCHED cần bankTxnIds không rỗng và varianceMinor=0 theo policy exact-match v1.",
+            "C21": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        },
+        {
+          "row": 22,
+          "cells": {
+            "A22": "H13",
+            "B22": "COGS chưa có không được trình bày là lợi nhuận đã chốt.",
+            "C22": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        },
+        {
+          "row": 23,
+          "cells": {
+            "A23": "H14",
+            "B23": "Một authority theo kho; reserve atomic nhiều dòng; ATP không âm.",
+            "C23": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        },
+        {
+          "row": 24,
+          "cells": {
+            "A24": "H14",
+            "B24": "RELEASE đã pick cần unpick/cất lại; QUERY không ghi dữ liệu.",
+            "C24": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        },
+        {
+          "row": 25,
+          "cells": {
+            "A25": "H14",
+            "B25": "Timeout không phải thất bại; retry cùng key.",
+            "C25": "Domain/service test cần triển khai; schema không chứng minh điều này"
+          }
+        }
+      ]
+    }
+  ]
+}

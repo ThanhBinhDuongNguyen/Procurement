@@ -1,0 +1,2 @@
+legalEntityId,vendorId,poId,poVersion,poLineId,warehouseId,skuId,qty,unitPriceMinor,currency
+LE-01,SUP-SAMPLE,PO-SAMPLE,1,EXT-L1,WH,SKU-SAMPLE,100,1000,VND

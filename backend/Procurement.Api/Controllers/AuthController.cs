@@ -14,7 +14,7 @@ public sealed class AuthController : ControllerBase
     [AllowAnonymous, HttpGet("csrf")]
     public IActionResult Csrf([FromServices] IAntiforgery antiforgery) => Ok(new { token = antiforgery.GetAndStoreTokens(HttpContext).RequestToken });
 
-    [AllowAnonymous, HttpPost("development-login")]
+    [AllowAnonymous, HttpPost("development-login"), Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("sign-in")]
     public async Task<IActionResult> DevelopmentLogin(LoginRequest request)
     {
         if (!HttpContext.RequestServices.GetRequiredService<IWebHostEnvironment>().IsDevelopment()) return NotFound();

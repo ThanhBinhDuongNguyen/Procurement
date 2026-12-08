@@ -14,5 +14,6 @@ ENV ASPNETCORE_HTTP_PORTS=8080 ConnectionStrings__ProcurementDb="Data Source=/ap
 COPY --from=build /out ./
 RUN mkdir -p /app/data && chown app:app /app/data
 USER $APP_UID
+ENV HOME=/app/data
 EXPOSE 8080
 ENTRYPOINT ["dotnet", "Procurement.Api.dll"]

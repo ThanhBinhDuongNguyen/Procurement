@@ -8,3 +8,7 @@ Prototype Procurement: Next.js/React/TypeScript frontend và ASP.NET Core 8/EF C
 - [Hợp đồng và cấu hình backend](backend/README.md)
 
 Chế độ `demo` dùng dữ liệu mẫu. Chế độ `api` dùng dữ liệu SQLite qua HTTP, không thay lỗi API bằng thành công giả.
+
+## Chạy bằng container
+
+Chạy `docker compose up --build` từ thư mục gốc. Frontend ở `http://127.0.0.1:3211`, API ở `http://127.0.0.1:5111`, SQLite nằm trong volume `procurement-data`. Đặt các biến `DevelopmentAccounts__...` trong `.env.procurement.local` ở thư mục gốc để Compose nạp riêng vào container backend. Dùng các tên biến và quyền kho trong [hướng dẫn chạy](docs/RUN_AND_TEST.md). File này được Git bỏ qua.

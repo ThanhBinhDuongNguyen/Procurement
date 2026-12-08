@@ -52,6 +52,9 @@ app.UseStatusCodePages(async context =>
     await response.WriteAsJsonAsync(problem, options: null, contentType: "application/problem+json");
 });
 app.UseSwagger(); app.UseSwaggerUI(); app.UseCors("frontend"); app.UseAuthentication(); app.UseAuthorization(); app.MapControllers();
+app.MapGet("/health", async (ProcurementDbContext db, CancellationToken ct) =>
+    await db.Database.CanConnectAsync(ct) ? Results.Ok(new { status = "ok" }) : Results.StatusCode(503))
+    .AllowAnonymous();
 using (var scope = app.Services.CreateScope()) { await scope.ServiceProvider.GetRequiredService<ProcurementDbContext>().Database.MigrateAsync(); }
 app.Run();
 public partial class Program { }

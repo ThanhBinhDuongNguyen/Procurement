@@ -1,7 +1,7 @@
 # Chạy và kiểm thử Procurement
 
 Thư mục gốc: `E:\7 Project\prototypes\01-procurement\Procurement`.
-Yêu cầu: .NET SDK hỗ trợ target net8.0, .NET 8 runtime, Node/npm. Newman đã có trên máy hiện tại. Không cần SQL Server.
+Yêu cầu: .NET SDK hỗ trợ target net10.0, .NET 10 runtime, Node/npm. Newman đã có trên máy hiện tại. Không cần SQL Server.
 
 ## Backend
 

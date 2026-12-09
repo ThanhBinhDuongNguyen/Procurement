@@ -10,6 +10,7 @@ import { ApiExceptions } from "./api-exceptions";
 import { ApiMatching } from "./api-matching";
 import { ApiConfiguration } from "./api-configuration";
 import { ApiClaims } from "./api-claims";
+import { ApiRfq } from "./api-rfq";
 
 export type OperationsScreen = "matching" | "replacements" | "imports" | "exceptions" | "configuration" | "reports" | "suppliers" | "rfq";
 type SupplierState = "Đã xác minh" | "Nháp" | "Bị khoá";
@@ -17,7 +18,7 @@ const money = (value: number) => new Intl.NumberFormat("vi-VN", { style: "curren
 
 export function OperationsHub({ screen }: { screen: OperationsScreen }) {
   const views: Record<OperationsScreen, ReactNode> = { matching: <Matching />, replacements: <Replacements />, imports: <Imports />, exceptions: <Exceptions />, configuration: <Configuration />, reports: <Reports />, suppliers: <Suppliers />, rfq: <Rfq /> };
-  const apiViews: Partial<Record<OperationsScreen, ReactNode>> = { suppliers: <ApiSuppliers />, exceptions: <ApiExceptions />, matching: <ApiMatching />, configuration: <ApiConfiguration />, replacements: <ApiClaims />, imports: <ApiImports />, reports: <ApiReports /> };
+  const apiViews: Partial<Record<OperationsScreen, ReactNode>> = { suppliers: <ApiSuppliers />, exceptions: <ApiExceptions />, matching: <ApiMatching />, configuration: <ApiConfiguration />, replacements: <ApiClaims />, imports: <ApiImports />, reports: <ApiReports />, rfq: <ApiRfq /> };
   return <ProcurementShell>{process.env.NEXT_PUBLIC_PROCUREMENT_MODE === "api" ? apiViews[screen] ?? <Page eyebrow="Procurement" title="Chức năng chưa nối API" description="Màn hình này chưa có workflow API hoàn chỉnh. Không có thao tác demo ghi dữ liệu ở chế độ API."><Card>Phần backend đã triển khai có thể kiểm tra qua Swagger. Trạng thái chi tiết nằm trong tài liệu bàn giao.</Card></Page> : views[screen]}</ProcurementShell>;
 }
 

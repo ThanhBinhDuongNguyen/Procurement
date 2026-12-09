@@ -33,6 +33,10 @@ public sealed class ProcurementDbContext(DbContextOptions<ProcurementDbContext> 
     public DbSet<RequestRevision> RequestRevisions => Set<RequestRevision>();
     public DbSet<PriceExceptionAcceptance> PriceExceptionAcceptances => Set<PriceExceptionAcceptance>();
     public DbSet<PurchaseRequestLine> PurchaseRequestLines => Set<PurchaseRequestLine>();
+    public DbSet<RequestForQuotation> RequestForQuotations => Set<RequestForQuotation>();
+    public DbSet<RequestForQuotationLine> RequestForQuotationLines => Set<RequestForQuotationLine>();
+    public DbSet<RfqQuote> RfqQuotes => Set<RfqQuote>();
+    public DbSet<RfqQuoteLine> RfqQuoteLines => Set<RfqQuoteLine>();
     public DbSet<PurchaseOrder> PurchaseOrders => Set<PurchaseOrder>();
     public DbSet<PurchaseOrderLine> PurchaseOrderLines => Set<PurchaseOrderLine>();
     public DbSet<Receipt> Receipts => Set<Receipt>();
@@ -124,6 +128,17 @@ public sealed class ProcurementDbContext(DbContextOptions<ProcurementDbContext> 
         model.Entity<PaymentAccountChangeProposal>().Property(x => x.Version).IsConcurrencyToken();
         model.Entity<Supplier>().HasIndex(x => new { x.LegalEntityId, x.CountryCode, x.TaxIdentity }).IsUnique();
         model.Entity<PurchaseRequest>().HasIndex(x => new { x.LegalEntityId, x.Code }).IsUnique();
+        model.Entity<RequestForQuotation>().HasIndex(x => new { x.LegalEntityId, x.Code }).IsUnique();
+        model.Entity<RequestForQuotation>().Property(x => x.Version).IsConcurrencyToken();
+        model.Entity<RequestForQuotation>().HasOne<PurchaseRequest>().WithMany().HasForeignKey(x => x.PurchaseRequestId).OnDelete(DeleteBehavior.Restrict);
+        model.Entity<RequestForQuotation>().HasMany(x => x.Lines).WithOne().HasForeignKey(x => x.RequestForQuotationId).OnDelete(DeleteBehavior.Restrict);
+        model.Entity<RequestForQuotation>().HasMany(x => x.Quotes).WithOne().HasForeignKey(x => x.RequestForQuotationId).OnDelete(DeleteBehavior.Restrict);
+        model.Entity<RequestForQuotationLine>().HasOne<PurchaseRequestLine>().WithMany().HasForeignKey(x => x.PurchaseRequestLineId).OnDelete(DeleteBehavior.Restrict);
+        model.Entity<RfqQuote>().HasIndex(x => new { x.RequestForQuotationId, x.SupplierId }).IsUnique();
+        model.Entity<RfqQuote>().Property(x => x.Version).IsConcurrencyToken();
+        model.Entity<RfqQuote>().HasOne<Supplier>().WithMany().HasForeignKey(x => x.SupplierId).OnDelete(DeleteBehavior.Restrict);
+        model.Entity<RfqQuote>().HasMany(x => x.Lines).WithOne().HasForeignKey(x => x.RfqQuoteId).OnDelete(DeleteBehavior.Restrict);
+        model.Entity<RfqQuoteLine>().HasOne<RequestForQuotationLine>().WithMany().HasForeignKey(x => x.RequestForQuotationLineId).OnDelete(DeleteBehavior.Restrict);
         model.Entity<RequestRevision>().HasIndex(x => new { x.PurchaseRequestId, x.RequestVersion }).IsUnique();
         model.Entity<PriceExceptionAcceptance>().HasIndex(x => x.RequestRevisionId).IsUnique();
         model.Entity<PriceExceptionAcceptance>().HasOne<RequestRevision>().WithMany().HasForeignKey(x => x.RequestRevisionId).OnDelete(DeleteBehavior.Restrict);

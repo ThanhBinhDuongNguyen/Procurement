@@ -23,7 +23,7 @@
       "script": {
         "type": "text/javascript",
         "exec": [
-          "if (!pm.collectionVariables.get(\"runId\")) { pm.collectionVariables.set(\"runId\", \"UAT-\" + Date.now()); const d = new Date(); d.setUTCMonth(d.getUTCMonth() + 1); pm.collectionVariables.set(\"needBy\", d.toISOString()); pm.collectionVariables.set(\"period\", d.toISOString().slice(0, 7)); }"
+          "if (!pm.collectionVariables.get(\"runId\")) { pm.collectionVariables.set(\"runId\", \"UAT-\" + Date.now()); const d = new Date(); d.setUTCMonth(d.getUTCMonth() + 1); pm.collectionVariables.set(\"needBy\", d.toISOString()); pm.collectionVariables.set(\"rfqDue\", new Date(Date.now() + 7 * 86400000).toISOString()); pm.collectionVariables.set(\"quoteValid\", new Date(Date.now() + 14 * 86400000).toISOString()); pm.collectionVariables.set(\"period\", d.toISOString().slice(0, 7)); }"
         ]
       }
     }
@@ -938,7 +938,7 @@
       ]
     },
     {
-      "name": "Create PO",
+      "name": "Create RFQ from approved PR",
       "request": {
         "method": "POST",
         "header": [
@@ -955,10 +955,10 @@
             "value": "{{runId}}:27"
           }
         ],
-        "url": "{{baseUrl}}/api/procurement/orders",
+        "url": "{{baseUrl}}/api/procurement/rfqs",
         "body": {
           "mode": "raw",
-          "raw": "{\"legalEntityId\": \"{{entity}}\", \"code\": \"{{runId}}-PO\", \"supplierId\": \"{{supplierId}}\", \"warehouseId\": \"{{warehouse}}\", \"currency\": \"VND\", \"lines\": [{\"purchaseRequestLineId\": \"{{prLineId}}\", \"skuId\": \"{{runId}}-SKU\", \"uom\": \"EA\", \"quantity\": \"100\", \"unitPriceMinor\": 10}]}",
+          "raw": "{\"legalEntityId\": \"{{entity}}\", \"purchaseRequestId\": \"{{requestId}}\", \"code\": \"{{runId}}-RFQ\", \"warehouseId\": \"{{warehouse}}\", \"dueAtUtc\": \"{{rfqDue}}\"}",
           "options": {
             "raw": {
               "language": "json"
@@ -973,7 +973,372 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
-              "pm.collectionVariables.set(\"orderId\", pm.response.json().id);"
+              "pm.collectionVariables.set(\"rfqId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invite verified supplier",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{runId}}:28"
+          }
+        ],
+        "url": "{{baseUrl}}/api/procurement/rfqs/{{rfqId}}/invitations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"supplierId\": \"{{supplierId}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set(\"quoteId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read RFQ lines",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/procurement/rfqs/{{rfqId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"rfqLineId\", pm.response.json().lines[0].id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Record supplier quote with evidence",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{runId}}:30"
+          }
+        ],
+        "url": "{{baseUrl}}/api/procurement/rfqs/{{rfqId}}/quotes/{{quoteId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"expectedVersion\": 1, \"evidenceReference\": \"signed-quote-acceptance\", \"paymentTerms\": \"DueOnReceipt\", \"leadTimeDays\": 5, \"validUntilUtc\": \"{{quoteValid}}\", \"logisticsCostMinor\": 0, \"otherCostMinor\": 0, \"lines\": [{\"rfqLineId\": \"{{rfqLineId}}\", \"unitPriceMinor\": 10}]}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Buyer cannot award own RFQ",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{runId}}:31"
+          }
+        ],
+        "url": "{{baseUrl}}/api/procurement/rfqs/{{rfqId}}/award",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"expectedVersion\": 3, \"quoteId\": \"{{quoteId}}\", \"reason\": \"Self approval\", \"evidenceReference\": \"none\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get fresh CSRF",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/csrf"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\", pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign in reviewer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/development-login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"userId\": \"{{reviewerUser}}\", \"password\": \"{{reviewerPassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get fresh CSRF",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/csrf"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\", pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Independent RFQ award creates PO",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{runId}}:35"
+          }
+        ],
+        "url": "{{baseUrl}}/api/procurement/rfqs/{{rfqId}}/award",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"expectedVersion\": 3, \"quoteId\": \"{{quoteId}}\", \"reason\": \"Lowest valid total cost\", \"evidenceReference\": \"reviewed-quote\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"orderId\", pm.response.json().purchaseOrderId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get fresh CSRF",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/csrf"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\", pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign in buyer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRF-TOKEN",
+            "value": "{{csrf}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/development-login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"userId\": \"{{buyerUser}}\", \"password\": \"{{buyerPassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get fresh CSRF",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/csrf"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\", pm.response.json().token);"
             ]
           }
         }
@@ -994,7 +1359,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:28"
+            "value": "{{runId}}:39"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/orders/{{orderId}}/issue",
@@ -1267,7 +1632,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:37"
+            "value": "{{runId}}:48"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/orders/{{orderId}}/close",
@@ -1308,7 +1673,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:38"
+            "value": "{{runId}}:49"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/receipts/qc-confirm",
@@ -1375,7 +1740,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:40"
+            "value": "{{runId}}:51"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/receipts/qc-confirm",
@@ -1467,7 +1832,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:43"
+            "value": "{{runId}}:54"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/receipts/{{receiptId}}/defect-dispositions",
@@ -1508,7 +1873,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:44"
+            "value": "{{runId}}:55"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/invoices",
@@ -1575,7 +1940,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:46"
+            "value": "{{runId}}:57"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/invoices/{{invoiceId}}/allocate",
@@ -1616,7 +1981,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:47"
+            "value": "{{runId}}:58"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/invoices/{{invoiceId}}/assess",
@@ -1658,7 +2023,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:48"
+            "value": "{{runId}}:59"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/invoices/{{invoiceId}}/assessments/{{assessmentId}}/approve-local",
@@ -1811,7 +2176,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:53"
+            "value": "{{runId}}:64"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/invoices/{{invoiceId}}/assessments/{{assessmentId}}/approve-local",
@@ -1964,7 +2329,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:58"
+            "value": "{{runId}}:69"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/orders/{{orderId}}/close",

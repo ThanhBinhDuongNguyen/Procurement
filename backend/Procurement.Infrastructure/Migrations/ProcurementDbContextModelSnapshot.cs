@@ -15,7 +15,7 @@ namespace Procurement.Infrastructure.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "8.0.11");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
             modelBuilder.Entity("Procurement.Domain.AdvanceProjection", b =>
                 {
@@ -1514,6 +1514,102 @@ namespace Procurement.Infrastructure.Migrations
                     b.ToTable("ReplacementClaims");
                 });
 
+            modelBuilder.Entity("Procurement.Domain.RequestForQuotation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("AwardReason")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("AwardedBy")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("AwardedQuoteId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTimeOffset>("DueAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("LegalEntityId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("PurchaseOrderId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("PurchaseRequestId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("WarehouseId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PurchaseRequestId");
+
+                    b.HasIndex("LegalEntityId", "Code")
+                        .IsUnique();
+
+                    b.ToTable("RequestForQuotations");
+                });
+
+            modelBuilder.Entity("Procurement.Domain.RequestForQuotationLine", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("ApprovedUnitPriceMinor")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid>("PurchaseRequestLineId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("Quantity")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("RequestForQuotationId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SkuId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Uom")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PurchaseRequestLineId");
+
+                    b.HasIndex("RequestForQuotationId");
+
+                    b.ToTable("RequestForQuotationLines");
+                });
+
             modelBuilder.Entity("Procurement.Domain.RequestRevision", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1558,6 +1654,87 @@ namespace Procurement.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("RequestRevisions");
+                });
+
+            modelBuilder.Entity("Procurement.Domain.RfqQuote", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EvidenceReference")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTimeOffset>("InvitedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("InvitedBy")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("LeadTimeDays")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("LogisticsCostMinor")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("OtherCostMinor")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("PaymentTerms")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RecordedBy")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("RequestForQuotationId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTimeOffset?>("SubmittedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("SupplierId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTimeOffset?>("ValidUntilUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SupplierId");
+
+                    b.HasIndex("RequestForQuotationId", "SupplierId")
+                        .IsUnique();
+
+                    b.ToTable("RfqQuotes");
+                });
+
+            modelBuilder.Entity("Procurement.Domain.RfqQuoteLine", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("RequestForQuotationLineId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("RfqQuoteId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("UnitPriceMinor")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RequestForQuotationLineId");
+
+                    b.HasIndex("RfqQuoteId");
+
+                    b.ToTable("RfqQuoteLines");
                 });
 
             modelBuilder.Entity("Procurement.Domain.SerialDeactivation", b =>
@@ -2274,6 +2451,30 @@ namespace Procurement.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Procurement.Domain.RequestForQuotation", b =>
+                {
+                    b.HasOne("Procurement.Domain.PurchaseRequest", null)
+                        .WithMany()
+                        .HasForeignKey("PurchaseRequestId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Procurement.Domain.RequestForQuotationLine", b =>
+                {
+                    b.HasOne("Procurement.Domain.PurchaseRequestLine", null)
+                        .WithMany()
+                        .HasForeignKey("PurchaseRequestLineId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Procurement.Domain.RequestForQuotation", null)
+                        .WithMany("Lines")
+                        .HasForeignKey("RequestForQuotationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Procurement.Domain.RequestRevision", b =>
                 {
                     b.HasOne("Procurement.Domain.ApprovalPolicy", null)
@@ -2284,6 +2485,36 @@ namespace Procurement.Infrastructure.Migrations
                     b.HasOne("Procurement.Domain.PurchaseRequest", null)
                         .WithMany()
                         .HasForeignKey("PurchaseRequestId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Procurement.Domain.RfqQuote", b =>
+                {
+                    b.HasOne("Procurement.Domain.RequestForQuotation", null)
+                        .WithMany("Quotes")
+                        .HasForeignKey("RequestForQuotationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Procurement.Domain.Supplier", null)
+                        .WithMany()
+                        .HasForeignKey("SupplierId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Procurement.Domain.RfqQuoteLine", b =>
+                {
+                    b.HasOne("Procurement.Domain.RequestForQuotationLine", null)
+                        .WithMany()
+                        .HasForeignKey("RequestForQuotationLineId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Procurement.Domain.RfqQuote", null)
+                        .WithMany("Lines")
+                        .HasForeignKey("RfqQuoteId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
@@ -2392,6 +2623,18 @@ namespace Procurement.Infrastructure.Migrations
                 });
 
             modelBuilder.Entity("Procurement.Domain.Receipt", b =>
+                {
+                    b.Navigation("Lines");
+                });
+
+            modelBuilder.Entity("Procurement.Domain.RequestForQuotation", b =>
+                {
+                    b.Navigation("Lines");
+
+                    b.Navigation("Quotes");
+                });
+
+            modelBuilder.Entity("Procurement.Domain.RfqQuote", b =>
                 {
                     b.Navigation("Lines");
                 });

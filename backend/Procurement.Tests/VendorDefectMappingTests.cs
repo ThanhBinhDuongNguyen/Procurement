@@ -14,10 +14,10 @@ using Procurement.Infrastructure;
 
 namespace Procurement.Tests;
 
-public sealed class VendorDefectMappingTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class VendorDefectMappingTests : IClassFixture<ProcurementTestFactory>
 {
     private readonly WebApplicationFactory<Program> factory;
-    public VendorDefectMappingTests(WebApplicationFactory<Program> root)
+    public VendorDefectMappingTests(ProcurementTestFactory root)
     {
         var database = Path.Combine(Path.GetTempPath(), $"vendor-mapping-{Guid.NewGuid():N}.db");
         factory = root.WithWebHostBuilder(builder =>

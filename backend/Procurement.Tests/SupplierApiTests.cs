@@ -11,10 +11,10 @@ using Procurement.Infrastructure;
 
 namespace Procurement.Tests;
 
-public sealed class SupplierApiTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class SupplierApiTests : IClassFixture<ProcurementTestFactory>
 {
     private readonly WebApplicationFactory<Program> factory;
-    public SupplierApiTests(WebApplicationFactory<Program> factory)
+    public SupplierApiTests(ProcurementTestFactory factory)
     {
         var db = Path.Combine(Path.GetTempPath(), $"procurement-tests-{Guid.NewGuid():N}.db");
         this.factory = factory.WithWebHostBuilder(builder => { builder.UseSetting("ASPNETCORE_ENVIRONMENT", "Development"); builder.ConfigureAppConfiguration((_, configuration) => configuration.AddInMemoryCollection(new Dictionary<string, string?> { ["ConnectionStrings:ProcurementDb"] = $"Data Source={db}", ["DevelopmentAccounts:buyer:Password"] = "test-only-password", ["DevelopmentAccounts:buyer:Roles:0"] = "Buyer", ["DevelopmentAccounts:buyer:LegalEntities:0"] = "LE-01", ["DevelopmentAccounts:buyer:Warehouses:0"] = "*", ["IntegrationClients:wms:Token"] = "test-connector-only", ["IntegrationClients:wms:Source"] = "WMS", ["IntegrationClients:wms:LegalEntities:0"] = "LE-01", ["IntegrationClients:wms:Warehouses:0"] = "WH" })); });

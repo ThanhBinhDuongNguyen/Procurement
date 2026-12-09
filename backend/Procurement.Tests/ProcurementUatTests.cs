@@ -20,7 +20,7 @@ public sealed class ProcurementUatTests
             settings[$"DevelopmentAccounts:{name}:Warehouses:0"] = "*";
             for (var i = 0; i < roles.Length; i++) settings[$"DevelopmentAccounts:{name}:Roles:{i}"] = roles[i];
         }
-        WebApplicationFactory<Program> Host() => new WebApplicationFactory<Program>().WithWebHostBuilder(builder => { builder.UseSetting("ASPNETCORE_ENVIRONMENT", "Development"); builder.ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(settings)); });
+        WebApplicationFactory<Program> Host() => new ProcurementTestFactory().WithWebHostBuilder(builder => { builder.UseSetting("ASPNETCORE_ENVIRONMENT", "Development"); builder.ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(settings)); });
         Guid orderId, receiptId, invoiceId;
         using (var host = Host())
         {

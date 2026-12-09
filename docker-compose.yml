@@ -40,6 +40,7 @@ services:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
       ASPNETCORE_HTTP_PORTS: 8080
       ConnectionStrings__ProcurementDb: Data Source=/app/data/procurement.db
+      DataProtection__Path: /app/data/keys
       FrontendOrigin: http://localhost:3211
     ports:
       - "127.0.0.1:5111:8080"

@@ -33,6 +33,7 @@ yarn-error.log*
 pnpm-debug.log*
 
 # Editor and operating-system files
+**/.data/
 .DS_Store
 Thumbs.db
 .vscode/

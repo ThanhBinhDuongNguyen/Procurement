@@ -11,10 +11,10 @@ using Procurement.Infrastructure;
 
 namespace Procurement.Tests;
 
-public sealed class WarehouseScopeTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class WarehouseScopeTests : IClassFixture<ProcurementTestFactory>
 {
     private readonly WebApplicationFactory<Program> factory;
-    public WarehouseScopeTests(WebApplicationFactory<Program> root)
+    public WarehouseScopeTests(ProcurementTestFactory root)
     {
         var settings = new Dictionary<string, string?> { ["ConnectionStrings:ProcurementDb"] = $"Data Source={Path.Combine(Path.GetTempPath(), $"warehouse-scope-{Guid.NewGuid():N}.db")}" };
         foreach (var user in new[] { "reader", "empty" })

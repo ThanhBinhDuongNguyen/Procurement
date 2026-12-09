@@ -14,6 +14,7 @@ export function ProcurementShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const dispatch = useDispatch();
   const { expanded, purchaseOpen, operationsOpen: payOpen } = useSelector((state: RootState) => state.navigation);
+  const activeEntity = useSelector((state: RootState) => state.procurementScope.legalEntityId);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [role, setRole] = useState("Buyer");
   const activeMenu = pathname.includes("/orders") ? "orders"
@@ -40,7 +41,7 @@ export function ProcurementShell({ children }: { children: ReactNode }) {
         {process.env.NEXT_PUBLIC_PROCUREMENT_MODE === "api" ? <ApiSession /> : <select aria-label="Vai trò demo" value={role} onChange={(event) => setRole(event.target.value)} className="hidden h-10 rounded-xl border border-brand-200 bg-brand-50 px-2 text-xs font-bold text-brand-700 sm:block"><option>Requester</option><option>Buyer</option><option>Approver</option><option>Warehouse / QC</option><option>AP</option><option>Admin</option></select>}
         {process.env.NEXT_PUBLIC_PROCUREMENT_MODE === "api" ? <button onClick={() => router.push("/procurement/requests")} className="ml-auto flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm"><ClipboardList size={18} />Yêu cầu mua</button> : <><button className="ml-auto flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700"><ClipboardList size={18} className="text-brand-600" /><span className="hidden sm:inline">Công việc của tôi</span><span className="grid h-5 min-w-5 place-items-center rounded-full bg-brand-700 px-1 text-xs text-white">6</span></button><button className="grid h-9 w-9 place-items-center rounded-full bg-brand-100 text-xs font-bold text-brand-700">NB</button><ChevronDown size={16} className="text-slate-400" /></>}
       </header>
-      {children}
+      <div key={activeEntity ?? "unselected"}>{children}</div>
     </div>
   </main>;
 }

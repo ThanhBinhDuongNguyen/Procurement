@@ -1,3 +1,7 @@
+## Chay local voi du lieu demo
+
+Xem [LOCAL-DEMO.md](LOCAL-DEMO.md). Chay `START-LOCAL.cmd` de mo FE/BE voi dung cong va nap demo mot lan.
+
 # Procurement prototype
 
 Prototype Procurement: Next.js/React/TypeScript frontend và ASP.NET Core 8/EF Core SQLite backend.

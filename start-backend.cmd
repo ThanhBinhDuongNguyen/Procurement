@@ -1,0 +1,28 @@
+@echo off
+setlocal DisableDelayedExpansion
+cd /d "%~dp0"
+set "ASPNETCORE_ENVIRONMENT=Development"
+set "DOTNET_ENVIRONMENT=Development"
+set "DemoData__Enabled=true"
+set "DevelopmentAccounts__admin__Password=LocalProc!2026"
+set "DevelopmentAccounts__admin__LegalEntities__0=LE-01"
+set "DevelopmentAccounts__admin__Warehouses__0=*"
+set "DevelopmentAccounts__admin__Roles__0=Admin"
+set "DevelopmentAccounts__admin__Roles__1=Requester"
+set "DevelopmentAccounts__admin__Roles__2=Buyer"
+set "DevelopmentAccounts__admin__Roles__3=Approver"
+set "DevelopmentAccounts__admin__Roles__4=WarehouseQc"
+set "DevelopmentAccounts__admin__Roles__5=Ap"
+set "DevelopmentAccounts__buyer__Password=LocalProc!2026"
+set "DevelopmentAccounts__buyer__LegalEntities__0=LE-01"
+set "DevelopmentAccounts__buyer__Warehouses__0=*"
+set "DevelopmentAccounts__buyer__Roles__0=Requester"
+set "DevelopmentAccounts__buyer__Roles__1=Buyer"
+set "DevelopmentAccounts__buyer__Roles__2=WarehouseQc"
+set "DevelopmentAccounts__buyer__Roles__3=Ap"
+set "DevelopmentAccounts__reviewer__Password=LocalProc!2026"
+set "DevelopmentAccounts__reviewer__LegalEntities__0=LE-01"
+set "DevelopmentAccounts__reviewer__Warehouses__0=*"
+set "DevelopmentAccounts__reviewer__Roles__0=Approver"
+dotnet run --project "backend\Procurement.Api" --no-launch-profile --urls http://localhost:5111
+if errorlevel 1 pause

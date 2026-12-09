@@ -1,5 +1,7 @@
 "use client";
 
+import { useProcurementScope } from "../hooks/use-procurement-scope";
+
 import { ApiDocumentPicker } from "./api-document-picker";
 import { useState } from "react";
 import { ApiVendorDefects } from "./api-vendor-defects";
@@ -11,7 +13,7 @@ import { listClaims, listReturns, openClaim, proposeReturn, recordEta, completeR
 
 const control = "h-10 rounded-lg border border-line bg-white px-3 text-sm disabled:opacity-50";
 export function ApiClaims() {
-  const [entity, setEntity] = useState("LE-01"); const [actor, setActor] = useState<CurrentActor | null>(null); const [claims, setClaims] = useState<ClaimRow[]>([]); const [returns, setReturns] = useState<ReturnRow[]>([]);
+  const { entity, setEntity, activateScope } = useProcurementScope(() => run(async () => { setActor(await getCurrentActor()); await reload(); })); const [actor, setActor] = useState<CurrentActor | null>(null); const [claims, setClaims] = useState<ClaimRow[]>([]); const [returns, setReturns] = useState<ReturnRow[]>([]);
   const [order, setOrder] = useState<OrderDetail | null>(null); const [poLine, setPoLine] = useState(""); const [reason, setReason] = useState(""); const [evidence, setEvidence] = useState(""); const [eta, setEta] = useState("");
   const [receipt, setReceipt] = useState<ReceiptDetail | null>(null); const [receiptLine, setReceiptLine] = useState(""); const [quantity, setQuantity] = useState("1");
   const [busy, setBusy] = useState(false); const [error, setError] = useState("");
@@ -20,7 +22,7 @@ export function ApiClaims() {
   async function run(action: () => Promise<void>) { setBusy(true); setError(""); try { await action(); } catch (failure) { setError(failure instanceof ProcurementApiError ? `${failure.status} · ${failure.code}: ${failure.message}` : failure instanceof Error ? failure.message : "Không kết nối được API."); } finally { setBusy(false); } }
   async function reload() { setClaims(await listClaims(entity.trim())); setReturns(await listReturns(entity.trim())); if (order) setOrder(await getOrder(order.id)); if (receipt) setReceipt(await getReceipt(receipt.id)); setReturnSerials(""); }
   const buyer = actor?.roles.includes("Buyer"); const returner = buyer || actor?.roles.includes("WarehouseQc");
-  return <section className="px-5 py-7 sm:px-8 lg:px-11"><h1 className="text-2xl font-bold">Giao bù & trả nhà cung cấp</h1><p className="mt-2 text-sm text-muted">QC đạt giảm lượng chờ giao bù. Đề xuất trả chưa tạo tác động tồn kho.</p><form className="mt-5 flex flex-wrap items-end gap-3" onSubmit={event => { event.preventDefault(); void run(async () => { setActor(await getCurrentActor()); await reload(); }); }}><label className="text-sm">Pháp nhân<input required disabled={busy} value={entity} onChange={event => { setEntity(event.target.value); setActor(null); setClaims([]); setReturns([]); setOrder(null); setReceipt(null); }} className={`mt-1 block ${control}`} /></label><button disabled={busy} className={control}>Tải hồ sơ</button></form>{error && <p role="alert" className="mt-4 rounded-lg bg-rose-50 p-4 text-sm text-rose-700">{error}</p>}
+  return <section className="px-5 py-7 sm:px-8 lg:px-11"><h1 className="text-2xl font-bold">Giao bù & trả nhà cung cấp</h1><p className="mt-2 text-sm text-muted">QC đạt giảm lượng chờ giao bù. Đề xuất trả chưa tạo tác động tồn kho.</p><form className="mt-5 flex flex-wrap items-end gap-3" onSubmit={event => { event.preventDefault(); if (activateScope()) return; void run(async () => { setActor(await getCurrentActor()); await reload(); }); }}><label className="text-sm">Pháp nhân<input required disabled={busy} value={entity} onChange={event => { setEntity(event.target.value); setActor(null); setClaims([]); setReturns([]); setOrder(null); setReceipt(null); }} className={`mt-1 block ${control}`} /></label><button disabled={busy} className={control}>Tải hồ sơ</button></form>{error && <p role="alert" className="mt-4 rounded-lg bg-rose-50 p-4 text-sm text-rose-700">{error}</p>}
     {returner && <section className="mt-5 rounded-xl border border-line bg-white p-5"><h2 className="font-bold">Chứng từ nguồn</h2><ApiDocumentPicker kind="order" key={entity} entity={entity} label="PO giao bù hoặc trả NCC" disabled={busy} onSelected={value => { setOrder(value); setPoLine(""); setReceipt(null); }} /><div className="mt-3 flex flex-wrap gap-3"><input aria-label="Mã lý do" placeholder="Mã lý do" value={reason} onChange={event => setReason(event.target.value)} className={control} /><input aria-label="Evidence thao tác" placeholder="Evidence thao tác" value={evidence} onChange={event => setEvidence(event.target.value)} className={`w-80 ${control}`} /><input aria-label="ETA nhà cung cấp" type="datetime-local" value={eta} onChange={event => setEta(event.target.value)} className={control} /></div>
       {order && <>
         <p className="mt-3 text-sm">{order.code} · v{order.version}</p>

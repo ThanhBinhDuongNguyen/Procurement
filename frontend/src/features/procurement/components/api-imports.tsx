@@ -1,5 +1,7 @@
 "use client";
 
+import { useProcurementScope } from "../hooks/use-procurement-scope";
+
 import { useRef, useState } from "react";
 import { getCurrentActor } from "@/lib/procurement-api/auth";
 import { ProcurementApiError } from "@/lib/procurement-api/client";
@@ -7,7 +9,7 @@ import { commitReceiptImport, downloadImportErrors, getImportRows, getImportBatc
 
 const labels: Record<string, string> = { Accepted: "Hợp lệ", Applied: "Đã ghi nhận", Duplicate: "Trùng", Rejected: "Không hợp lệ", Pending: "Chờ bổ sung" };
 export function ApiImports() {
-  const [scope, setScope] = useState("LE-01");
+  const { entity: scope, setEntity: setScope } = useProcurementScope();
   const [kind, setKind] = useState<"receipt" | "sku" | "po">("receipt"); const [step, setStep] = useState("1"); const [terms, setTerms] = useState(""); const [mapping, setMapping] = useState("{}");
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<ImportPreview | null>(null);

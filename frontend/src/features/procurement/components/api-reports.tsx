@@ -1,11 +1,13 @@
 "use client";
 
+import { useProcurementScope } from "../hooks/use-procurement-scope";
+
 import { useState } from "react";
 import { getReportSummary, type ReportSummary } from "@/lib/procurement-api/reports";
 import { ProcurementApiError } from "@/lib/procurement-api/client";
 
 export function ApiReports() {
-  const [entity, setEntity] = useState("LE-01");
+  const { entity, setEntity, activateScope } = useProcurementScope(() => load());
   const [currency, setCurrency] = useState("VND");
   const [data, setData] = useState<ReportSummary | null>(null);
   const [error, setError] = useState("");
@@ -22,7 +24,7 @@ export function ApiReports() {
   return <section className="px-5 py-7 sm:px-8 lg:px-11">
     <h1 className="text-2xl font-bold">Báo cáo Procurement</h1>
     <p className="mt-2 text-sm text-muted">Dữ liệu từ API · ngân sách và nghĩa vụ mua hàng cục bộ.</p>
-    <form onSubmit={(event) => { event.preventDefault(); void load(); }} className="mt-6 flex flex-wrap items-end gap-3">
+    <form onSubmit={(event) => { event.preventDefault(); if (activateScope()) return; void load(); }} className="mt-6 flex flex-wrap items-end gap-3">
       <label className="text-sm font-semibold">Pháp nhân<input required value={entity} disabled={loading} onChange={(event) => { setEntity(event.target.value); setData(null); }} className="mt-1 block h-10 rounded-lg border border-line bg-white px-3" /></label>
       <label className="text-sm font-semibold">Tiền tệ<select value={currency} disabled={loading} onChange={(event) => { setCurrency(event.target.value); setData(null); }} className="mt-1 block h-10 rounded-lg border border-line bg-white px-3"><option>VND</option><option>USD</option></select></label>
       <button disabled={loading} className="h-10 rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white disabled:opacity-50">{loading ? "Đang tải…" : "Xem báo cáo"}</button>

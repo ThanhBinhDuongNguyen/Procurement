@@ -1,7 +1,10 @@
 "use client";
 
+import { useProcurementScope } from "../hooks/use-procurement-scope";
+
 import { ApiPriceException } from "./api-price-exception";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { DocumentDialog } from "./document-dialog";
 import { getCurrentActor, type CurrentActor } from "@/lib/procurement-api/auth";
 import { cancelRequest, createRequest, decideRequest, getRequest, listRequests, submitRequest, updateRequest, type RequestApiDto, type RequestDetailApi } from "@/lib/procurement-api/requests";
 import { ProcurementApiError } from "@/lib/procurement-api/client";
@@ -12,10 +15,12 @@ const control = "h-10 rounded-lg border border-line bg-white px-3 text-sm";
 type DraftLine = { key: number; skuId: string; uom: string; quantity: string; price: string };
 
 export function ApiRequests() {
-  const [scope, setScope] = useState("LE-01");
+  const { entity: scope, setEntity: setScope, activateScope } = useProcurementScope(() => run(async () => { setSelected(null); await refresh(); }));
   const [actor, setActor] = useState<CurrentActor | null>(null);
   const [rows, setRows] = useState<RequestApiDto[] | null>(null);
   const [selected, setSelected] = useState<RequestDetailApi | null>(null);
+  const requestTrigger = useRef<HTMLButtonElement | null>(null);
+  const detailOpen = selected !== null;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -42,6 +47,9 @@ export function ApiRequests() {
         : failure instanceof Error ? failure.message : "Không kết nối được API.");
     } finally { setBusy(false); }
   }
+  function closeDetail() {
+    setSelected(null); setCreating(false); setEditing(null); setReason(""); setError(""); setNotice("");
+  }
   async function refresh() {
     const current = await getCurrentActor(); setActor(current);
     const result = await listRequests(scope.trim()); setRows(result);
@@ -64,16 +72,11 @@ export function ApiRequests() {
       await refresh(); setSelected(await getRequest(result.id)); setCreating(false); setEditing(null); setNotice("Đã lưu yêu cầu mua trên server.");
     });
   }
-  return <section className="px-5 py-7 sm:px-8 lg:px-11">
-    <h1 className="text-2xl font-bold">Yêu cầu mua hàng</h1><p className="mt-2 text-sm text-muted">Chế độ API · các thay đổi được lưu trên server.</p>
-    <form onSubmit={event => { event.preventDefault(); void run(async () => { setSelected(null); await refresh(); }); }} className="mt-5 flex flex-wrap items-end gap-3">
-      <label className="text-sm font-semibold">Pháp nhân<input required className={`mt-1 block ${control}`} value={scope} disabled={busy} onChange={event => { setScope(event.target.value); setRows(null); setSelected(null); setCreating(false); }} /></label>
-      <button disabled={busy} className={`${control} font-semibold disabled:opacity-50`}>{busy ? "Đang xử lý…" : "Tải danh sách"}</button>
-      {permitted("Requester", "Buyer") && <button type="button" disabled={busy} onClick={() => { setCreating(true); setEditing(null); setSelected(null); setCode(""); setUnknownPriceReason(""); setCostCenter(""); setNeedBy(""); setLines([{ key: 1, skuId: "", uom: "EA", quantity: "1", price: "0" }]); }} className="h-10 rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white">Tạo PR</button>}
-    </form>
+  const messages = <>
     {error && <p role="alert" className="mt-4 rounded-lg bg-rose-50 p-4 text-sm text-rose-700">{error}</p>}
     {notice && <p role="status" className="mt-4 rounded-lg bg-emerald-50 p-4 text-sm text-emerald-700">{notice}</p>}
-    {creating && <form onSubmit={event => { event.preventDefault(); void create(); }} className="mt-5 rounded-xl border border-line bg-white p-5">
+  </>;
+  const requestForm = creating && (<form onSubmit={event => { event.preventDefault(); void create(); }} className="mt-5 rounded-xl border border-line bg-white p-5">
       <h2 className="font-bold">{editing ? `Sửa ${editing.code} · v${editing.version}` : "Tạo yêu cầu mua"}</h2><div className="mt-4 grid gap-3 md:grid-cols-3">
         <label className="text-sm">Mã PR<input required disabled={!!editing} value={code} onChange={event => setCode(event.target.value)} className={`mt-1 w-full ${control}`} /></label>
         <label className="text-sm">Trung tâm chi phí<input required value={costCenter} onChange={event => setCostCenter(event.target.value)} className={`mt-1 w-full ${control}`} /></label>
@@ -84,9 +87,23 @@ export function ApiRequests() {
       {lines.map((line, index) => <div key={line.key} className="mt-4 grid gap-2 sm:grid-cols-4">{([['skuId', 'SKU'], ['uom', 'Đơn vị'], ['quantity', 'Số lượng'], ['price', 'Đơn giá VND']] as const).map(([field, label]) => <label key={field} className="text-sm">{label} · {index + 1}<input required value={line[field]} onChange={event => setLines(current => current.map(item => item.key === line.key ? { ...item, [field]: event.target.value } : item))} className={`mt-1 w-full ${control}`} /></label>)}</div>)}
       {editing && <label className="mt-4 block text-sm">Lý do chỉnh sửa<input required value={editReason} onChange={event => setEditReason(event.target.value)} className={`mt-1 w-full ${control}`} /></label>}
       <div className="mt-4 flex gap-3"><button type="button" disabled={busy} onClick={() => setLines(current => [...current, { key: Math.max(...current.map(x => x.key)) + 1, skuId: "", uom: "EA", quantity: "1", price: "0" }])} className={control}>Thêm dòng</button><button disabled={busy} className="rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white disabled:opacity-50">{editing ? "Lưu chỉnh sửa" : "Lưu nháp"}</button><button type="button" disabled={busy} onClick={() => { setCreating(false); setEditing(null); }} className={control}>Đóng biểu mẫu</button></div>
-    </form>}
-    {rows && <div className="mt-5 overflow-x-auto rounded-xl border border-line bg-white"><table className="w-full min-w-[660px] text-left text-sm"><thead><tr className="border-b border-line bg-slate-50">{["Mã PR", "Trạng thái", "Cost center", "Số dòng", "Version"].map(header => <th key={header} className="p-3">{header}</th>)}</tr></thead><tbody>{rows.map(row => <tr key={row.id} className="border-b border-line"><td className="p-3"><button disabled={busy} onClick={() => void run(async () => { setSelected(await getRequest(row.id)); setCreating(false); })} className="font-semibold text-brand-700 underline">{row.code}</button></td><td className="p-3">{labels[row.status] ?? row.status}</td><td className="p-3">{row.costCenter}</td><td className="p-3">{row.lineCount}</td><td className="p-3">{row.version}</td></tr>)}</tbody></table>{rows.length === 0 && <p className="p-5 text-sm text-muted">Chưa có PR trong phạm vi này.</p>}</div>}
-    {selected && <section className="mt-5 rounded-xl border border-line bg-white p-5"><h2 className="font-bold">{selected.code} · {labels[selected.status] ?? selected.status} · v{selected.version}</h2><p className="mt-2 text-sm text-muted">Người lập: {selected.createdBy} · {selected.currency}</p>
+    </form>);
+  return <section className="px-5 py-7 sm:px-8 lg:px-11">
+    <h1 className="text-2xl font-bold">Yêu cầu mua hàng</h1><p className="mt-2 text-sm text-muted">Chế độ API · các thay đổi được lưu trên server.</p>
+    <form onSubmit={event => { event.preventDefault(); if (activateScope()) return; void run(async () => { setSelected(null); await refresh(); }); }} className="mt-5 flex flex-wrap items-end gap-3">
+      <label className="text-sm font-semibold">Pháp nhân<input required className={`mt-1 block ${control}`} value={scope} disabled={busy} onChange={event => { setScope(event.target.value); setRows(null); setSelected(null); setCreating(false); }} /></label>
+      <button disabled={busy} className={`${control} font-semibold disabled:opacity-50`}>{busy ? "Đang xử lý…" : "Tải danh sách"}</button>
+      {permitted("Requester", "Buyer") && <button type="button" disabled={busy} onClick={event => { requestTrigger.current = event.currentTarget; setCreating(true); setEditing(null); setSelected(null); setCode(""); setUnknownPriceReason(""); setCostCenter(""); setNeedBy(""); setLines([{ key: 1, skuId: "", uom: "EA", quantity: "1", price: "0" }]); }} className="h-10 rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white">Tạo PR</button>}
+    </form>
+    {!selected && messages}
+    {creating && !selected && requestForm}
+    {rows && <div className="mt-5 overflow-x-auto rounded-xl border border-line bg-white"><table className="w-full min-w-[660px] text-left text-sm"><thead><tr className="border-b border-line bg-slate-50">{["Mã PR", "Trạng thái", "Cost center", "Số dòng", "Version"].map(header => <th key={header} className="p-3">{header}</th>)}</tr></thead><tbody>{rows.map(row => <tr key={row.id} className="border-b border-line"><td className="p-3"><button disabled={busy} onClick={event => { requestTrigger.current = event.currentTarget; void run(async () => { setSelected(await getRequest(row.id)); setCreating(false); setEditing(null); setReason(""); }); }} className="font-semibold text-brand-700 underline">{row.code}</button></td><td className="p-3">{labels[row.status] ?? row.status}</td><td className="p-3">{row.costCenter}</td><td className="p-3">{row.lineCount}</td><td className="p-3">{row.version}</td></tr>)}</tbody></table>{rows.length === 0 && <p className="p-5 text-sm text-muted">Chưa có PR trong phạm vi này.</p>}</div>}
+    <DocumentDialog open={detailOpen} title={selected ? `${editing ? "Sửa " : ""}${selected.code}` : ""}
+      subtitle={selected ? `${labels[selected.status] ?? selected.status} · v${selected.version}` : ""}
+      busy={busy} returnFocusRef={requestTrigger} onClose={closeDetail}>
+      {selected && <>
+          {messages}
+          {creating && editing ? requestForm : <section className="pt-5"><p className="text-sm text-muted">Người lập: {selected.createdBy} · {selected.currency}</p>
       <div className="mt-3 space-y-2">{selected.lines.map(line => <p key={line.id} className="rounded-lg bg-slate-50 p-3 text-sm">{line.skuId} · {line.quantity} {line.uom} · Đơn giá {line.unitPriceMinor} {selected.currency}<span className="mt-1 block select-all break-all text-xs text-muted">ID dòng PR (mapping import): {line.id}</span></p>)}</div>
       <label className="mt-4 block text-sm">Lý do / ghi chú<input value={reason} onChange={event => setReason(event.target.value)} className={`mt-1 w-full ${control}`} /></label>
       <p className="mt-3 text-sm">Nhu cầu: {selected.demandReference || "PR riêng"} · {selected.splitReason || "Không khai báo tách"}</p>{selected.revisions.slice(-1).map(revision => <p key={revision.id} className="mt-2 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">Snapshot duyệt: policy v{revision.approvalPolicyVersion} · Role {revision.requiredApprovalRole || "Approver (legacy)"} · Tổng nhu cầu {revision.demandAmountMinor} {selected.currency} minor</p>)}
@@ -95,7 +112,9 @@ export function ApiRequests() {
         {selected.createdBy === actor?.userId && permitted("Requester", "Buyer") && ["Draft", "Rejected", "PriceClarification"].includes(selected.status) && <button disabled={busy} onClick={() => void act("submit")} className={control}>Gửi duyệt</button>}
         {permitted("Approver") && selected.createdBy !== actor?.userId && selected.status === "Submitted" && <><button disabled={busy || selected.lines.some(line => line.unitPriceMinor === "0")} onClick={() => void act("approve")} className={control}>Duyệt</button><button disabled={busy || !reason.trim()} onClick={() => void act("reject")} className={control}>Trả về</button></>}
         {permitted("Requester", "Buyer") && selected.status !== "Cancelled" && (selected.createdBy === actor?.userId || permitted("Buyer")) && <button disabled={busy || !reason.trim()} onClick={() => void act("cancel")} className={control}>Hủy PR</button>}
-      </div><ApiPriceException key={`${selected.id}:${selected.version}`} request={selected} actor={actor} onUpdated={async () => { setSelected(await getRequest(selected.id)); await refresh(); }} /><h3 className="mt-5 text-sm font-bold">Lịch sử trình duyệt</h3>{selected.revisions.map(revision => <p key={revision.id} className="mt-2 text-xs text-muted">v{revision.requestVersion} · {revision.submittedBy} · {revision.recordedAtUtc}</p>)}
-    </section>}
+      </div><ApiPriceException key={`${selected.id}:${selected.version}`} request={selected} actor={actor} onUpdated={async () => { const updated = await getRequest(selected.id); setSelected(current => current?.id === updated.id ? updated : current); await refresh(); }} /><h3 className="mt-5 text-sm font-bold">Lịch sử trình duyệt</h3>{selected.revisions.map(revision => <p key={revision.id} className="mt-2 text-xs text-muted">v{revision.requestVersion} · {revision.submittedBy} · {revision.recordedAtUtc}</p>)}
+          </section>}
+      </>}
+    </DocumentDialog>
   </section>;
 }

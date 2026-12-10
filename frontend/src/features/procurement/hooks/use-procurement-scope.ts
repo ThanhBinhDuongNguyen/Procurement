@@ -21,5 +21,5 @@ export function useProcurementScope(load?: () => Promise<void>) {
     return true;
   }
 
-  return { entity, setEntity, activateScope };
+  return { entity, setEntity, activateScope, activeEntity: activeEntity ?? "LE-01" };
 }

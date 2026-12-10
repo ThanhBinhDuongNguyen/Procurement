@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { getCurrentActor, type CurrentActor } from "@/lib/procurement-api/auth";
 import { ProcurementApiError } from "@/lib/procurement-api/client";
 import { awardRfq, createRfq, getRfq, inviteRfqSupplier, listRfqs, rfqEvidenceUrl, submitRfqQuote, type RfqDetail, type RfqSummary } from "@/lib/procurement-api/rfqs";
@@ -10,6 +10,16 @@ import { useProcurementScope } from "../hooks/use-procurement-scope";
 
 const field = "mt-1 h-10 w-full rounded-lg border border-line bg-white px-3 text-sm";
 const fmtMoney = (value: string | number, currency: string) => new Intl.NumberFormat("vi-VN", { style: "currency", currency, maximumFractionDigits: 0 }).format(Number(value));
+
+async function readRfqWorkspace(entity: string) {
+  const actor = await getCurrentActor();
+  const [rows, requests, vendors] = await Promise.all([listRfqs(entity), listRequests(entity), listSuppliers(entity)]);
+  return { actor, rows, requests, suppliers: vendors.filter(vendor => vendor.status === "Verified") };
+}
+
+const rfqError = (error: unknown) =>
+  error instanceof ProcurementApiError ? `${error.status} · ${error.code}: ${error.message}` :
+    error instanceof Error ? error.message : "Không kết nối được Procurement API.";
 
 function encodeEvidence(file: File): Promise<string> {
   if (file.size > 5 * 1024 * 1024) throw new Error("Tệp chứng từ vượt quá 5 MiB.");
@@ -22,20 +32,37 @@ function encodeEvidence(file: File): Promise<string> {
 }
 
 export function ApiRfq() {
-  const { entity, setEntity, activateScope } = useProcurementScope(async () => { setSelected(null); await reload(); });
+  const { entity, setEntity, activateScope, activeEntity } = useProcurementScope();
   const [actor, setActor] = useState<CurrentActor | null>(null); const [rows, setRows] = useState<RfqSummary[]>([]); const [requests, setRequests] = useState<RequestApiDto[]>([]); const [suppliers, setSuppliers] = useState<SupplierApiDto[]>([]); const [selected, setSelected] = useState<RfqDetail | null>(null);
   const [busy, setBusy] = useState(false); const [error, setError] = useState(""); const [notice, setNotice] = useState("");
   const [requestId, setRequestId] = useState(""); const [code, setCode] = useState(""); const [warehouse, setWarehouse] = useState(""); const [due, setDue] = useState(""); const [supplierId, setSupplierId] = useState("");
   const [quoteId, setQuoteId] = useState(""); const [evidence, setEvidence] = useState(""); const [paymentTerms, setPaymentTerms] = useState("DueOnReceipt"); const [leadDays, setLeadDays] = useState("7"); const [validUntil, setValidUntil] = useState(""); const [logistics, setLogistics] = useState("0"); const [otherCost, setOtherCost] = useState("0"); const [prices, setPrices] = useState<Record<string, string>>({}); const [awardReason, setAwardReason] = useState(""); const [awardEvidence, setAwardEvidence] = useState(""); const [awardQuote, setAwardQuote] = useState("");
   const canBuy = actor?.roles.some(role => ["Buyer", "Admin"].includes(role)) ?? false; const canApprove = actor?.roles.some(role => ["Approver", "Admin"].includes(role)) ?? false;
-  const approvedRequests = useMemo(() => requests.filter(x => x.status === "Approved"), [requests]);
-  const reload = useCallback(async (id?: string) => { setActor(await getCurrentActor()); const [rfqs, prs, ncc] = await Promise.all([listRfqs(entity.trim()), listRequests(entity.trim()), listSuppliers(entity.trim())]); setRows(rfqs); setRequests(prs); setSuppliers(ncc.filter(x => x.status === "Verified")); if (id) setSelected(await getRfq(id)); }, [entity]);
-  useEffect(() => { let active = true; (async () => { try { await reload(); } catch (e) { if (active) setError(e instanceof ProcurementApiError ? `${e.status} · ${e.code}` : "Không thể tải RFQ. Đăng nhập API và kiểm tra pháp nhân."); } })(); return () => { active = false; }; }, [reload]);
-  async function run(action: () => Promise<void>) { setBusy(true); setError(""); setNotice(""); try { await action(); } catch (e) { setError(e instanceof ProcurementApiError ? `${e.status} · ${e.code}: ${e.message}` : e instanceof Error ? e.message : "Không kết nối được Procurement API."); } finally { setBusy(false); } }
+  const approvedRequests = requests.filter(request => request.status === "Approved");
+  useEffect(() => {
+    let active = true;
+    readRfqWorkspace(activeEntity).then(workspace => {
+      if (!active) return;
+      setActor(workspace.actor);
+      setRows(workspace.rows);
+      setRequests(workspace.requests);
+      setSuppliers(workspace.suppliers);
+    }).catch(error => { if (active) setError(rfqError(error)); });
+    return () => { active = false; };
+  }, [activeEntity]);
+  async function reload(id?: string) {
+    const workspace = await readRfqWorkspace(activeEntity);
+    setActor(workspace.actor);
+    setRows(workspace.rows);
+    setRequests(workspace.requests);
+    setSuppliers(workspace.suppliers);
+    if (id) setSelected(await getRfq(id));
+  }
+  async function run(action: () => Promise<void>) { setBusy(true); setError(""); setNotice(""); try { await action(); } catch (error) { setError(rfqError(error)); } finally { setBusy(false); } }
   const messages = <>{error && <p role="alert" className="mt-4 rounded-lg bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}{notice && <p role="status" className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-700">{notice}</p>}</>;
   return <section className="px-5 py-7 sm:px-8 lg:px-11"><p className="text-sm font-semibold text-brand-600">Procurement · RFQ / TCO</p><h1 className="mt-1 text-2xl font-bold">Yêu cầu báo giá</h1><p className="mt-2 text-sm text-muted">Bản ghi báo giá và chứng từ nằm trên server; lời mời NCC hiện chỉ được ghi nhận, chưa gửi email tự động.</p>
     <form className="mt-5 flex flex-wrap items-end gap-3" onSubmit={e => { e.preventDefault(); if (activateScope()) return; void run(async () => { setSelected(null); await reload(); }); }}><label className="text-sm">Pháp nhân<input value={entity} onChange={e => { setEntity(e.target.value); setSelected(null); }} className={field} /></label><button disabled={busy} className="h-10 rounded-lg border border-line px-4 text-sm">Tải dữ liệu</button></form>{messages}
-    {canBuy && <form className="mt-5 rounded-xl border border-line bg-white p-4" onSubmit={e => { e.preventDefault(); void run(async () => { const result = await createRfq({ legalEntityId: entity.trim(), purchaseRequestId: requestId, code, warehouseId: warehouse, dueAtUtc: new Date(due).toISOString() }); await reload(result.id); setNotice("Đã tạo RFQ từ PR đã duyệt."); }); }}><h2 className="font-bold">Tạo RFQ từ yêu cầu mua đã duyệt</h2><div className="mt-3 grid gap-3 md:grid-cols-4"><label className="text-sm">PR<select required value={requestId} onChange={e => setRequestId(e.target.value)} className={field}><option value="">Chọn PR</option>{approvedRequests.map(x => <option key={x.id} value={x.id}>{x.code} · {x.currency}</option>)}</select></label><label className="text-sm">Mã RFQ<input required value={code} onChange={e => setCode(e.target.value)} className={field} placeholder="RFQ-2026-001" /></label><label className="text-sm">Kho nhận<input required value={warehouse} onChange={e => setWarehouse(e.target.value)} className={field} placeholder="WH-HCM" /></label><label className="text-sm">Hạn báo giá<input required type="datetime-local" value={due} onChange={e => setDue(e.target.value)} className={field} /></label></div><button disabled={busy || !approvedRequests.length} className="mt-3 h-10 rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white disabled:opacity-50">Tạo RFQ</button></form>}
+    {canBuy && <form className="mt-5 rounded-xl border border-line bg-white p-4" onSubmit={e => { e.preventDefault(); void run(async () => { const result = await createRfq({ legalEntityId: activeEntity, purchaseRequestId: requestId, code, warehouseId: warehouse, dueAtUtc: new Date(due).toISOString() }); await reload(result.id); setNotice("Đã tạo RFQ từ PR đã duyệt."); }); }}><h2 className="font-bold">Tạo RFQ từ yêu cầu mua đã duyệt</h2><div className="mt-3 grid gap-3 md:grid-cols-4"><label className="text-sm">PR<select required value={requestId} onChange={e => setRequestId(e.target.value)} className={field}><option value="">Chọn PR</option>{approvedRequests.map(x => <option key={x.id} value={x.id}>{x.code} · {x.currency}</option>)}</select></label><label className="text-sm">Mã RFQ<input required value={code} onChange={e => setCode(e.target.value)} className={field} placeholder="RFQ-2026-001" /></label><label className="text-sm">Kho nhận<input required value={warehouse} onChange={e => setWarehouse(e.target.value)} className={field} placeholder="WH-HCM" /></label><label className="text-sm">Hạn báo giá<input required type="datetime-local" value={due} onChange={e => setDue(e.target.value)} className={field} /></label></div><button disabled={busy || !approvedRequests.length} className="mt-3 h-10 rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white disabled:opacity-50">Tạo RFQ</button></form>}
     <div className="mt-5 grid gap-5 xl:grid-cols-[330px_1fr]"><div className="overflow-hidden rounded-xl border border-line bg-white"><h2 className="border-b border-line p-4 font-bold">Danh sách RFQ</h2>{rows.map(row => <button key={row.id} onClick={() => void run(async () => reload(row.id))} className={`block w-full border-b border-line p-4 text-left hover:bg-slate-50 ${selected?.id === row.id ? "bg-brand-50" : ""}`}><span className="font-semibold">{row.code}</span><span className="float-right text-xs">{row.status}</span><span className="mt-1 block text-xs text-muted">{row.quoteCount} báo giá · hạn {new Date(row.dueAtUtc).toLocaleDateString("vi-VN")}</span></button>)}{!rows.length && <p className="p-4 text-sm text-muted">Chưa có RFQ trong pháp nhân này.</p>}</div>
       <div className="min-w-0">{selected ? <div className="space-y-5"><div className="rounded-xl border border-line bg-white p-4"><div className="flex flex-wrap justify-between gap-3"><div><h2 className="text-lg font-bold">{selected.code}</h2><p className="text-sm text-muted">PR {selected.purchaseRequestId} · {selected.currency} · kho {selected.warehouseId}</p></div><span className="h-fit rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold">{selected.status}</span></div><div className="mt-4 overflow-x-auto"><table className="w-full min-w-[520px] text-left text-sm"><thead><tr>{["SKU", "Số lượng", "Giá PR duyệt"].map(x => <th key={x} className="p-2">{x}</th>)}</tr></thead><tbody>{selected.lines.map(line => <tr key={line.id} className="border-t"><td className="p-2">{line.skuId} · {line.uom}</td><td className="p-2">{line.quantity}</td><td className="p-2">{fmtMoney(line.approvedUnitPriceMinor, selected.currency)}</td></tr>)}</tbody></table></div></div>
         {canBuy && selected.status === "Open" && <div className="grid gap-5 lg:grid-cols-2"><form className="rounded-xl border border-line bg-white p-4" onSubmit={e => { e.preventDefault(); void run(async () => { await inviteRfqSupplier(selected.id, supplierId); await reload(selected.id); setNotice("Đã ghi nhận lời mời NCC. Chưa gửi email tự động."); }); }}><h3 className="font-bold">Mời NCC đã xác minh</h3><select required value={supplierId} onChange={e => setSupplierId(e.target.value)} className={field}><option value="">Chọn NCC</option>{suppliers.filter(s => !selected.quotes.some(q => q.supplierId === s.id)).map(s => <option key={s.id} value={s.id}>{s.code} · {s.name}</option>)}</select><button disabled={busy || !suppliers.length} className="mt-3 h-10 rounded-lg border border-line px-4 text-sm">Ghi nhận lời mời</button></form>

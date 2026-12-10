@@ -10,6 +10,7 @@ public sealed class OutboxWorker(IServiceScopeFactory scopes, IConfiguration con
         var address = configuration["Outbox:H01Endpoint"];
         var token = configuration["Outbox:BearerToken"];
         var entities = configuration.GetSection("Outbox:LegalEntities").Get<string[]>() ?? [];
+        var connectedWarehouse = configuration["Outbox:ConnectedWarehouseId"];
         if (!Uri.TryCreate(address, UriKind.Absolute, out var endpoint) || string.IsNullOrWhiteSpace(token) || entities.Length == 0 || (endpoint.Scheme != "https" && !(endpoint.Scheme == "http" && endpoint.IsLoopback))) throw new InvalidOperationException("Outbox endpoint/token/legal entities are required.");
         while (!stoppingToken.IsCancellationRequested)
         {
@@ -17,7 +18,7 @@ public sealed class OutboxWorker(IServiceScopeFactory scopes, IConfiguration con
             {
                 using var scope = scopes.CreateScope();
                 var db = scope.ServiceProvider.GetRequiredService<ProcurementDbContext>();
-                await new OutboxDelivery(db, clients.CreateClient("contracts")).DeliverOneAsync(endpoint, token, entities, stoppingToken);
+                await new OutboxDelivery(db, clients.CreateClient("contracts")).DeliverOneAsync(endpoint, token, entities, stoppingToken, connectedWarehouse);
             }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested) { break; }
             catch (Exception error) { logger.LogError(error, "Outbox delivery failed; retry on next tick."); }

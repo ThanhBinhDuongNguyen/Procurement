@@ -23,3 +23,5 @@ Cấp tài khoản riêng cho người mua, phê duyệt, nhận hàng và kế 
 ## Phần cần cấu hình thêm
 
 Chứng từ PDF, PNG hoặc JPG được lưu cùng báo giá trong SQLite và có trong bản sao lưu dữ liệu. Gửi email nhà cung cấp và chuyển dữ liệu nhận hàng sang WMS cần cấu hình tích hợp.
+
+Để chạy kết nối WMS, cấp `Outbox__Enabled=true`, `Outbox__H01Endpoint` trỏ tới `/internal/contracts/H01/commands` của WMS, `Outbox__BearerToken`, `Outbox__LegalEntities__0` và `Outbox__ConnectedWarehouseId`. Cấp connector riêng cho H02 với `IntegrationClients__wms__Token`, `IntegrationClients__wms__Source=WMS`, `IntegrationClients__wms__LegalEntities__0` và `IntegrationClients__wms__Warehouses__0`. Dùng token khác nhau cho hai hướng. Nghiệm thu và phê duyệt chuyển kho sang nguồn Connected theo quy trình nguồn trước khi phát hành PO mới. Worker chỉ bàn giao PO của kho được khai báo sau khi WMS là nguồn nhận hàng đã phê duyệt.

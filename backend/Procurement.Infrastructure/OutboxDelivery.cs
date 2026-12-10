@@ -7,14 +7,28 @@ namespace Procurement.Infrastructure;
 
 public sealed class OutboxDelivery(ProcurementDbContext db, HttpClient client)
 {
-    public async Task<bool> DeliverOneAsync(Uri endpoint, string token, string[] allowedEntities, CancellationToken cancellationToken)
+    public async Task<bool> DeliverOneAsync(Uri endpoint, string token, string[] allowedEntities,
+        CancellationToken cancellationToken, string? connectedWarehouse = null)
     {
         if (string.IsNullOrWhiteSpace(token) || allowedEntities.Length == 0) return false;
         var now = DateTimeOffset.UtcNow;
         var ticks = now.UtcTicks;
-        var id = await db.OutboxMessages.AsNoTracking().Where(x => x.ContractId == "H01" && allowedEntities.Contains(x.LegalEntityId) && (x.DeliveryStatus == "Pending" || x.DeliveryStatus == "Retry") && x.NextAttemptTicks <= ticks && x.LeaseUntilTicks <= ticks).OrderBy(x => x.Id).Select(x => (Guid?)x.Id).FirstOrDefaultAsync(cancellationToken);
+        var candidates = db.OutboxMessages.Where(x => x.ContractId == "H01" && allowedEntities.Contains(x.LegalEntityId) &&
+            (x.DeliveryStatus == "Pending" || x.DeliveryStatus == "Retry") && x.NextAttemptTicks <= ticks && x.LeaseUntilTicks <= ticks);
+        if (!string.IsNullOrWhiteSpace(connectedWarehouse))
+        {
+            // The warehouse is stored in the immutable H01 envelope, including on older outbox rows.
+            var inWarehouse = db.OutboxMessages.FromSqlInterpolated($"""
+                SELECT * FROM OutboxMessages
+                WHERE CASE WHEN json_valid(PayloadJson) THEN json_extract(PayloadJson, '$.data.warehouseId') END = {connectedWarehouse}
+                """).Select(item => item.Id);
+            candidates = candidates.Where(x => inWarehouse.Contains(x.Id) && db.SourceAuthorities.Any(authority =>
+                authority.LegalEntityId == x.LegalEntityId && authority.WarehouseId == connectedWarehouse &&
+                authority.Mode == "Connected" && authority.Writer == "WMS" && !authority.Frozen));
+        }
+        var id = await candidates.OrderBy(x => x.Id).Select(x => (Guid?)x.Id).FirstOrDefaultAsync(cancellationToken);
         if (id is null) return false;
-        var leased = await db.OutboxMessages.Where(x => x.Id == id && x.LeaseUntilTicks <= ticks && (x.DeliveryStatus == "Pending" || x.DeliveryStatus == "Retry"))
+        var leased = await candidates.Where(x => x.Id == id)
             .ExecuteUpdateAsync(update => update.SetProperty(x => x.LeaseUntilTicks, now.AddMinutes(1).UtcTicks).SetProperty(x => x.Attempts, x => x.Attempts + 1).SetProperty(x => x.Version, x => x.Version + 1), cancellationToken);
         if (leased == 0) return false;
         var message = await db.OutboxMessages.SingleAsync(x => x.Id == id, cancellationToken);

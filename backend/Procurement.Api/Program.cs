@@ -24,6 +24,7 @@ builder.Services.AddAuthentication().AddScheme<Microsoft.AspNetCore.Authenticati
 builder.Services.AddHttpClient("contracts", client => client.Timeout = TimeSpan.FromSeconds(15));
 builder.Services.AddHostedService<Procurement.Api.OutboxWorker>();
 builder.Services.AddScoped<ICurrentActor, CurrentActor>();
+builder.Services.AddSingleton(new OperatorAccounts(builder.Configuration));
 builder.Services.AddDbContext<ProcurementDbContext>(options => options.UseSqlite(builder.Configuration.GetConnectionString("ProcurementDb") ?? "Data Source=procurement.db"));
 var secureCookies = builder.Environment.IsDevelopment() ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
 builder.Services.AddAntiforgery(options => { options.HeaderName = "X-CSRF-TOKEN"; options.Cookie.Name = "procurement.csrf"; options.Cookie.SecurePolicy = secureCookies; });
@@ -43,6 +44,8 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     options.Events.OnValidatePrincipal = async context =>
     {
         var services = context.HttpContext.RequestServices;
+        var operators = services.GetRequiredService<OperatorAccounts>();
+        if (operators.IsCurrent(context.Principal)) return;
         var userId = context.Principal?.Identity?.Name;
         var account = services.GetRequiredService<IConfiguration>().GetSection($"DevelopmentAccounts:{userId}");
         var current = DevelopmentAccountStamp.Read(account);

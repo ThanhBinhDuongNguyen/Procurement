@@ -1067,7 +1067,7 @@
         "url": "{{baseUrl}}/api/procurement/rfqs/{{rfqId}}/quotes/{{quoteId}}",
         "body": {
           "mode": "raw",
-          "raw": "{\"expectedVersion\": 1, \"evidenceReference\": \"signed-quote-acceptance\", \"paymentTerms\": \"DueOnReceipt\", \"leadTimeDays\": 5, \"validUntilUtc\": \"{{quoteValid}}\", \"logisticsCostMinor\": 0, \"otherCostMinor\": 0, \"lines\": [{\"rfqLineId\": \"{{rfqLineId}}\", \"unitPriceMinor\": 10}]}",
+          "raw": "{\"expectedVersion\": 1, \"evidenceReference\": \"signed-quote-acceptance\", \"evidenceBase64\": \"JVBERi0xLjQKJSVFT0YK\", \"paymentTerms\": \"DueOnReceipt\", \"leadTimeDays\": 5, \"validUntilUtc\": \"{{quoteValid}}\", \"logisticsCostMinor\": 0, \"otherCostMinor\": 0, \"lines\": [{\"rfqLineId\": \"{{rfqLineId}}\", \"unitPriceMinor\": 10}]}",
           "options": {
             "raw": {
               "language": "json"
@@ -1088,6 +1088,32 @@
       ]
     },
     {
+      "name": "Download saved quote evidence",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/procurement/rfqs/{{rfqId}}/quotes/{{quoteId}}/evidence"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Evidence is downloaded as a file\", () => pm.expect(pm.response.headers.get(\"Content-Disposition\")).to.match(/^attachment/i));",
+              "pm.test(\"Evidence keeps its PDF bytes\", () => pm.expect(pm.response.text()).to.include(\"%PDF-1.4\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "name": "Buyer cannot award own RFQ",
       "request": {
         "method": "POST",
@@ -1102,7 +1128,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:31"
+            "value": "{{runId}}:32"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/rfqs/{{rfqId}}/award",
@@ -1230,7 +1256,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:35"
+            "value": "{{runId}}:36"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/rfqs/{{rfqId}}/award",
@@ -1359,7 +1385,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:39"
+            "value": "{{runId}}:40"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/orders/{{orderId}}/issue",
@@ -1632,7 +1658,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:48"
+            "value": "{{runId}}:49"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/orders/{{orderId}}/close",
@@ -1673,7 +1699,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:49"
+            "value": "{{runId}}:50"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/receipts/qc-confirm",
@@ -1740,7 +1766,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:51"
+            "value": "{{runId}}:52"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/receipts/qc-confirm",
@@ -1832,7 +1858,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:54"
+            "value": "{{runId}}:55"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/receipts/{{receiptId}}/defect-dispositions",
@@ -1873,7 +1899,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:55"
+            "value": "{{runId}}:56"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/invoices",
@@ -1940,7 +1966,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:57"
+            "value": "{{runId}}:58"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/invoices/{{invoiceId}}/allocate",
@@ -1981,7 +2007,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:58"
+            "value": "{{runId}}:59"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/invoices/{{invoiceId}}/assess",
@@ -2023,7 +2049,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:59"
+            "value": "{{runId}}:60"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/invoices/{{invoiceId}}/assessments/{{assessmentId}}/approve-local",
@@ -2176,7 +2202,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:64"
+            "value": "{{runId}}:65"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/invoices/{{invoiceId}}/assessments/{{assessmentId}}/approve-local",
@@ -2329,7 +2355,7 @@
           },
           {
             "key": "Idempotency-Key",
-            "value": "{{runId}}:69"
+            "value": "{{runId}}:70"
           }
         ],
         "url": "{{baseUrl}}/api/procurement/orders/{{orderId}}/close",

@@ -54,7 +54,11 @@ request("Read approved PR", "GET", "/api/procurement/requests/{{requestId}}", sc
 request("Create RFQ from approved PR", "POST", "/api/procurement/rfqs", {"legalEntityId": "{{entity}}", "purchaseRequestId": "{{requestId}}", "code": "{{runId}}-RFQ", "warehouseId": "{{warehouse}}", "dueAtUtc": "{{rfqDue}}"}, expected=201, script=capture("rfqId"))
 request("Invite verified supplier", "POST", "/api/procurement/rfqs/{{rfqId}}/invitations", {"supplierId": "{{supplierId}}"}, expected=201, script=['pm.collectionVariables.set("quoteId", pm.response.json().id);'])
 request("Read RFQ lines", "GET", "/api/procurement/rfqs/{{rfqId}}", script=['pm.collectionVariables.set("rfqLineId", pm.response.json().lines[0].id);'])
-request("Record supplier quote with evidence", "POST", "/api/procurement/rfqs/{{rfqId}}/quotes/{{quoteId}}", {"expectedVersion": 1, "evidenceReference": "signed-quote-acceptance", "paymentTerms": "DueOnReceipt", "leadTimeDays": 5, "validUntilUtc": "{{quoteValid}}", "logisticsCostMinor": 0, "otherCostMinor": 0, "lines": [{"rfqLineId": "{{rfqLineId}}", "unitPriceMinor": 10}]})
+request("Record supplier quote with evidence", "POST", "/api/procurement/rfqs/{{rfqId}}/quotes/{{quoteId}}", {"expectedVersion": 1, "evidenceReference": "signed-quote-acceptance", "evidenceBase64": "JVBERi0xLjQKJSVFT0YK", "paymentTerms": "DueOnReceipt", "leadTimeDays": 5, "validUntilUtc": "{{quoteValid}}", "logisticsCostMinor": 0, "otherCostMinor": 0, "lines": [{"rfqLineId": "{{rfqLineId}}", "unitPriceMinor": 10}]})
+request("Download saved quote evidence", "GET", "/api/procurement/rfqs/{{rfqId}}/quotes/{{quoteId}}/evidence", script=[
+    'pm.test("Evidence is downloaded as a file", () => pm.expect(pm.response.headers.get("Content-Disposition")).to.match(/^attachment/i));',
+    'pm.test("Evidence keeps its PDF bytes", () => pm.expect(pm.response.text()).to.include("%PDF-1.4"));'
+])
 request("Buyer cannot award own RFQ", "POST", "/api/procurement/rfqs/{{rfqId}}/award", {"expectedVersion": 3, "quoteId": "{{quoteId}}", "reason": "Self approval", "evidenceReference": "none"}, expected=403)
 login("reviewer")
 request("Independent RFQ award creates PO", "POST", "/api/procurement/rfqs/{{rfqId}}/award", {"expectedVersion": 3, "quoteId": "{{quoteId}}", "reason": "Lowest valid total cost", "evidenceReference": "reviewed-quote"}, script=['pm.collectionVariables.set("orderId", pm.response.json().purchaseOrderId);'])

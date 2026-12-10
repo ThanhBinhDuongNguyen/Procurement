@@ -14,6 +14,20 @@ public sealed class AuthController : ControllerBase
     [AllowAnonymous, HttpGet("csrf")]
     public IActionResult Csrf([FromServices] IAntiforgery antiforgery) => Ok(new { token = antiforgery.GetAndStoreTokens(HttpContext).RequestToken });
 
+    [AllowAnonymous, HttpPost("login"), Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("sign-in")]
+    public async Task<IActionResult> Login(LoginRequest request, [FromServices] OperatorAccounts accounts)
+    {
+        var principal = accounts.Authenticate(request.UserId, request.Password);
+        if (principal is null) return await DevelopmentLoginOrUnauthorized(request);
+        await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
+        HttpContext.User = principal;
+        return Me();
+    }
+
+    private Task<IActionResult> DevelopmentLoginOrUnauthorized(LoginRequest request) =>
+        HttpContext.RequestServices.GetRequiredService<IWebHostEnvironment>().IsDevelopment()
+            ? DevelopmentLogin(request) : Task.FromResult<IActionResult>(Unauthorized());
+
     [AllowAnonymous, HttpPost("development-login"), Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("sign-in")]
     public async Task<IActionResult> DevelopmentLogin(LoginRequest request)
     {

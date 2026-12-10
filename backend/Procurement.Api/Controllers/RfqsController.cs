@@ -9,13 +9,14 @@ namespace Procurement.Api.Controllers;
 [ApiController, Route("api/procurement/rfqs")]
 public sealed class RfqsController(ProcurementDbContext db, ICurrentActor actor) : ControllerBase
 {
+    private const int MaxEvidenceBytes = 5 * 1024 * 1024;
     [HttpGet]
     public async Task<IActionResult> List([FromQuery] string legalEntityId)
     {
         actor.RequireLegalEntity(legalEntityId);
         var rows = await db.RequestForQuotations.AsNoTracking().Where(x => x.LegalEntityId == legalEntityId)
-            .OrderByDescending(x => x.DueAtUtc).Select(x => new { x.Id, x.Code, x.PurchaseRequestId, x.WarehouseId, x.Currency, x.DueAtUtc, x.Status, x.Version, quoteCount = x.Quotes.Count, x.PurchaseOrderId }).ToListAsync();
-        return Ok(rows);
+            .Select(x => new { x.Id, x.Code, x.PurchaseRequestId, x.WarehouseId, x.Currency, x.DueAtUtc, x.Status, x.Version, quoteCount = x.Quotes.Count, x.PurchaseOrderId }).ToListAsync();
+        return Ok(rows.OrderByDescending(x => x.DueAtUtc));
     }
 
     [HttpGet("{id:guid}")]
@@ -27,11 +28,32 @@ public sealed class RfqsController(ProcurementDbContext db, ICurrentActor actor)
         if (item is null) return NotFound();
         var supplierIds = item.Quotes.Select(x => x.SupplierId).ToArray();
         var suppliers = await db.Suppliers.AsNoTracking().Where(x => supplierIds.Contains(x.Id)).ToDictionaryAsync(x => x.Id);
+        var quoteIds = item.Quotes.Select(x => x.Id).ToArray();
+        var attachments = (await db.RfqQuoteEvidence.AsNoTracking().Where(x => quoteIds.Contains(x.QuoteId))
+            .Select(x => x.QuoteId).ToListAsync()).ToHashSet();
         var totals = item.Quotes.ToDictionary(x => x.Id, x => Total(item, x));
         return Ok(new { item.Id, item.Code, item.LegalEntityId, item.PurchaseRequestId, item.WarehouseId, item.Currency, item.CreatedBy, item.DueAtUtc, item.Status, item.Version, item.AwardedQuoteId, item.PurchaseOrderId, item.AwardedBy, item.AwardReason,
             lines = item.Lines.Select(x => new { x.Id, x.PurchaseRequestLineId, x.SkuId, x.Uom, quantity = Wire(x.Quantity), approvedUnitPriceMinor = x.ApprovedUnitPriceMinor.ToString(System.Globalization.CultureInfo.InvariantCulture) }),
             quotes = item.Quotes.Select(x => new { x.Id, x.SupplierId, supplierName = suppliers.GetValueOrDefault(x.SupplierId)?.Name, supplierCode = suppliers.GetValueOrDefault(x.SupplierId)?.Code, x.InvitedBy, x.InvitedAtUtc, x.SubmittedAtUtc, x.RecordedBy, x.EvidenceReference, x.PaymentTerms, x.LeadTimeDays, x.ValidUntilUtc, x.LogisticsCostMinor, x.OtherCostMinor, x.Version, totalCostMinor = ((long)totals[x.Id]).ToString(System.Globalization.CultureInfo.InvariantCulture), isExpired = x.ValidUntilUtc is null || x.ValidUntilUtc <= DateTimeOffset.UtcNow,
+                hasEvidenceFile = attachments.Contains(x.Id),
                 lines = x.Lines.Select(l => new { l.RequestForQuotationLineId, unitPriceMinor = l.UnitPriceMinor.ToString(System.Globalization.CultureInfo.InvariantCulture) }) }) });
+    }
+
+    [HttpGet("{id:guid}/quotes/{quoteId:guid}/evidence")]
+    public async Task<IActionResult> DownloadEvidence(Guid id, Guid quoteId, CancellationToken ct)
+    {
+        actor.RequireRole(ProcurementRoles.Buyer, ProcurementRoles.Approver, ProcurementRoles.Admin);
+        var scope = actor.LegalEntities.ToArray();
+        var rfq = await db.RequestForQuotations.AsNoTracking().SingleOrDefaultAsync(
+            x => x.Id == id && scope.Contains(x.LegalEntityId), ct);
+        if (rfq is null) return NotFound();
+        actor.RequireWarehouse(rfq.WarehouseId);
+        var evidence = await (from document in db.RfqQuoteEvidence.AsNoTracking()
+                              join quote in db.RfqQuotes.AsNoTracking() on document.QuoteId equals quote.Id
+                              where document.QuoteId == quoteId && quote.RequestForQuotationId == id
+                              select document).SingleOrDefaultAsync(ct);
+        return evidence is null ? NotFound() :
+            File(evidence.Content, "application/octet-stream", $"bao-gia-{quoteId:N}.{evidence.Extension}");
     }
 
     [HttpPost]
@@ -79,17 +101,41 @@ public sealed class RfqsController(ProcurementDbContext db, ICurrentActor actor)
         var quote = item.Quotes.SingleOrDefault(x => x.Id == quoteId);
         if (quote is null) return NotFound();
         if (quote.SubmittedAtUtc is not null || quote.Version != command.ExpectedVersion) return Conflict(new { code = "QUOTE_VERSION_OR_STATE_CONFLICT" });
-        if (string.IsNullOrWhiteSpace(command.EvidenceReference) || string.IsNullOrWhiteSpace(command.PaymentTerms) || command.LeadTimeDays < 0 || command.ValidUntilUtc <= DateTimeOffset.UtcNow || command.LogisticsCostMinor < 0 || command.OtherCostMinor < 0 || command.Lines.Count != item.Lines.Count || command.Lines.Any(x => x.UnitPriceMinor < 0) || command.Lines.Select(x => x.RfqLineId).Distinct().Count() != item.Lines.Count || command.Lines.Any(x => item.Lines.All(l => l.Id != x.RfqLineId))) return BadRequest(new { code = "RFQ_QUOTE_INVALID" });
+        if (command.EvidenceBase64 is null && string.IsNullOrWhiteSpace(command.EvidenceReference) ||
+            command.EvidenceReference?.Length > 256 || string.IsNullOrWhiteSpace(command.PaymentTerms) || command.LeadTimeDays < 0 || command.ValidUntilUtc <= DateTimeOffset.UtcNow || command.LogisticsCostMinor < 0 || command.OtherCostMinor < 0 || command.Lines.Count != item.Lines.Count || command.Lines.Any(x => x.UnitPriceMinor < 0) || command.Lines.Select(x => x.RfqLineId).Distinct().Count() != item.Lines.Count || command.Lines.Any(x => item.Lines.All(l => l.Id != x.RfqLineId))) return BadRequest(new { code = "RFQ_QUOTE_INVALID" });
+        RfqQuoteEvidence? evidence = null;
+        if (command.EvidenceBase64 is not null)
+        {
+            actor.RequireWarehouse(item.WarehouseId);
+            evidence = DecodeEvidence(quoteId, command.EvidenceBase64);
+            if (evidence is null) return BadRequest(new { code = "RFQ_EVIDENCE_INVALID", detail = "Chọn tệp PDF, PNG hoặc JPG tối đa 5 MiB." });
+        }
         quote.Lines.AddRange(command.Lines.Select(x => new RfqQuoteLine { RfqQuoteId = quote.Id, RequestForQuotationLineId = x.RfqLineId, UnitPriceMinor = x.UnitPriceMinor }));
         db.RfqQuoteLines.AddRange(quote.Lines);
-        quote.RecordedBy = actor.UserId; quote.SubmittedAtUtc = DateTimeOffset.UtcNow; quote.EvidenceReference = command.EvidenceReference.Trim(); quote.PaymentTerms = command.PaymentTerms.Trim(); quote.LeadTimeDays = command.LeadTimeDays; quote.ValidUntilUtc = command.ValidUntilUtc.ToUniversalTime(); quote.LogisticsCostMinor = command.LogisticsCostMinor; quote.OtherCostMinor = command.OtherCostMinor; quote.Version++;
+        quote.RecordedBy = actor.UserId; quote.SubmittedAtUtc = DateTimeOffset.UtcNow; quote.EvidenceReference = string.IsNullOrWhiteSpace(command.EvidenceReference) ? "Tệp chứng từ báo giá" : command.EvidenceReference.Trim(); quote.PaymentTerms = command.PaymentTerms.Trim(); quote.LeadTimeDays = command.LeadTimeDays; quote.ValidUntilUtc = command.ValidUntilUtc.ToUniversalTime(); quote.LogisticsCostMinor = command.LogisticsCostMinor; quote.OtherCostMinor = command.OtherCostMinor; quote.Version++;
         decimal quoteTotal;
         try { quoteTotal = Total(item, quote); } catch (OverflowException) { return BadRequest(new { code = "RFQ_TCO_INVALID" }); }
         if (quoteTotal != decimal.Truncate(quoteTotal) || quoteTotal > long.MaxValue) return BadRequest(new { code = "RFQ_TCO_INVALID" });
+        if (evidence is not null) db.RfqQuoteEvidence.Add(evidence);
         item.Version++;
         db.AuditEvents.Add(new AuditEvent { LegalEntityId = item.LegalEntityId, Actor = actor.UserId, Action = "RfqQuoteRecorded", AggregateId = item.Id.ToString(), Detail = $"Quote={quote.Id}; evidence={quote.EvidenceReference}" });
         await db.SaveChangesAsync();
         return Ok(new { quote.Id, quote.Version, quote.SubmittedAtUtc, totalCostMinor = ((long)quoteTotal).ToString(System.Globalization.CultureInfo.InvariantCulture) });
+    }
+
+    private static RfqQuoteEvidence? DecodeEvidence(Guid quoteId, string encoded)
+    {
+        if (encoded.Length == 0 || encoded.Length > (MaxEvidenceBytes + 2) / 3 * 4) return null;
+        byte[] content;
+        try { content = Convert.FromBase64String(encoded); }
+        catch (FormatException) { return null; }
+        if (content.Length > MaxEvidenceBytes) return null;
+
+        var bytes = content.AsSpan();
+        string? extension = bytes.StartsWith("%PDF-"u8) ? "pdf" :
+            bytes.StartsWith(new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A }) ? "png" :
+            bytes.StartsWith(new byte[] { 0xFF, 0xD8, 0xFF }) ? "jpg" : null;
+        return extension is null ? null : new RfqQuoteEvidence { QuoteId = quoteId, Extension = extension, Content = content };
     }
 
     [HttpPost("{id:guid}/award")]
@@ -145,6 +191,6 @@ public sealed class RfqsController(ProcurementDbContext db, ICurrentActor actor)
 
 public sealed record CreateRfq(string LegalEntityId, Guid PurchaseRequestId, string Code, string WarehouseId, DateTimeOffset DueAtUtc);
 public sealed record InviteRfqSupplier(Guid SupplierId);
-public sealed record SubmitRfqQuote(int ExpectedVersion, string EvidenceReference, string PaymentTerms, int LeadTimeDays, DateTimeOffset ValidUntilUtc, long LogisticsCostMinor, long OtherCostMinor, IReadOnlyList<RfqQuotePrice> Lines);
+public sealed record SubmitRfqQuote(int ExpectedVersion, string? EvidenceReference, string PaymentTerms, int LeadTimeDays, DateTimeOffset ValidUntilUtc, long LogisticsCostMinor, long OtherCostMinor, IReadOnlyList<RfqQuotePrice> Lines, string? EvidenceBase64 = null);
 public sealed record RfqQuotePrice(Guid RfqLineId, long UnitPriceMinor);
 public sealed record AwardRfq(int ExpectedVersion, Guid QuoteId, string Reason, string EvidenceReference);

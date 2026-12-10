@@ -36,6 +36,7 @@ public sealed class ProcurementDbContext(DbContextOptions<ProcurementDbContext> 
     public DbSet<RequestForQuotation> RequestForQuotations => Set<RequestForQuotation>();
     public DbSet<RequestForQuotationLine> RequestForQuotationLines => Set<RequestForQuotationLine>();
     public DbSet<RfqQuote> RfqQuotes => Set<RfqQuote>();
+    public DbSet<RfqQuoteEvidence> RfqQuoteEvidence => Set<RfqQuoteEvidence>();
     public DbSet<RfqQuoteLine> RfqQuoteLines => Set<RfqQuoteLine>();
     public DbSet<PurchaseOrder> PurchaseOrders => Set<PurchaseOrder>();
     public DbSet<PurchaseOrderLine> PurchaseOrderLines => Set<PurchaseOrderLine>();
@@ -138,6 +139,9 @@ public sealed class ProcurementDbContext(DbContextOptions<ProcurementDbContext> 
         model.Entity<RfqQuote>().Property(x => x.Version).IsConcurrencyToken();
         model.Entity<RfqQuote>().HasOne<Supplier>().WithMany().HasForeignKey(x => x.SupplierId).OnDelete(DeleteBehavior.Restrict);
         model.Entity<RfqQuote>().HasMany(x => x.Lines).WithOne().HasForeignKey(x => x.RfqQuoteId).OnDelete(DeleteBehavior.Restrict);
+        model.Entity<RfqQuoteEvidence>().HasKey(x => x.QuoteId);
+        model.Entity<RfqQuoteEvidence>().HasOne<RfqQuote>().WithOne()
+            .HasForeignKey<RfqQuoteEvidence>(x => x.QuoteId).OnDelete(DeleteBehavior.Restrict);
         model.Entity<RfqQuoteLine>().HasOne<RequestForQuotationLine>().WithMany().HasForeignKey(x => x.RequestForQuotationLineId).OnDelete(DeleteBehavior.Restrict);
         model.Entity<RequestRevision>().HasIndex(x => new { x.PurchaseRequestId, x.RequestVersion }).IsUnique();
         model.Entity<PriceExceptionAcceptance>().HasIndex(x => x.RequestRevisionId).IsUnique();

@@ -36,6 +36,8 @@ services:
     env_file:
       - path: ./.env.procurement.local
         required: false
+      - path: ${APP_CONFIG_ENV_FILE:-./.env.production.local}
+        required: false
     environment:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
       ASPNETCORE_HTTP_PORTS: 8080

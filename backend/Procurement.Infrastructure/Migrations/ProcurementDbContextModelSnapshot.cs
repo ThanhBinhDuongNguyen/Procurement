@@ -1713,6 +1713,24 @@ namespace Procurement.Infrastructure.Migrations
                     b.ToTable("RfqQuotes");
                 });
 
+            modelBuilder.Entity("Procurement.Domain.RfqQuoteEvidence", b =>
+                {
+                    b.Property<Guid>("QuoteId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<byte[]>("Content")
+                        .IsRequired()
+                        .HasColumnType("BLOB");
+
+                    b.Property<string>("Extension")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("QuoteId");
+
+                    b.ToTable("RfqQuoteEvidence");
+                });
+
             modelBuilder.Entity("Procurement.Domain.RfqQuoteLine", b =>
                 {
                     b.Property<Guid>("Id")
@@ -2500,6 +2518,15 @@ namespace Procurement.Infrastructure.Migrations
                     b.HasOne("Procurement.Domain.Supplier", null)
                         .WithMany()
                         .HasForeignKey("SupplierId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Procurement.Domain.RfqQuoteEvidence", b =>
+                {
+                    b.HasOne("Procurement.Domain.RfqQuote", null)
+                        .WithOne()
+                        .HasForeignKey("Procurement.Domain.RfqQuoteEvidence", "QuoteId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });

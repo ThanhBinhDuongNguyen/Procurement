@@ -52,6 +52,13 @@ public sealed class RfqQuote
     public List<RfqQuoteLine> Lines { get; } = [];
 }
 
+public sealed class RfqQuoteEvidence
+{
+    public Guid QuoteId { get; set; }
+    public string Extension { get; set; } = "";
+    public byte[] Content { get; set; } = [];
+}
+
 public sealed class RfqQuoteLine
 {
     public Guid Id { get; init; } = Guid.NewGuid();

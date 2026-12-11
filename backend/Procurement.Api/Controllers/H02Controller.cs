@@ -32,6 +32,7 @@ public sealed class H02Controller(ProcurementDbContext db, ICurrentActor actor, 
         var order = await db.PurchaseOrders.Include(x => x.Lines).SingleOrDefaultAsync(x => x.Code == poCode && x.LegalEntityId == scope);
         if (order is null) return NotFound();
         if (order.WarehouseId != data.GetProperty("warehouseId").GetString() || order.IssuedVersion != data.GetProperty("poVersion").GetInt32()) return Conflict(new { code = "VERSION_OR_WAREHOUSE_CONFLICT" });
+        if (await ConnectedPurchaseOrders.PendingAsync(db, order.Id)) return Conflict(new { code = "WMS_PO_CHANGE_PENDING" });
         var lines = new List<QcLine>();
         var serials = new Dictionary<Guid, string[]>();
         foreach (var input in data.GetProperty("lines").EnumerateArray())

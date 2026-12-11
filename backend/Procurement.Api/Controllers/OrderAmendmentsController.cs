@@ -8,7 +8,7 @@ using Procurement.Infrastructure;
 namespace Procurement.Api.Controllers;
 
 [ApiController, Route("api/procurement/orders")]
-public sealed class OrderAmendmentsController(ProcurementDbContext db, ICurrentActor actor) : ControllerBase
+public sealed class OrderAmendmentsController(ProcurementDbContext db, ICurrentActor actor, IConfiguration? configuration = null) : ControllerBase
 {
     [HttpGet("{id:guid}/amendments")]
     public async Task<IActionResult> List(Guid id)
@@ -44,25 +44,60 @@ public sealed class OrderAmendmentsController(ProcurementDbContext db, ICurrentA
         await db.SaveChangesAsync(); await tx.CommitAsync(); return Ok(new { proposal.Id, proposal.Version, proposal.Status, orderVersion = order.Version });
     }
     [HttpPost("amendments/{id:guid}/{decision}")]
-    public async Task<IActionResult> Review(Guid id, string decision, AmendmentReview command)
+    public Task<IActionResult> Review(Guid id, string decision, AmendmentReview command) => ReviewCore(id, decision, command, null);
+
+    internal Task<IActionResult> ApplyWarehouseApprovalAsync(WarehousePurchaseApproval approval) =>
+        ReviewCore(approval.Change.Id, "approve", new(approval.ReviewVersion, approval.Evidence), approval.Change);
+
+    private async Task<IActionResult> ReviewCore(Guid id, string decision, AmendmentReview command, WarehousePurchaseChange? prepared)
     {
         actor.RequireRole(ProcurementRoles.Approver);
         var scopes = actor.LegalEntities.ToArray();
         await using var tx = await CommandTransaction.BeginAsync(db);
         var proposal = await db.OrderAmendments.SingleOrDefaultAsync(x => x.Id == id && db.VisibleOrders(actor).Any(o => o.Id == x.PurchaseOrderId && scopes.Contains(o.LegalEntityId)));
         if (proposal is null) return NotFound();
-        if (proposal.Version != command.ExpectedVersion || proposal.Status != "PendingApproval") return Conflict(new { code = "VERSION_OR_STATE_CONFLICT" });
+        if (proposal.Version != command.ExpectedVersion || proposal.Status != (prepared is null ? "PendingApproval" : ConnectedPurchaseOrders.Waiting)) return Conflict(new { code = "VERSION_OR_STATE_CONFLICT" });
         if (string.IsNullOrWhiteSpace(command.EvidenceReference) || decision is not ("approve" or "reject")) return BadRequest(new { code = "REVIEW_EVIDENCE_REQUIRED" });
         var order = await db.VisibleOrders(actor).Include(x => x.Lines).SingleAsync(x => x.Id == proposal.PurchaseOrderId);
         if (decision == "approve")
         {
             if (proposal.ProposedBy == actor.UserId) return Forbid();
             if (order.Version != proposal.OrderVersion || order.Status is OrderStatus.Cancelled or OrderStatus.Closed) return Conflict(new { code = "VERSION_OR_STATE_CONFLICT" });
-            var guard = await Guard(order); if (guard is not null) return guard;
+            var guard = await Guard(order, prepared is not null); if (guard is not null) return guard;
             var replacement = JsonSerializer.Deserialize<AmendmentCommand>(proposal.ReplacementJson)!;
             var validation = await Validate(order, replacement); if (validation is not null) return validation;
             var originalSourceIds = order.Lines.Where(x => x.PurchaseRequestLineId != null).Select(x => x.PurchaseRequestLineId!.Value).ToArray();
             var sources = await db.PurchaseRequestLines.Where(x => replacement.Lines.Select(l => l.PurchaseRequestLineId).Contains(x.Id) || originalSourceIds.Contains(x.Id)).ToListAsync();
+            var catalogIds = sources.Select(x => x.SkuId).Distinct().ToArray();
+            var serials = await db.CatalogItems.Where(x => x.LegalEntityId == order.LegalEntityId && catalogIds.Contains(x.SkuId) && x.SerialRequired).Select(x => x.SkuId).ToListAsync();
+            var replacementLines = replacement.Lines.Select((x, index) =>
+            {
+                var source = sources.Single(s => s.Id == x.PurchaseRequestLineId);
+                return new PurchaseOrderLine
+                {
+                    Id = prepared?.Lines[index].LineId ?? Guid.NewGuid(), PurchaseOrderId = order.Id, PurchaseRequestLineId = source.Id,
+                    SkuId = source.SkuId, Uom = source.Uom, OrderedQuantity = x.Quantity,
+                    UnitPriceMinor = x.UnitPriceMinor, SerialRequired = serials.Contains(source.SkuId)
+                };
+            }).ToArray();
+            if (prepared is null && order.IssuedVersion is int issued && await ConnectedPurchaseOrders.IsConnectedAsync(db, order))
+            {
+                if (replacementLines.Length > 250 || replacementLines.Any(x => x.Uom != "EA" || !ConnectedPurchaseOrders.IsQuantity(x.OrderedQuantity)))
+                    return BadRequest(new { code = "WMS_EA_QUANTITY_REQUIRED" });
+                var vendor = await db.Suppliers.Where(x => x.Id == replacement.SupplierId).Select(x => x.Code).SingleAsync();
+                var change = new WarehousePurchaseChange(proposal.Id, order.Code, order.LegalEntityId, order.WarehouseId, "amend",
+                    issued, order.Version + 1, vendor, replacementLines.Select(x => new WarehousePurchaseLine(
+                        x.Id, (int)x.OrderedQuantity, null, x.SkuId, x.SerialRequired)).ToArray());
+                proposal.Status = ConnectedPurchaseOrders.Waiting; proposal.ReviewedBy = actor.UserId; proposal.Version++;
+                ConnectedPurchaseOrders.Enqueue(db, order, change, actor, proposal.Version, command.EvidenceReference);
+                Audit(order, id, "OrderAmendmentWarehouseRequested", command.EvidenceReference);
+                await db.SaveChangesAsync(); await tx.CommitAsync();
+                return Accepted(new { proposal.Id, proposal.Status, proposal.Version, orderVersion = order.Version });
+            }
+            if (prepared is not null && (order.IssuedVersion != prepared.ExpectedVersion || order.Version + 1 != prepared.NewVersion ||
+                replacementLines.Where((line, index) => line.SkuId != prepared.Lines[index].Sku || line.Uom != "EA" ||
+                    line.OrderedQuantity != prepared.Lines[index].Quantity || line.SerialRequired != prepared.Lines[index].SerialRequired).Any()))
+                return Conflict(new { code = "WMS_AMENDMENT_SNAPSHOT_CHANGED" });
             foreach (var requestId in sources.Select(x => x.PurchaseRequestId).Distinct())
             {
                 var request = await db.PurchaseRequests.SingleAsync(x => x.Id == requestId); request.Version++;
@@ -90,13 +125,18 @@ public sealed class OrderAmendmentsController(ProcurementDbContext db, ICurrentA
                 }
             }
             db.PurchaseOrderLines.RemoveRange(order.Lines); order.Lines.Clear();
-            var catalogIds = sources.Select(x => x.SkuId).Distinct().ToArray();
-            var serials = await db.CatalogItems.Where(x => x.LegalEntityId == order.LegalEntityId && catalogIds.Contains(x.SkuId) && x.SerialRequired).Select(x => x.SkuId).ToListAsync();
-            db.PurchaseOrderLines.AddRange(replacement.Lines.Select(x => { var source = sources.Single(s => s.Id == x.PurchaseRequestLineId); return new PurchaseOrderLine { PurchaseOrderId = order.Id, PurchaseRequestLineId = source.Id, SkuId = source.SkuId, Uom = source.Uom, OrderedQuantity = x.Quantity, UnitPriceMinor = x.UnitPriceMinor, SerialRequired = serials.Contains(source.SkuId) }; }));
-            order.SupplierId = replacement.SupplierId; order.PaymentTerms = replacement.PaymentTerms.Trim(); order.AllowsAdvance = replacement.AllowsAdvance; order.Status = OrderStatus.Draft; order.IssuedVersion = null;
-            var messages = await Messages(order); foreach (var message in messages) { message.DeliveryStatus = "Cancelled"; message.Version++; }
+            db.PurchaseOrderLines.AddRange(replacementLines);
+            order.SupplierId = replacement.SupplierId; order.PaymentTerms = replacement.PaymentTerms.Trim(); order.AllowsAdvance = replacement.AllowsAdvance;
+            order.Status = prepared is null ? OrderStatus.Draft : OrderStatus.Issued;
+            order.IssuedVersion = prepared?.NewVersion;
+            if (prepared is null)
+            {
+                var messages = await Messages(order);
+                foreach (var message in messages) { message.DeliveryStatus = "Cancelled"; message.Version++; }
+            }
         }
-        proposal.Status = decision == "approve" ? "Approved" : "Rejected"; proposal.ReviewedBy = actor.UserId; proposal.Version++; order.Version++;
+        proposal.Status = decision == "approve" ? prepared is null ? "Approved" : ConnectedPurchaseOrders.Applying : "Rejected";
+        proposal.ReviewedBy = actor.UserId; proposal.Version++; order.Version++;
         Audit(order, id, "OrderAmendment" + proposal.Status, JsonSerializer.Serialize(new { command.EvidenceReference, proposal.OriginalSnapshotJson, proposal.ReplacementJson }));
         await db.SaveChangesAsync(); await tx.CommitAsync(); return Ok(new { proposal.Id, proposal.Status, proposal.Version, orderVersion = order.Version });
     }
@@ -115,15 +155,23 @@ public sealed class OrderAmendmentsController(ProcurementDbContext db, ICurrentA
         }
         return null;
     }
-    private async Task<IActionResult?> Guard(PurchaseOrder order)
+    private async Task<IActionResult?> Guard(PurchaseOrder order, bool warehousePrepared = false)
     {
         if (await db.Receipts.AnyAsync(x => x.PurchaseOrderId == order.Id) || await db.SupplierInvoices.AnyAsync(x => x.PurchaseOrderId == order.Id)) return Conflict(new { code = "RECEIVED_ORDER_RECONCILIATION_REQUIRED" });
         if (await db.PurchaseAdvances.AnyAsync(x => x.PurchaseOrderId == order.Id && x.Status != "Rejected")) return Conflict(new { code = "ADVANCE_RECONCILIATION_REQUIRED" });
         var lineIds = order.Lines.Select(x => x.Id).ToArray();
         if (await db.ReplacementClaims.AnyAsync(x => lineIds.Contains(x.PurchaseOrderLineId)) || await db.VendorDefectCases.AnyAsync(x => x.PurchaseOrderLineId != null && lineIds.Contains(x.PurchaseOrderLineId.Value)) || await db.VendorDefectMappings.AnyAsync(x => lineIds.Contains(x.PurchaseOrderLineId))) return Conflict(new { code = "VENDOR_CLAIM_RECONCILIATION_REQUIRED" });
-        var authority = await db.SourceAuthorities.SingleOrDefaultAsync(x => x.LegalEntityId == order.LegalEntityId && x.WarehouseId == order.WarehouseId);
-        var messages = await Messages(order);
-        if (authority?.Mode == "Connected" || messages.Any(x => x.Attempts > 0 || x.LeaseUntilTicks > DateTime.UtcNow.Ticks)) return Conflict(new { code = "WMS_AMENDMENT_CONTRACT_REQUIRED" });
+        var connected = await ConnectedPurchaseOrders.IsConnectedAsync(db, order);
+        if (!warehousePrepared && await ConnectedPurchaseOrders.PendingAsync(db, order.Id))
+            return Conflict(new { code = "WMS_PO_CHANGE_PENDING" });
+        if (connected && (order.IssuedVersion is not null || !ConnectedPurchaseOrders.Configured(configuration, order)))
+        {
+            if (!warehousePrepared && (!ConnectedPurchaseOrders.Configured(configuration, order) || order.IssuedVersion is null ||
+                !await ConnectedPurchaseOrders.HasHandoffAsync(db, order)))
+                return Conflict(new { code = "WMS_AMENDMENT_CONTRACT_REQUIRED" });
+        }
+        else if (warehousePrepared || (await Messages(order)).Any(x => x.Attempts > 0 || x.LeaseUntilTicks > DateTime.UtcNow.Ticks))
+            return Conflict(new { code = "WMS_AMENDMENT_CONTRACT_REQUIRED" });
         return await SourceWriteGuard.AllowAsync(db, order.LegalEntityId, order.WarehouseId) ? null : Conflict(new { code = "SOURCE_FROZEN" });
     }
     private Task<List<OutboxMessage>> Messages(PurchaseOrder order) => db.OutboxMessages.Where(x => x.ContractId == "H01" && x.LegalEntityId == order.LegalEntityId && x.BusinessKey.StartsWith(order.Id.ToString() + ":")).ToListAsync();
